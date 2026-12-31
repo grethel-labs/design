@@ -15,12 +15,29 @@ const rules = {
   person: [{ calls: new RegExp(`^${UNSEAL}$`), reason: UNSEAL_SAYS }],
   asks: { [UPDATES]: UPDATES_SAYS },
 };
+interface Offered {
+  actions?: { choices?: { value: string }[] }[];
+}
+/** Ours tells a choice as its value and its name, OpsTend only the value. */
+const onlyValues = (entry: Offered) =>
+  entry.actions
+    ? {
+        ...entry,
+        actions: entry.actions.map(({ choices, ...action }) => ({
+          ...action,
+          ...(choices && { choices: choices.map(({ value }) => value) }),
+        })),
+      }
+    : entry;
 const kit: ActionKit = {
   Page: ({ children }) => <Page rules={rules}>{children}</Page>,
   useElement,
   usePage,
   act: (page, wanted) => act(page, wanted, { name: "Zorec", own: "zorec" }),
-  data: (page, shareTyped) => pageData(page, { shareTyped, own: "zorec" }),
+  data: (page, shareTyped) => {
+    const data = pageData(page, { shareTyped, own: "zorec" });
+    return { ...data, index: data.index.map(onlyValues) };
+  },
   forms: (page: PageView) => ({
     add: (form) => page.forms.add(form),
     asks: (asker) => page.forms.asks(asker),

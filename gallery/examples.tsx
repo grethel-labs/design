@@ -1,27 +1,32 @@
 /** @jsxImportSource react */
 // Every element in every state. The gallery shows them; test/unit/html.test.ts compares them with
-// the HTML in docs/html.md. Fields and the dialog have no React
-// element yet and are written with their classes.
+// the HTML in docs/html.md. The dialog is written with its classes: React opens its own by script.
 import type { ReactElement } from "react";
 import {
   BigFact,
   Button,
   Choice,
+  Copy,
   Empty,
   Fact,
   Facts,
   Field,
+  FilePick,
   Groups,
   Icon,
+  Link,
   List,
   Loading,
   Meter,
+  NavLink,
   Note,
   SaveBand,
   Section,
+  Setting,
   State,
   Switch,
   Table,
+  Tabs,
   Text,
   type Option,
   type Column,
@@ -114,6 +119,127 @@ const switches: Record<string, ReactElement> = {
     <Switch name="Encrypted" on onChange={nothing} disabled="This cannot be turned off again." />
   ),
 };
+
+const links: Record<string, ReactElement> = {
+  "link/text": (
+    <Text>
+      The disk is full: <Link to="/disks">look at the disks</Link> or read{" "}
+      <Link href="https://example.org/help">what helps</Link>
+    </Text>
+  ),
+  "link/alone": (
+    <Link to="/log" look="alone" icon="list">
+      The whole log
+    </Link>
+  ),
+  "link/button": (
+    <Link to="/disks/new" look="primary">
+      Add a disk
+    </Link>
+  ),
+};
+const areas = (
+  <>
+    <NavLink name="Overview" to="/" icon="overview" current />
+    <NavLink
+      name="Jobs and log"
+      to="/jobs"
+      icon="list"
+      waiting={{ count: 3, words: "3 jobs wait for you" }}
+    />
+  </>
+);
+const navigation: Record<string, ReactElement> = {
+  "nav/areas": areas,
+  "nav/short": (
+    <NavLink
+      name="Jobs and log"
+      short="Jobs"
+      to="/jobs"
+      icon="list"
+      current
+      waiting={{ count: 3, words: "3 jobs wait for you" }}
+    />
+  ),
+};
+const SIDES = [
+  { key: "all", name: "All" },
+  { key: "open", name: "Open", count: 3 },
+  { key: "done", name: "Done" },
+];
+const tabs = (id: Id): Record<string, ReactElement> => ({
+  "tabs/paths": (
+    <Tabs
+      name={id("Jobs")}
+      current="open"
+      items={SIDES.map((side) => ({ ...side, path: `/jobs/${side.key}` }))}
+    />
+  ),
+  "tabs/in-place": <Tabs name="Jobs" current="open" items={SIDES} onSelect={nothing} />,
+  "tabs/choose": (
+    <Tabs name="Jobs" current="open" items={SIDES} onSelect={nothing} narrow="choose" />
+  ),
+});
+const copies: Record<string, ReactElement> = {
+  "copy/line": <Copy name="Command" value="disks check --all" />,
+  "copy/block": <Copy name="Settings" value={"mode: daily\nkeep: 14"} block />,
+};
+const files: Record<string, ReactElement> = {
+  "file/plain": <FilePick name="Choose a file" accept=".json" onFile={nothing} />,
+};
+
+const settings = (id: Id): Record<string, ReactElement> => ({
+  "setting/text": (
+    <Setting
+      id={id("host")}
+      name="Host name"
+      help="Others find it by this name."
+      type="text"
+      value="attic"
+      onChange={nothing}
+      origin="Set by you."
+    />
+  ),
+  "setting/yes-no": (
+    <Setting
+      id={id("start")}
+      name="Start with the machine"
+      type="yes-no"
+      value
+      onChange={nothing}
+    />
+  ),
+  "setting/choice": (
+    <Setting
+      id={id("backup")}
+      name="Backup"
+      type="choice"
+      options={PLANS}
+      value="daily"
+      onChange={nothing}
+      disabled="Only an administrator can change this."
+    />
+  ),
+  "setting/several": (
+    <Setting
+      id={id("days")}
+      name="Days"
+      type="list"
+      options={[
+        { value: "sat", name: "Saturday" },
+        { value: "sun", name: "Sunday" },
+      ]}
+      value={["sun"]}
+      onChange={nothing}
+    />
+  ),
+  "setting/secret": (
+    <Setting id={id("key")} name="Key" type="secret" set changed="3 days ago">
+      <Button small>Change</Button>
+    </Setting>
+  ),
+  "setting/read": <Setting id={id("version")} name="Version" type="read" value="4.2" />,
+});
 
 const state: Record<string, ReactElement> = {
   "state/ok": <State tone="ok">running</State>,
@@ -308,6 +434,12 @@ export const groups = (id: Id): Record<string, Record<string, ReactElement>> => 
   Field: field,
   Choice: choice,
   Switch: switches,
+  Setting: settings(id),
+  Link: links,
+  "Navigation link": navigation,
+  Tabs: tabs(id),
+  Copy: copies,
+  "File from this device": files,
   State: state,
   Card: card,
   Table: table(id),

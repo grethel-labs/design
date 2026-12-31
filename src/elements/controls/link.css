@@ -1,0 +1,25 @@
+.gl-link {
+  color: var(--gl-accent);
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.gl-link:focus-visible {
+  outline: 3px solid var(--gl-focus);
+  outline-offset: 2px;
+}
+.gl-link > .gl-icon {
+  margin-inline-end: 0.3em;
+  vertical-align: -0.15em;
+}
+.gl-link-alone {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+}
+/* In a coloured box a link has its colour, which can be read there. */
+:where(.gl-note, .gl-band, [data-mark]) .gl-link,
+.gl-link[data-mark] {
+  color: inherit;
+}

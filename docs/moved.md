@@ -2,96 +2,96 @@
 
 The elements and the hand-drawn look began in [OpsTend](https://github.com/grethel-labs/opstend), in `web/src` (state of commit `47facd7d`). This is the place of each of its 88 files. Most are still to be moved; the table is the plan and the check that nothing is lost.
 
-| Before                                | Now                                                                        | Note                                                                              |
-| ------------------------------------- | -------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
-| `elements/types.ts`                   | `elements/contract/types.ts`                                               | moved; the owner `zorec` of a mark is now `assistant`                             |
-| `elements/register.ts`                | `elements/contract/register.ts`                                            | moved                                                                             |
-| `elements/siblings.ts`                | `elements/contract/siblings.ts`                                            | moved                                                                             |
-| `elements/entries.ts`                 | `elements/contract/entries.ts`                                             | moved                                                                             |
-| `elements/marking.ts`                 | `elements/contract/marking.ts`                                             | moved                                                                             |
-| `elements/marks.ts`                   | `elements/contract/marks.ts`                                               | moved; asks the theme for strokes. Marks on drawings are in `marks-svg.ts`        |
-| `elements/view.ts`                    | `elements/contract/view.ts`                                                | moved; actions are in `actions.ts` and check their input                          |
-| `elements/words.ts`                   | `elements/contract/words.ts`                                               | moved; texts come from a port                                                     |
-| `elements/typed.ts`                   | `elements/contract/typed.ts`                                               | moved; starts with `Page`, not on import                                          |
-| `elements/useElement.ts`              | `elements/contract/useElement.ts`                                          | moved                                                                             |
-| `elements/Page.tsx`                   | `elements/contract/Page.tsx`                                               | moved; addresses and texts come from ports                                        |
-| `elements/turns.tsx`                  | `elements/contract/turns.ts`                                               | moved; `Waits` stands in `elements/parts/Loading.tsx`                             |
-| `elements/leave.ts`                   | `elements/contract/leave.ts`                                               | moved; starts with `Page`. The history is in `ports/routes.ts`                    |
-| `elements/links.ts`                   | `elements/contract/links.ts`                                               | moved; addresses come from a port                                                 |
-| `elements/zorec.ts`                   | `elements/contract/assistant.ts`                                           | moved; an entry of its own. The assistant gets its name from the consumer         |
-| `elements/AskZorec.tsx`               | `elements/parts/AskFirst.tsx`                                              | moved; who asks is said by the consumer: `<AskFirst name="Zorec asks" />`         |
-| `elements/person-only.ts`             | `elements/contract/rules.ts`                                               | moved; the rules with paths of its API stay in OpsTend, also those for unsealing  |
-| `elements/asking.ts`                  | `elements/contract/rules.ts`                                               | moved; the list of calls stays in OpsTend                                         |
-| `elements/why.ts`                     | `elements/controls/why.ts`                                                 | moved; also says why when a control is reached with the keyboard                  |
-| `elements/why.css`                    | `elements/controls/why.css`                                                | moved                                                                             |
-| `elements/index.ts`                   | `elements/index.ts`                                                        |                                                                                   |
-| `elements/parts/Dialog.tsx`           | `elements/parts/Dialog.tsx`                                                | moved; what has the focus first is marked with `FIRST`                            |
-| `elements/parts/dialog.css`           | `elements/parts/dialog.css`                                                | moved                                                                             |
-| `elements/parts/Fact.tsx`             | `elements/parts/Fact.tsx`                                                  | moved; `Facts` holds them, a list of terms. A big one is `BigFact`                |
-| `elements/parts/fact.css`             | `elements/parts/fact.css`                                                  | moved                                                                             |
-| `elements/parts/Groups.tsx`           | `elements/parts/Groups.tsx`                                                | moved                                                                             |
-| `elements/parts/groups.css`           | `elements/parts/list.css`                                                  | moved                                                                             |
-| `elements/parts/LeaveQuestion.tsx`    | `elements/parts/LeaveQuestion.tsx`                                         | moved                                                                             |
-| `elements/parts/List.tsx`             | `elements/parts/List.tsx`                                                  | moved                                                                             |
-| `elements/parts/list.css`             | `elements/parts/list.css`                                                  | moved                                                                             |
-| `elements/parts/named.tsx`            | `elements/parts/named.tsx`                                                 | moved; without an id a part only looks right and needs no `<Page>`                |
-| `elements/parts/Row.tsx`              | `elements/parts/Row.tsx`                                                   | moved                                                                             |
-| `elements/parts/SaveBand.tsx`         | `elements/parts/SaveBand.tsx`                                              | moved; it does not know jobs, see below                                           |
-| `elements/parts/saveband.css`         | `elements/parts/band.css`                                                  | moved; `--gl-band-gap` keeps it clear of the bar of the app                       |
-| `elements/parts/Section.tsx`          | `elements/parts/Section.tsx`                                               | moved; the level of its heading can be chosen                                     |
-| `elements/parts/section.css`          | `elements/parts/card.css`                                                  | moved                                                                             |
-| `elements/parts/State.tsx`            | `elements/parts/State.tsx`                                                 | moved                                                                             |
-| `elements/parts/state.css`            | `elements/parts/state.css`                                                 | moved                                                                             |
-| `elements/parts/Table.tsx`            | `elements/parts/Table.tsx`                                                 | moved; becomes cards by the width of its place, not of the screen                 |
-| `elements/parts/Text.tsx`             | `elements/parts/Text.tsx`                                                  | moved                                                                             |
-| `elements/controls/Button.tsx`        | `elements/controls/Button.tsx`                                             | moved; without `id` it needs no `<Page>`                                          |
-| `elements/controls/button.css`        | `elements/controls/button.css`                                             | moved                                                                             |
-| `elements/controls/Choice.tsx`        | `elements/controls/Choice.tsx`                                             | moved; the reason why it is off stands below it                                   |
-| `elements/controls/choice.css`        | `elements/controls/choice.css`                                             | moved, with the styles of `Switch`                                                |
-| `elements/controls/Field.tsx`         | `elements/controls/Field.tsx`                                              | moved; the reason why it is off stands below it                                   |
-| `elements/controls/field.css`         | `elements/controls/field.css`                                              | moved                                                                             |
-| `elements/controls/FilePick.tsx`      | `elements/controls/FilePick.tsx`                                           |                                                                                   |
-| `elements/controls/formMarks.ts`      | `elements/controls/formMarks.ts`                                           | moved                                                                             |
-| `elements/controls/Link.tsx`          | `elements/controls/Link.tsx`                                               |                                                                                   |
-| `elements/controls/native.tsx`        | `elements/controls/asked.tsx`                                              | the parts around a control; the native ones are in `Field`, `Choice` and `Switch` |
-| `elements/controls/NavLink.tsx`       | `elements/controls/NavLink.tsx`                                            |                                                                                   |
-| `elements/controls/navlink.css`       | `elements/controls/navlink.css`                                            |                                                                                   |
-| `elements/controls/Setting.tsx`       | `elements/controls/Setting.tsx`                                            |                                                                                   |
-| `elements/controls/setting.css`       | `elements/controls/setting.css`                                            |                                                                                   |
-| `elements/controls/Switch.tsx`        | `elements/controls/Switch.tsx`                                             | moved                                                                             |
-| `elements/controls/Tabs.tsx`          | `elements/controls/Tabs.tsx`                                               |                                                                                   |
-| `elements/controls/tabs.css`          | `elements/controls/tabs.css`                                               |                                                                                   |
-| `elements/controls/ZorecButton.tsx`   | stays in OpsTend                                                           | draws the figure of OpsTend's assistant                                           |
-| `look/pen.ts`                         | `themes/sketch/pen.ts`                                                     | moved                                                                             |
-| `look/shapes.ts`                      | `themes/sketch/shapes.ts`                                                  | moved                                                                             |
-| `look/underlay.ts`                    | `themes/sketch/painters.ts`                                                | moved                                                                             |
-| `look/typing.ts`                      | `elements/typing.ts`                                                       | moved; `type` is called `typeOut`                                                 |
-| `look/motion.ts`                      | `elements/motion.ts`                                                       | started; dialogs come and go, pages and tabs follow                               |
-| `look/motion.css`                     | `themes/sketch/motion.css`                                                 |                                                                                   |
-| `look/marks.css`                      | `elements/marks.css`                                                       | moved; themes only bring strokes                                                  |
-| `look/typed.css`                      | `elements/parts/typed.css`                                                 | moved                                                                             |
-| `look/tokens.css`                     | `themes/sketch/theme.json`, `theme.css`, `fonts.css`, `elements/frame.css` | moved                                                                             |
-| `look/easel.ts`                       | `paint/easel.ts`                                                           | moved; `inking` and `askAgain` follow with `Page`                                 |
-| `look/Sketch.tsx`                     | `elements/Frame.tsx`, `paint/paint.ts`                                     | moved; elements leave a place, the theme of the area fills it                     |
-| `look/Typed.tsx`                      | `elements/parts/Typed.tsx`                                                 | moved; types only in themes with `typing`                                         |
-| `look/fonts/Excalifont-Regular.woff2` | `themes/sketch/assets/`                                                    | moved                                                                             |
-| `look/fonts/LICENSE.txt`              | `themes/sketch/assets/Excalifont-LICENSE.txt`                              | moved                                                                             |
-| `look/nav.ts`                         | `elements/navigation.ts`                                                   | the list of areas stays in OpsTend                                                |
-| `look/drawings/Beat.tsx`              | `drawings/Beat.tsx`                                                        |                                                                                   |
-| `look/drawings/Drawing.tsx`           | `drawings/Drawing.tsx`                                                     |                                                                                   |
-| `look/drawings/Flow.tsx`              | `drawings/Flow.tsx`                                                        | strokes come from the theme                                                       |
-| `look/drawings/HostBox.tsx`           | `drawings/HostBox.tsx`                                                     |                                                                                   |
-| `look/drawings/Stations.tsx`          | `drawings/Stations.tsx`                                                    |                                                                                   |
-| `look/drawings/Timeline.tsx`          | `drawings/Timeline.tsx`                                                    |                                                                                   |
-| `look/drawings/drawings.css`          | `drawings/drawings.css`                                                    |                                                                                   |
-| `look/drawings/index.ts`              | `drawings/index.ts`                                                        |                                                                                   |
-| `look/drawings/progress.ts`           | `drawings/progress.ts`                                                     |                                                                                   |
-| `look/zorec/Figure.tsx`               | stays in OpsTend                                                           | the figure; it draws with `themes/sketch/pen`                                     |
-| `look/zorec/Notes.tsx`                | stays in OpsTend                                                           | the figure; it draws with `themes/sketch/pen`                                     |
-| `look/zorec/cable.ts`                 | stays in OpsTend                                                           | the figure; it draws with `themes/sketch/pen`                                     |
-| `look/zorec/moods.ts`                 | stays in OpsTend                                                           | the figure; it draws with `themes/sketch/pen`                                     |
-| `look/zorec/poses.ts`                 | stays in OpsTend                                                           | the figure; it draws with `themes/sketch/pen`                                     |
-| `look/zorec/zorec.css`                | stays in OpsTend                                                           | the figure; it draws with `themes/sketch/pen`                                     |
+| Before                                | Now                                                                        | Note                                                                             |
+| ------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| `elements/types.ts`                   | `elements/contract/types.ts`                                               | moved; the owner `zorec` of a mark is now `assistant`                            |
+| `elements/register.ts`                | `elements/contract/register.ts`                                            | moved                                                                            |
+| `elements/siblings.ts`                | `elements/contract/siblings.ts`                                            | moved                                                                            |
+| `elements/entries.ts`                 | `elements/contract/entries.ts`                                             | moved                                                                            |
+| `elements/marking.ts`                 | `elements/contract/marking.ts`                                             | moved                                                                            |
+| `elements/marks.ts`                   | `elements/contract/marks.ts`                                               | moved; asks the theme for strokes. Marks on drawings are in `marks-svg.ts`       |
+| `elements/view.ts`                    | `elements/contract/view.ts`                                                | moved; actions are in `actions.ts` and check their input                         |
+| `elements/words.ts`                   | `elements/contract/words.ts`                                               | moved; texts come from a port                                                    |
+| `elements/typed.ts`                   | `elements/contract/typed.ts`                                               | moved; starts with `Page`, not on import                                         |
+| `elements/useElement.ts`              | `elements/contract/useElement.ts`                                          | moved                                                                            |
+| `elements/Page.tsx`                   | `elements/contract/Page.tsx`                                               | moved; addresses and texts come from ports                                       |
+| `elements/turns.tsx`                  | `elements/contract/turns.ts`                                               | moved; `Waits` stands in `elements/parts/Loading.tsx`                            |
+| `elements/leave.ts`                   | `elements/contract/leave.ts`                                               | moved; starts with `Page`. The history is in `ports/routes.ts`                   |
+| `elements/links.ts`                   | `elements/contract/links.ts`                                               | moved; addresses come from a port                                                |
+| `elements/zorec.ts`                   | `elements/contract/assistant.ts`                                           | moved; an entry of its own. The assistant gets its name from the consumer        |
+| `elements/AskZorec.tsx`               | `elements/parts/AskFirst.tsx`                                              | moved; who asks is said by the consumer: `<AskFirst name="Zorec asks" />`        |
+| `elements/person-only.ts`             | `elements/contract/rules.ts`                                               | moved; the rules with paths of its API stay in OpsTend, also those for unsealing |
+| `elements/asking.ts`                  | `elements/contract/rules.ts`                                               | moved; the list of calls stays in OpsTend                                        |
+| `elements/why.ts`                     | `elements/controls/why.ts`                                                 | moved; also says why when a control is reached with the keyboard                 |
+| `elements/why.css`                    | `elements/controls/why.css`                                                | moved                                                                            |
+| `elements/index.ts`                   | `elements/index.ts`                                                        |                                                                                  |
+| `elements/parts/Dialog.tsx`           | `elements/parts/Dialog.tsx`                                                | moved; what has the focus first is marked with `FIRST`                           |
+| `elements/parts/dialog.css`           | `elements/parts/dialog.css`                                                | moved                                                                            |
+| `elements/parts/Fact.tsx`             | `elements/parts/Fact.tsx`                                                  | moved; `Facts` holds them, a list of terms. A big one is `BigFact`               |
+| `elements/parts/fact.css`             | `elements/parts/fact.css`                                                  | moved                                                                            |
+| `elements/parts/Groups.tsx`           | `elements/parts/Groups.tsx`                                                | moved                                                                            |
+| `elements/parts/groups.css`           | `elements/parts/list.css`                                                  | moved                                                                            |
+| `elements/parts/LeaveQuestion.tsx`    | `elements/parts/LeaveQuestion.tsx`                                         | moved                                                                            |
+| `elements/parts/List.tsx`             | `elements/parts/List.tsx`                                                  | moved                                                                            |
+| `elements/parts/list.css`             | `elements/parts/list.css`                                                  | moved                                                                            |
+| `elements/parts/named.tsx`            | `elements/parts/named.tsx`                                                 | moved; without an id a part only looks right and needs no `<Page>`               |
+| `elements/parts/Row.tsx`              | `elements/parts/Row.tsx`                                                   | moved                                                                            |
+| `elements/parts/SaveBand.tsx`         | `elements/parts/SaveBand.tsx`                                              | moved; it does not know jobs, see below                                          |
+| `elements/parts/saveband.css`         | `elements/parts/band.css`                                                  | moved; `--gl-band-gap` keeps it clear of the bar of the app                      |
+| `elements/parts/Section.tsx`          | `elements/parts/Section.tsx`                                               | moved; the level of its heading can be chosen                                    |
+| `elements/parts/section.css`          | `elements/parts/card.css`                                                  | moved                                                                            |
+| `elements/parts/State.tsx`            | `elements/parts/State.tsx`                                                 | moved                                                                            |
+| `elements/parts/state.css`            | `elements/parts/state.css`                                                 | moved                                                                            |
+| `elements/parts/Table.tsx`            | `elements/parts/Table.tsx`                                                 | moved; becomes cards by the width of its place, not of the screen                |
+| `elements/parts/Text.tsx`             | `elements/parts/Text.tsx`                                                  | moved                                                                            |
+| `elements/controls/Button.tsx`        | `elements/controls/Button.tsx`                                             | moved; without `id` it needs no `<Page>`                                         |
+| `elements/controls/button.css`        | `elements/controls/button.css`                                             | moved                                                                            |
+| `elements/controls/Choice.tsx`        | `elements/controls/Choice.tsx`                                             | moved; the reason why it is off stands below it                                  |
+| `elements/controls/choice.css`        | `elements/controls/choice.css`                                             | moved, with the styles of `Switch`                                               |
+| `elements/controls/Field.tsx`         | `elements/controls/Field.tsx`                                              | moved; the reason why it is off stands below it                                  |
+| `elements/controls/field.css`         | `elements/controls/field.css`                                              | moved                                                                            |
+| `elements/controls/FilePick.tsx`      | `elements/controls/FilePick.tsx`                                           | moved; a button that opens the field, so it can be small or hold an icon         |
+| `elements/controls/formMarks.ts`      | `elements/controls/formMarks.ts`                                           | moved                                                                            |
+| `elements/controls/Link.tsx`          | `elements/controls/Link.tsx`                                               | moved; `look="alone"` for a link on a line of its own                            |
+| `elements/controls/native.tsx`        | `elements/controls/native.tsx`, `asked.tsx`                                | moved; `asked.tsx` is what stands around a control                               |
+| `elements/controls/NavLink.tsx`       | `elements/controls/NavLink.tsx`                                            | moved                                                                            |
+| `elements/controls/navlink.css`       | `elements/controls/navlink.css`                                            | moved; `gl-nav-short` for the narrow navigation                                  |
+| `elements/controls/Setting.tsx`       | `elements/controls/Setting.tsx`                                            | moved; its types are in `setting.ts`                                             |
+| `elements/controls/setting.css`       | `elements/controls/setting.css`                                            | moved; follows the width of its place                                            |
+| `elements/controls/Switch.tsx`        | `elements/controls/Switch.tsx`                                             | moved                                                                            |
+| `elements/controls/Tabs.tsx`          | `elements/controls/Tabs.tsx`                                               | moved                                                                            |
+| `elements/controls/tabs.css`          | `elements/controls/tabs.css`                                               | moved                                                                            |
+| `elements/controls/ZorecButton.tsx`   | stays in OpsTend                                                           | draws the figure of OpsTend's assistant                                          |
+| `look/pen.ts`                         | `themes/sketch/pen.ts`                                                     | moved                                                                            |
+| `look/shapes.ts`                      | `themes/sketch/shapes.ts`                                                  | moved                                                                            |
+| `look/underlay.ts`                    | `themes/sketch/painters.ts`                                                | moved                                                                            |
+| `look/typing.ts`                      | `elements/typing.ts`                                                       | moved; `type` is called `typeOut`                                                |
+| `look/motion.ts`                      | `elements/motion.ts`                                                       | started; dialogs come and go, pages and tabs follow                              |
+| `look/motion.css`                     | `themes/sketch/motion.css`                                                 |                                                                                  |
+| `look/marks.css`                      | `elements/marks.css`                                                       | moved; themes only bring strokes                                                 |
+| `look/typed.css`                      | `elements/parts/typed.css`                                                 | moved                                                                            |
+| `look/tokens.css`                     | `themes/sketch/theme.json`, `theme.css`, `fonts.css`, `elements/frame.css` | moved                                                                            |
+| `look/easel.ts`                       | `paint/easel.ts`                                                           | moved; `inking` and `askAgain` follow with `Page`                                |
+| `look/Sketch.tsx`                     | `elements/Frame.tsx`, `paint/paint.ts`                                     | moved; elements leave a place, the theme of the area fills it                    |
+| `look/Typed.tsx`                      | `elements/parts/Typed.tsx`                                                 | moved; types only in themes with `typing`                                        |
+| `look/fonts/Excalifont-Regular.woff2` | `themes/sketch/assets/`                                                    | moved                                                                            |
+| `look/fonts/LICENSE.txt`              | `themes/sketch/assets/Excalifont-LICENSE.txt`                              | moved                                                                            |
+| `look/nav.ts`                         | `elements/navigation.ts`                                                   | the list of areas stays in OpsTend                                               |
+| `look/drawings/Beat.tsx`              | `drawings/Beat.tsx`                                                        |                                                                                  |
+| `look/drawings/Drawing.tsx`           | `drawings/Drawing.tsx`                                                     |                                                                                  |
+| `look/drawings/Flow.tsx`              | `drawings/Flow.tsx`                                                        | strokes come from the theme                                                      |
+| `look/drawings/HostBox.tsx`           | `drawings/HostBox.tsx`                                                     |                                                                                  |
+| `look/drawings/Stations.tsx`          | `drawings/Stations.tsx`                                                    |                                                                                  |
+| `look/drawings/Timeline.tsx`          | `drawings/Timeline.tsx`                                                    |                                                                                  |
+| `look/drawings/drawings.css`          | `drawings/drawings.css`                                                    |                                                                                  |
+| `look/drawings/index.ts`              | `drawings/index.ts`                                                        |                                                                                  |
+| `look/drawings/progress.ts`           | `drawings/progress.ts`                                                     |                                                                                  |
+| `look/zorec/Figure.tsx`               | stays in OpsTend                                                           | the figure; it draws with `themes/sketch/pen`                                    |
+| `look/zorec/Notes.tsx`                | stays in OpsTend                                                           | the figure; it draws with `themes/sketch/pen`                                    |
+| `look/zorec/cable.ts`                 | stays in OpsTend                                                           | the figure; it draws with `themes/sketch/pen`                                    |
+| `look/zorec/moods.ts`                 | stays in OpsTend                                                           | the figure; it draws with `themes/sketch/pen`                                    |
+| `look/zorec/poses.ts`                 | stays in OpsTend                                                           | the figure; it draws with `themes/sketch/pen`                                    |
+| `look/zorec/zorec.css`                | stays in OpsTend                                                           | the figure; it draws with `themes/sketch/pen`                                    |
 
 ## Also moving in, from `web/src/components`
 
@@ -99,7 +99,7 @@ The elements and the hand-drawn look began in [OpsTend](https://github.com/greth
 | ------------------------ | ---------------------------- | ------------------------------------------- |
 | `components/Loading.tsx` | `elements/parts/Loading.tsx` | moved; `Empty` stands there too             |
 | `components/Note.tsx`    | `elements/parts/Text.tsx`    | moved. Its plain form is `<Text quiet>`     |
-| `components/Copy.tsx`    | `elements/controls/Copy.tsx` |                                             |
+| `components/Copy.tsx`    | `elements/controls/Copy.tsx` | moved; `label` is called `name`             |
 | `components/Icon.tsx`    | `elements/parts/Icon.tsx`    | moved; a small set, consumers add their own |
 | `components/Diagram.tsx` | `drawings/Diagram.tsx`       |                                             |
 | `components/mapTheme.ts` | `drawings/mapTheme.ts`       |                                             |
@@ -126,3 +126,7 @@ Found by reading its code and its tests at `47facd7d`; not yet tried on a copy.
 - **An option that is off gives its reason:** `disabled` of an option is a sentence and no longer `true`. In a menu it stands behind the name.
 - **What code may fill in is stricter:** `set` of a number takes a number and not "5", `select` takes the value of an option and not its name, `set` of a switch takes `true` and not "true". The schema of the action says so.
 - **What stands in a closed dialog** is not in the index. In OpsTend it is, when its owner draws it all the time.
+- **Choices are told as value and name:** `pageData` gives `choices: [{ value: "daily", name: "Daily" }]`, and `several: true` where a list of them is taken. OpsTend gives only the values, and its server turns each choice into a text (`_add` in `zorec/page.py`): it has to read `value` and `name` there and tell the model to answer with the value. Until then the model would see the object as Python writes it.
+- **Numbers from a model:** `act` takes "7" for a number and "true" for a yes; `page.invoke` does not. A name in place of a value is refused by both; OpsTend takes it.
+- **Setting:** `inputType="time"` is `type="time"`. `changedAt` is `changed`, a text the app has already written for a person ("3 days ago"). Entries of a list can be typed with new lines: in OpsTend an empty line is taken away while it is typed.
+- **Routes** need `href` and `go`; `hashRoutes` has both. Links to the outside open only `http`, `https`, `mailto` and `tel`.

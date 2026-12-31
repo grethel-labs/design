@@ -123,6 +123,46 @@
   color: var(--gl-muted);
 }
 
+.gl-nav {
+  color: var(--gl-fg);
+}
+.gl-nav[aria-current="page"] {
+  background: var(--gl-soft);
+}
+.gl-count {
+  background: var(--gl-accent);
+  color: var(--gl-on-accent);
+}
+.gl-tabs {
+  border-color: var(--gl-line);
+}
+.gl-tab {
+  color: var(--gl-muted);
+}
+.gl-tab:hover {
+  color: var(--gl-fg);
+}
+.gl-tab:is([aria-selected="true"], [aria-current="page"]) {
+  border-color: var(--gl-accent);
+  color: var(--gl-fg);
+}
+.gl-tabs-choose > summary {
+  border-color: var(--gl-line2);
+  background: var(--gl-card);
+  color: var(--gl-fg);
+}
+.gl-tabs-choose > summary:hover {
+  border-color: var(--gl-accent);
+}
+.gl-tabs-of {
+  color: var(--gl-muted);
+}
+.gl-code {
+  border-color: var(--gl-line2);
+  background: var(--gl-card);
+  color: var(--gl-fg);
+}
+
 .gl-state {
   color: var(--gl-idle);
 }

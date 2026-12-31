@@ -187,6 +187,35 @@
   opacity: 0.6;
 }
 
+:is(.gl-nav, .gl-tab, .gl-tabs-choose > summary, .gl-count) {
+  font-synthesis: none;
+}
+.gl-nav {
+  --gl-ink-fill: var(--gl-soft);
+  font-size: 1.125rem;
+}
+.gl-nav-short {
+  font-size: 0.875rem;
+}
+.gl-nav:hover {
+  text-decoration: underline wavy var(--gl-accent) 1.5px;
+}
+.gl-nav:has(> .gl-frame > .gl-ink) {
+  background: transparent;
+}
+.gl-tab {
+  --gl-ink: var(--gl-accent);
+  --gl-ink-width: 2.2;
+}
+.gl-tabs-choose > summary {
+  --gl-ink: var(--gl-line2);
+  border-color: var(--gl-ink);
+  background: transparent;
+}
+.gl-tabs-choose > summary:hover {
+  --gl-ink: var(--gl-accent);
+}
+
 .gl-state {
   padding: 1px 4px;
   border-radius: 6px;

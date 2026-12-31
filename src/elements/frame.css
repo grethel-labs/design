@@ -13,7 +13,10 @@
   .gl-fact,
   .gl-chip,
   .gl-choice,
-  .gl-tick-box
+  .gl-tick-box,
+  .gl-nav,
+  .gl-tab,
+  .gl-tabs-choose > summary
 ) {
   isolation: isolate;
 }
@@ -39,7 +42,9 @@
     .gl-fact,
     .gl-chip,
     .gl-choice,
-    .gl-tick-box
+    .gl-tick-box,
+    .gl-tab,
+    .gl-tabs-choose > summary
   ):has(> .gl-frame > .gl-ink) {
     border-color: transparent !important;
   }

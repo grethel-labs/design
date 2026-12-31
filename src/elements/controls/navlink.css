@@ -1,0 +1,65 @@
+.gl-nav {
+  position: relative;
+  display: flex;
+  box-sizing: border-box;
+  align-items: center;
+  gap: 12px;
+  min-width: 44px;
+  min-height: 46px;
+  padding: 6px 10px;
+  border-radius: var(--gl-radius-control);
+  font: var(--gl-weight-action) 1.0625rem/1.25 var(--gl-font-action);
+  text-decoration: none;
+}
+.gl-nav:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.gl-nav:focus-visible {
+  outline: 3px solid var(--gl-focus);
+  outline-offset: -3px;
+}
+.gl-nav-name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.gl-nav-short {
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  min-height: 58px;
+  padding: 4px 2px;
+  font-size: 0.875rem;
+  line-height: 1.15;
+  text-align: center;
+}
+.gl-nav-short > .gl-nav-name {
+  flex: none;
+  max-width: 100%;
+}
+.gl-count {
+  display: inline-grid;
+  flex: none;
+  box-sizing: border-box;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 99px;
+  font: var(--gl-weight-action) 0.875rem/1 var(--gl-font-action);
+}
+.gl-nav-short > .gl-count {
+  position: absolute;
+  inset-block-start: 2px;
+  inset-inline-start: calc(50% + 4px);
+}
+@media (forced-colors: active) {
+  .gl-nav[aria-current="page"] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+  .gl-count {
+    border: 1px solid CanvasText;
+  }
+}

@@ -2,10 +2,9 @@
 import type { ReactNode } from "react";
 import type { ActionResult, ControlSpec, Effect } from "../contract/types.ts";
 import { useElement } from "../contract/useElement.ts";
-import { Frame } from "../Frame.tsx";
 import { useSay, type Data, type Named } from "../parts/named.tsx";
 import { useFormMarks, type FormState } from "./formMarks.ts";
-import { offBecause } from "./why.ts";
+import { TickBox } from "./native.tsx";
 
 export type SwitchProps = Named &
   Data &
@@ -49,25 +48,16 @@ export function Switch(props: SwitchProps) {
   const el = useElement(spec, { shape: "box" });
   useFormMarks(id, { edited, missing, problem });
   return (
-    <label {...data} {...el} className="gl-tick">
-      <input
-        type="checkbox"
-        name={field}
-        checked={on}
-        aria-label={children === name ? undefined : name}
-        // Refused with the click already; asked once more, should a browser tell of a change all the same.
-        onChange={(event) => {
-          if (!disabled) onChange(event.target.checked);
-        }}
-        {...(disabled && offBecause(disabled))}
-      />
-      <span className="gl-tick-box">
-        <Frame shape="box" />
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M5 13l5 5L20 6" />
-        </svg>
-      </span>
-      <span className="gl-tick-words">{children}</span>
-    </label>
+    <TickBox
+      data={data}
+      el={el}
+      name={field}
+      checked={on}
+      onTick={onChange}
+      disabled={disabled}
+      aria-label={children === name ? undefined : name}
+    >
+      {children}
+    </TickBox>
   );
 }

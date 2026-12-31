@@ -1,8 +1,15 @@
 "use client";
 export { Button, type ButtonLook, type ButtonProps } from "./controls/Button.tsx";
-export { Choice, type ChoiceProps, type Option } from "./controls/Choice.tsx";
-export { Field, type FieldProps } from "./controls/Field.tsx";
+export { Choice, type ChoiceProps } from "./controls/Choice.tsx";
+export { Copy, type CopyProps } from "./controls/Copy.tsx";
+export { Field, type FieldProps, type TextType } from "./controls/Field.tsx";
+export { FilePick, type FilePickProps } from "./controls/FilePick.tsx";
 export type { FormState } from "./controls/formMarks.ts";
+export { Link, type LinkProps } from "./controls/Link.tsx";
+export type { Option } from "./controls/native.tsx";
+export { NavLink, type NavLinkProps } from "./controls/NavLink.tsx";
+export { Setting, type SettingProps } from "./controls/Setting.tsx";
+export { Tabs, type TabItem, type TabsProps } from "./controls/Tabs.tsx";
 export { Switch, type SwitchProps } from "./controls/Switch.tsx";
 export { Design, type DesignProps } from "./Design.tsx";
 export { AskFirst, type AskFirstProps } from "./parts/AskFirst.tsx";

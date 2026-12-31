@@ -16,6 +16,8 @@ User-visible changes are listed here. Versions come from pull request labels; se
 - A table becomes cards where its place is narrow, also in a small card on a large screen.
 - Windows: `Dialog`, `AskFirst` before an assistant tests something, `LeaveQuestion` before something typed is lost. `SaveBand` for what is not saved yet; `useQuestion`, `useLeaving` and `useUnsaved` for your own.
 - Controls: `Field`, `Choice` (menu, chips, list) and `Switch`; `Button` can be small and hold an icon. What is off says why, for keyboard, finger and screen reader.
+- `Link`, `NavLink`, `Tabs`, `Setting`, `FilePick` and `Copy`. Links and tabs go through the routes of the app.
+- An assistant is told the value and the name of each choice, and may write numbers as text.
 - `Button` with an `id` is in the index of the page, and code can press it.
 - `useTurns` and `Waits`: a page appears from the top down, so nothing moves away. `Typed` and `typeOut`: words that appear as if typed, in themes that do so.
 - Links to one element with `?el=`.

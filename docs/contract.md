@@ -150,15 +150,21 @@ const did = await act(
 
 `pageData` is the page as data. What a person typed is told as its length unless the element says `share: "value"` or the person shares it, and it is taken out wherever the page repeats it, also from the address. Secrets always are. `act` marks, points, fills in or invokes, and says what became of it; changes only with `changes: true`.
 
+What can be chosen is told as value and name, because the page shows "Daily" where the action takes "daily": `choices: [{ value: "daily", name: "Daily" }]`, with `several: true` where a list is taken. For actions of your own, put the names into `enumNames` of the schema, in the order of `enum`. A model writes everything as text, so `act` reads "7" for a number and "true" for a yes. `page.invoke` takes neither.
+
 Put `data-gl-assistant` on the assistant's own window, so that what is typed there is not taken for a part of the page, and `data-gl-private` on fields that hold something secret without being an element.
 
 ## Controls
 
-`Button`, `Field`, `Choice` and `Switch` are in the index with an `id`, and code can use them through `page.invoke`. What they take is strict: a number for a field of type `number`, the `value` of an option, `true` or `false`.
+`Button`, `Field`, `Choice`, `Switch`, `Setting`, `Link`, `NavLink` and `Tabs` are in the index with an `id`, and code can use them through `page.invoke`. What they take is strict: a number for a field of type `number`, the `value` of an option, `true` or `false`.
 
 `disabled` is a sentence, never `true`: "Enter a name first." Below a field or a choice it can always be seen. A button, a switch and a single chip stay within reach and say it when they are pressed or reached with the keyboard.
 
 A form tells a control what to say about its value: `edited`, `missing="A name is needed."`, `problem="At most 9."`. The element is marked as long as that is true.
+
+`to` of a link and `path` of a tab are paths inside your app. Your `routes` turn them into an address with `href` and go there with `go`, so a router of your own is used too. `href` leads out of the app, in a new tab.
+
+`Setting` is one value with its name, help and origin. Its `type` says what is set: a kind of text, `yes-no`, `choice`, `list`, `secret` or `read`. Of a secret only a person learns anything beyond that it exists and when it was changed.
 
 ## The order in which a page appears
 

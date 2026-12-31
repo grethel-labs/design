@@ -101,8 +101,24 @@ const offer = (page: PageView, action: Told, clean: Clean) => ({
   name: action.name,
   effect: action.effect,
   ...(page.personOnly(action) && { by: "person" }),
-  ...(action.input?.enum && { choices: action.input.enum.map((choice) => clean(String(choice))) }),
+  ...choices(action.input, clean),
 });
+
+/** What can be chosen: the value an action takes, and what the page calls it. The page shows "Daily"
+ * where the action takes "daily". */
+function choices(input: Schema | undefined, clean: Clean) {
+  const from = input?.enum ? input : input?.items;
+  if (!from?.enum) return {};
+  const names = from.enumNames;
+  return {
+    choices: from.enum.map((value, i) => ({
+      value: clean(String(value)),
+      ...(names?.[i] !== undefined && { name: clean(names[i]) }),
+    })),
+    // A list of them, not only one.
+    ...(from !== input && { several: true }),
+  };
+}
 
 // --- what it does ----------------------------------------------------------------------
 
@@ -179,7 +195,8 @@ async function invoke(
   return { did: "filled", thing };
 }
 
-/** The value in the form the action takes: a text may come as JSON or as it is, a list line by line. */
+/** The value in the form the action takes. A model writes everything as text: "7" for a number, a list
+ * line by line, a text as JSON or as it is. What cannot be meant is left as it came, and refused. */
 function shaped(value: string, schema?: Schema): unknown {
   let read: unknown = value;
   try {
@@ -188,7 +205,20 @@ function shaped(value: string, schema?: Schema): unknown {
     // It is a plain text.
   }
   if (schema?.type === "string") return typeof read === "string" ? read : value;
-  if (schema?.type === "array" && !Array.isArray(read)) return value.split("\n");
+  if (schema?.type === "array") {
+    const list: unknown[] = Array.isArray(read) ? read : value.split("\n");
+    return list.map((item) => meant(item, schema.items));
+  }
+  return meant(read, schema);
+}
+
+/** A number or a yes that was written as text. */
+function meant(read: unknown, schema?: Schema): unknown {
+  if (typeof read !== "string") return read;
+  const text = read.trim();
+  if ((schema?.type === "number" || schema?.type === "integer") && /^[+-]?\d+(\.\d+)?$/.test(text))
+    return Number(text);
+  if (schema?.type === "boolean" && /^(true|false)$/.test(text)) return text === "true";
   return read;
 }
 

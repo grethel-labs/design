@@ -69,6 +69,8 @@ export interface Schema {
   title?: string;
   description?: string;
   enum?: unknown[];
+  /** What a person sees for each of `enum`, in the same order: "Daily" for "daily". */
+  enumNames?: string[];
   properties?: Record<string, Schema>;
   required?: string[];
   items?: Schema;

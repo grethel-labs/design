@@ -1,0 +1,117 @@
+/* On a wide screen every tab is seen; on a narrow one the row scrolls sideways, unless it may wrap. */
+.gl-tabs {
+  display: flex;
+  gap: 4px;
+  /* Room for a drawn stroke under the open one. */
+  padding-bottom: 3px;
+  border-bottom: 1px solid;
+  outline: 0;
+  overflow-x: auto;
+}
+.gl-tab {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  box-sizing: border-box;
+  align-items: center;
+  gap: 0.3em;
+  min-width: 44px;
+  min-height: 44px;
+  margin: 0;
+  padding: 6px 14px;
+  border: 0 solid transparent;
+  border-bottom-width: 2px;
+  background: none;
+  font: var(--gl-weight-action) 1.0625rem/1.25 var(--gl-font-action);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.gl-tab > .gl-frame {
+  inset: 0;
+}
+.gl-tab:focus-visible,
+.gl-tabs-choose > summary:focus-visible {
+  outline: 3px solid var(--gl-focus);
+  outline-offset: -3px;
+}
+.gl-tabs-wrap {
+  flex-wrap: wrap;
+  overflow-x: visible;
+}
+.gl-tabs-wrap > .gl-tab {
+  flex: 0 1 auto;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+@media (min-width: 760px) {
+  .gl-tabs {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+}
+/* As many as possible fit before the row scrolls. */
+@media (max-width: 759px) {
+  .gl-tabs {
+    gap: 0;
+  }
+  .gl-tabs > .gl-tab {
+    padding-inline: 10px;
+    font-size: 1rem;
+  }
+}
+
+/* Too many for a phone: one button, and they stand under each other. */
+.gl-tabs-choose > summary {
+  position: relative;
+  display: flex;
+  box-sizing: border-box;
+  align-items: center;
+  gap: 0.3em;
+  min-height: 44px;
+  padding: 6px 14px;
+  border: var(--gl-border) solid;
+  border-radius: var(--gl-radius-control);
+  font: var(--gl-weight-action) 1.0625rem/1.25 var(--gl-font-action);
+  list-style: none;
+  cursor: pointer;
+}
+.gl-tabs-choose > summary::-webkit-details-marker {
+  display: none;
+}
+.gl-tabs-choose > summary::after {
+  width: 7px;
+  height: 7px;
+  margin-inline: auto 4px;
+  border: solid;
+  border-width: 0 2px 2px 0;
+  rotate: 45deg;
+  translate: 0 -2px;
+  content: "";
+}
+.gl-tabs-choose[open] > summary::after {
+  rotate: 225deg;
+  translate: 0 2px;
+}
+.gl-tabs-choose > summary > b {
+  min-width: 0;
+  font-weight: inherit;
+  overflow-wrap: anywhere;
+}
+.gl-tabs-list {
+  display: grid;
+  padding-top: 4px;
+}
+.gl-tabs-list > .gl-tab {
+  justify-self: start;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  text-align: start;
+  white-space: normal;
+}
+@media (forced-colors: active) {
+  .gl-tab:is([aria-selected="true"], [aria-current="page"]) {
+    border-bottom: 3px solid Highlight;
+  }
+}

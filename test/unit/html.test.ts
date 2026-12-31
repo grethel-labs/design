@@ -30,6 +30,10 @@ const tidy = (html: string) =>
     .replaceAll('=""', "")
     .replace("inputMode=", "inputmode=")
     .replace(/\s+/g, " ")
+    // The order of attributes means nothing.
+    .replace(/<([a-z]\w*)((?: [\w-]+(?:="[^"]*")?)+)/g, (_, tag: string, attributes: string) =>
+      [`<${tag}`, ...attributes.match(/[\w-]+(?:="[^"]*")?/g)!.toSorted()].join(" "),
+    )
     .replace(/\s*(\/?>|<)\s*/g, (_, sign: string) => sign.replace("/", ""))
     .trim();
 
@@ -44,7 +48,7 @@ test("the documented HTML is what React renders", () => {
   const documented = shown.map(([, name]) => name);
   expect(documented.toSorted()).toEqual(
     Object.keys(examples)
-      .filter((name) => !["button/long", "table/six", "table/empty"].includes(name))
+      .filter((name) => !["button/long", "table/six", "table/empty", "tabs/choose"].includes(name))
       .toSorted(),
   );
   for (const [, name, html] of shown) {
