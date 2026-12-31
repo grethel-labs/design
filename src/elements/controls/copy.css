@@ -1,0 +1,27 @@
+.gl-copy {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: start;
+}
+.gl-code {
+  display: block;
+  box-sizing: border-box;
+  min-height: 44px;
+  max-height: 96px;
+  padding: 10px 12px;
+  border: 1px solid;
+  border-radius: var(--gl-radius-control);
+  font: 400 0.875rem/1.5 var(--gl-font-mono);
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+.gl-code-block {
+  max-height: 280px;
+  overflow-wrap: normal;
+  white-space: pre;
+}
+.gl-code:focus-visible {
+  outline: 3px solid var(--gl-focus);
+  outline-offset: 2px;
+}

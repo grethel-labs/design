@@ -1,11 +1,11 @@
 // Something to type into.
-import type { InputHTMLAttributes, TextareaHTMLAttributes } from "react";
+import type { InputHTMLAttributes } from "react";
 import type { ActionResult, ControlSpec } from "../contract/types.ts";
 import { useElement } from "../contract/useElement.ts";
-import { Frame } from "../Frame.tsx";
-import { classes, useSay, type Named } from "../parts/named.tsx";
+import { useSay, type Named } from "../parts/named.tsx";
 import { Asked, type AskedProps } from "./asked.tsx";
 import { useFormMarks } from "./formMarks.ts";
+import { TextBox } from "./native.tsx";
 
 type Native = Pick<
   InputHTMLAttributes<HTMLInputElement>,
@@ -24,23 +24,17 @@ type Native = Pick<
   | "step"
 >;
 
+/** What is typed into one line. */
+export type TextType =
+  "text" | "search" | "number" | "email" | "url" | "tel" | "date" | "time" | "datetime-local";
+
 export type FieldProps = Named &
   AskedProps &
   Native & {
     name: string;
     value: string;
     onChange: (value: string) => void;
-    type?:
-      | "text"
-      | "search"
-      | "number"
-      | "email"
-      | "url"
-      | "tel"
-      | "date"
-      | "time"
-      | "datetime-local"
-      | "password";
+    type?: TextType | "password";
     /** A key or token that is not hidden while it is typed: treated like a password all the same. Say so
      * from the start. */
     secret?: boolean;
@@ -56,7 +50,7 @@ export type FieldProps = Named &
   };
 
 /** Values that say nothing about a person. */
-const OPEN = /^(number|date|time|datetime-local)$/;
+export const OPEN = /^(number|date|time|datetime-local)$/;
 
 export function Field(props: FieldProps) {
   const { id, name, value, onChange, type = "text", secret, share, lines, mono, field } = props;
@@ -96,30 +90,23 @@ export function Field(props: FieldProps) {
   useFormMarks(id, { edited, missing, problem });
   return (
     <Asked {...data} {...{ name, help, labelHidden, disabled, missing, problem }}>
-      {({ id: own, describedBy }) => {
-        const all = {
-          ...native,
-          id: own,
-          name: field,
-          value,
-          className: classes("gl-input", mono && "gl-input-mono"),
-          disabled: Boolean(disabled),
-          "aria-invalid": problem ? (true as const) : undefined,
-          "aria-describedby": describedBy,
-          "data-gl-private": hidden ? "" : undefined,
-          onChange: (event: { target: { value: string } }) => onChange(event.target.value),
-        };
-        return (
-          <span {...el} className="gl-box">
-            <Frame shape="box" />
-            {lines ? (
-              <textarea {...(all as TextareaHTMLAttributes<HTMLTextAreaElement>)} rows={lines} />
-            ) : (
-              <input {...all} type={type} />
-            )}
-          </span>
-        );
-      }}
+      {({ id: own, describedBy }) => (
+        <TextBox
+          {...native}
+          el={el}
+          id={own}
+          name={field}
+          type={type}
+          value={value}
+          onText={onChange}
+          lines={lines}
+          mono={mono}
+          hidden={hidden}
+          disabled={Boolean(disabled)}
+          aria-invalid={problem ? true : undefined}
+          aria-describedby={describedBy}
+        />
+      )}
     </Asked>
   );
 }

@@ -13,6 +13,10 @@ export interface Routes {
   current: () => string;
   /** Tells when the address has changed. Returns how to stop. */
   watch: (tell: () => void) => () => void;
+  /** What a link to a path of the app has as its address: "/apps" is "#/apps" here. */
+  href: (path: string) => string;
+  /** Go to a path of the app: a link, a tab, or code did so. */
+  go: (path: string) => void;
   /** Holds a person on the page while the guard says so. Returns how to stop. Left out, only
    * reloading and closing are asked about, by the browser. */
   hold?: (guard: Guard) => () => void;
@@ -35,6 +39,10 @@ export const hashRoutes: Routes = {
   watch(tell) {
     addEventListener("hashchange", tell);
     return () => removeEventListener("hashchange", tell);
+  },
+  href: (path) => `#${path}`,
+  go: (path) => {
+    location.hash = path;
   },
   hold: holdHash,
 };

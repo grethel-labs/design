@@ -15,6 +15,7 @@
   font: var(--gl-weight-action) 1rem/1.25 var(--gl-font-action);
   overflow-wrap: anywhere;
   text-align: center;
+  text-decoration: none;
   cursor: pointer;
   transition:
     background-color var(--gl-t-fast) var(--gl-ease-out),

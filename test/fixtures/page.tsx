@@ -19,14 +19,17 @@ const listeners = new Set<() => void>();
 /** An app with real paths. */
 const routes: Routes = {
   current: () => address,
+  href: (path) => path,
+  go: (path) => app.go(path),
   watch: (tell) => (listeners.add(tell), () => void listeners.delete(tell)),
 };
-Object.assign(window, {
+const app = {
   go(to: string) {
     address = to;
     for (const tell of listeners) tell();
   },
-});
+};
+Object.assign(window, app);
 
 const Part = ({ spec, children }: { spec: AnySpec; children?: ReactNode }) => (
   <p {...useElement(spec)}>

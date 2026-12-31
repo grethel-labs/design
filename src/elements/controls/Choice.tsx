@@ -1,21 +1,12 @@
 // One of several: a menu, chips beside each other, or a list with a sentence for each.
-import type { ReactNode } from "react";
-import type { ActionResult, ControlSpec, Effect } from "../contract/types.ts";
+import type { ActionResult, ControlSpec, Effect, Schema } from "../contract/types.ts";
 import { useElement } from "../contract/useElement.ts";
 import { Frame } from "../Frame.tsx";
 import { useSay, type Named } from "../parts/named.tsx";
 import { Asked, type AskedProps } from "./asked.tsx";
 import { useFormMarks } from "./formMarks.ts";
+import { SelectBox, type Option } from "./native.tsx";
 import { offBecause } from "./why.ts";
-
-export interface Option {
-  value: string;
-  name: string;
-  /** One sentence on what choosing it means; seen in a list. */
-  help?: ReactNode;
-  /** Why it cannot be chosen, as a sentence. */
-  disabled?: string | false;
-}
 
 export type ChoiceProps = Named &
   AskedProps & {
@@ -32,6 +23,17 @@ export type ChoiceProps = Named &
     /** The `name` of the native field in its form. */
     field?: string;
   };
+
+/** What an action takes that chooses one of these: the value of an option. The names go along for whoever
+ * only knows what a person sees. */
+export const oneOf = (options: readonly Option[]): Schema => {
+  const free = options.filter((option) => !option.disabled);
+  return {
+    type: "string",
+    enum: free.map(({ value }) => value),
+    enumNames: free.map(({ name }) => name),
+  };
+};
 
 export function Choice(props: ChoiceProps) {
   const {
@@ -70,7 +72,7 @@ export function Choice(props: ChoiceProps) {
           {
             name: "select",
             effect: ask ? "change" : effect,
-            input: { type: "string", enum: free.map((option) => option.value) },
+            input: oneOf(options),
             run: select,
           },
         ],
@@ -97,25 +99,17 @@ export function Choice(props: ChoiceProps) {
             </div>
           );
         return (
-          <span {...el} className="gl-box">
-            <Frame shape="box" />
-            <select
-              className="gl-input"
-              id={own}
-              name={field}
-              value={value}
-              disabled={off}
-              aria-invalid={problem ? true : undefined}
-              aria-describedby={describedBy}
-              onChange={(event) => onChange(event.target.value)}
-            >
-              {options.map(({ value, name, disabled }) => (
-                <option key={value} value={value} disabled={Boolean(disabled)}>
-                  {disabled ? `${name} (${disabled})` : name}
-                </option>
-              ))}
-            </select>
-          </span>
+          <SelectBox
+            el={el}
+            id={own}
+            name={field}
+            value={value}
+            options={options}
+            onText={onChange}
+            disabled={off}
+            aria-invalid={problem ? true : undefined}
+            aria-describedby={describedBy}
+          />
         );
       }}
     </Asked>
@@ -129,7 +123,7 @@ interface Several {
   off: boolean;
 }
 
-const Chips = ({ options, value: now, onChange, off }: Several) =>
+export const Chips = ({ options, value: now, onChange, off }: Several) =>
   options.map(({ value, name, disabled }) => (
     <button
       key={value}
@@ -145,7 +139,13 @@ const Chips = ({ options, value: now, onChange, off }: Several) =>
     </button>
   ));
 
-const Radios = ({ options, value: now, onChange, off, name: field }: Several & { name: string }) =>
+export const Radios = ({
+  options,
+  value: now,
+  onChange,
+  off,
+  name: field,
+}: Several & { name: string }) =>
   options.map(({ value, name, help, disabled }) => (
     <label key={value} className="gl-choice">
       <Frame shape="box" seed={value} />
