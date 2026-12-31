@@ -1,8 +1,26 @@
 /** @jsxImportSource react */
 // Every element in every state. The gallery shows them; test/unit/html.test.ts compares them with
-// the HTML in docs/html.md. Forms without a React element yet are written with their classes.
+// the HTML in docs/html.md. Fields and the dialog have no React
+// element yet and are written with their classes.
 import type { ReactElement } from "react";
-import { Button } from "@grethel-labs/design/elements";
+import {
+  BigFact,
+  Button,
+  Empty,
+  Fact,
+  Facts,
+  Groups,
+  Icon,
+  List,
+  Loading,
+  Meter,
+  Note,
+  Section,
+  State,
+  Table,
+  Text,
+  type Column,
+} from "@grethel-labs/design/elements";
 
 /** Makes an id for one place in the page: the gallery shows every example several times. */
 export type Id = (name: string) => string;
@@ -77,96 +95,135 @@ const field = (id: Id): Record<string, ReactElement> => ({
 });
 
 const state: Record<string, ReactElement> = {
-  "state/ok": <span className="gl-state gl-state-ok">running</span>,
-  "state/warn": <span className="gl-state gl-state-warn">3 days old</span>,
-  "state/bad": <span className="gl-state gl-state-bad">not reachable</span>,
-  "state/info": <span className="gl-state gl-state-info">waiting</span>,
-  "state/idle": <span className="gl-state">off</span>,
+  "state/ok": <State tone="ok">running</State>,
+  "state/warn": <State tone="warn">3 days old</State>,
+  "state/bad": <State tone="bad">not reachable</State>,
+  "state/info": <State tone="info">waiting</State>,
+  "state/idle": <State>off</State>,
+  "state/plain": <State tone="plain">version 4</State>,
 };
 
 const card: Record<string, ReactElement> = {
   "card/plain": (
-    <section className="gl-card">
-      <span className="gl-frame" data-gl-frame="box" aria-hidden="true" />
-      <header className="gl-card-head">
-        <h3>Storage</h3>
-      </header>
-      <div className="gl-card-body">
-        <p>120 GB of 400 GB are in use.</p>
-      </div>
-    </section>
+    <Section title="Storage" level={3}>
+      <p>120 GB of 400 GB are in use.</p>
+    </Section>
   ),
   "card/main": (
-    <section className="gl-card gl-card-main">
-      <span className="gl-frame" data-gl-frame="box" aria-hidden="true" />
-      <header className="gl-card-head">
-        <h3>Photos</h3>
-        <span className="gl-state gl-state-ok">running</span>
-      </header>
-      <div className="gl-card-body">
-        <p>The last backup is from today, 02:10.</p>
-      </div>
-    </section>
+    <Section title="Photos" level={3} main action={<State tone="ok">running</State>}>
+      <p>The last backup is from today, 02:10.</p>
+    </Section>
+  ),
+  "card/sub": (
+    <Section title="Backups" level={3} sub="Every night at two">
+      <p>14 are kept.</p>
+    </Section>
   ),
 };
 
-const table: Record<string, ReactElement> = {
-  "table/plain": (
-    <table className="gl-table" role="table">
-      <thead role="rowgroup">
-        <tr role="row">
-          <th role="columnheader" scope="col">
-            App
-          </th>
-          <th role="columnheader" scope="col">
-            State
-          </th>
-          <th role="columnheader" scope="col" className="gl-number">
-            Memory
-          </th>
-        </tr>
-      </thead>
-      <tbody role="rowgroup">
-        <tr role="row">
-          <th role="rowheader" scope="row">
-            Photos
-          </th>
-          <td role="cell" data-label="State">
-            <span className="gl-state gl-state-ok">running</span>
-          </td>
-          <td role="cell" data-label="Memory" className="gl-number">
-            1,240 MB
-          </td>
-        </tr>
-        <tr role="row">
-          <th role="rowheader" scope="row">
-            Wiki
-          </th>
-          <td role="cell" data-label="State">
-            <span className="gl-state gl-state-bad">stopped</span>
-          </td>
-          <td role="cell" data-label="Memory" className="gl-number">
-            0 MB
-          </td>
-        </tr>
-      </tbody>
-    </table>
+interface App {
+  key: string;
+  name: string;
+  state: "running" | "stopped";
+  memory: string;
+}
+const APPS: App[] = [
+  { key: "photos", name: "Photos", state: "running", memory: "1,240 MB" },
+  { key: "wiki", name: "Wiki", state: "stopped", memory: "0 MB" },
+];
+const apps = {
+  name: "Apps",
+  items: APPS,
+  idOf: (app: App) => app.key,
+  nameOf: (app: App) => app.name,
+};
+const Running = ({ app }: { app: App }) => (
+  <State tone={app.state === "running" ? "ok" : "bad"}>{app.state}</State>
+);
+const columns: Column<App>[] = [
+  { key: "app", name: "App", head: true, cell: (app) => app.name },
+  { key: "state", name: "State", cell: (app) => <Running app={app} /> },
+  { key: "memory", name: "Memory", numbers: true, cell: (app) => app.memory },
+];
+const WIDE: Column<App>[] = [
+  ...columns,
+  { key: "address", name: "Address", cell: (app) => `${app.key}.internal.example.org` },
+  { key: "backup", name: "Last backup", cell: () => "today, 02:10" },
+  { key: "room", name: "Speicherplatzverbrauch", numbers: true, cell: () => "120,000 MB" },
+];
+
+const table = (id: Id): Record<string, ReactElement> => ({
+  "table/plain": <Table id={id("apps")} {...apps} columns={columns} />,
+  "table/six": <Table id={id("six")} {...apps} columns={WIDE} />,
+  "table/empty": (
+    <Table id={id("none")} {...apps} items={[]} columns={columns} empty="No apps yet." />
   ),
+});
+
+const list = (id: Id): Record<string, ReactElement> => ({
+  "list/plain": (
+    <List id={id("list")} {...apps}>
+      {(app) => (
+        <>
+          <span>{app.name}</span>
+          <Running app={app} />
+        </>
+      )}
+    </List>
+  ),
+  "list/groups": (
+    <Groups
+      id={id("groups")}
+      {...apps}
+      groupOf={(app) => app.state}
+      groupName={(group) => `Apps that are ${group}`}
+      heading={(group, { length }) => <span>{`${group}: ${length}`}</span>}
+      openAtFirst={([app]) => app!.state === "running"}
+    >
+      {(app) => <span>{app.name}</span>}
+    </Groups>
+  ),
+});
+
+const facts: Record<string, ReactElement> = {
+  "fact/plain": (
+    <Facts>
+      <Fact name="Version" value="4.2" />
+      <Fact name="Address">
+        <a href="https://photos.example.org">photos.example.org</a>
+      </Fact>
+    </Facts>
+  ),
+  "fact/big": <BigFact name="Apps" value="24" hint="2 need you" />,
+  "fact/meter": <Meter name="Memory" value={12} max={32} />,
+  "fact/meter-warn": <Meter name="Storage" value={320} max={400} />,
+  "fact/meter-bad": <Meter name="Backups" value={39} max={40} />,
+  "fact/meter-unknown": <Meter name="Processor" max={100} />,
+};
+
+const texts: Record<string, ReactElement> = {
+  "text/plain": <Text>Updates come in the night.</Text>,
+  "text/quiet": <Text quiet>Last looked at 02:10.</Text>,
+  "note/info": <Note>The app restarts once.</Note>,
+  "note/ok": <Note tone="ok">The backup can be read.</Note>,
+  "note/warn": <Note tone="warn">This backup is 3 days old.</Note>,
+  "note/bad": (
+    <Note tone="bad" alert>
+      The disk is full.
+    </Note>
+  ),
+  "icon/plain": <Icon name="server" />,
 };
 
 const places: Record<string, ReactElement> = {
   "place/empty": (
-    <div className="gl-empty">
+    <Empty>
       <h3>No apps yet</h3>
       <p>Get the first one from the catalogue.</p>
       <Button look="primary">Open the catalogue</Button>
-    </div>
+    </Empty>
   ),
-  "place/loading": (
-    <div className="gl-loading" role="status">
-      <p>Loading photos</p>
-    </div>
-  ),
+  "place/loading": <Loading>Loading photos</Loading>,
 };
 
 const dialog = (id: Id): Record<string, ReactElement> => ({
@@ -196,7 +253,10 @@ export const groups = (id: Id): Record<string, Record<string, ReactElement>> => 
   Field: field(id),
   State: state,
   Card: card,
-  Table: table,
+  Table: table(id),
+  List: list(id),
+  Facts: facts,
+  "Text and notes": texts,
   "Empty and loading": places,
   Dialog: dialog(id),
 });

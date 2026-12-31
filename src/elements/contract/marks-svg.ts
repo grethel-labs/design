@@ -12,6 +12,9 @@ const BADGES: Record<MarkKind, string> = {
   done: "✓",
 };
 const OWN = "[data-mark-part]";
+/** What the outline is copied without: words, and HTML inside a drawing. */
+const WORDS = "text, title, desc, script, foreignObject";
+const DOES = /^(id|role|tabindex|focusable|autofocus|contenteditable|data-.*|aria-.*|on.*)$/i;
 
 export const drawnBySvg = (node: Element): node is SVGGraphicsElement =>
   node instanceof SVGElement && node.ownerSVGElement !== null;
@@ -54,13 +57,15 @@ function outline(node: SVGGraphicsElement): SVGElement {
   const copy = make("g");
   for (const each of parts) {
     const clone = each.cloneNode(true) as Element;
-    clone.querySelectorAll(`text, title, desc, ${OWN}`).forEach((words) => words.remove());
-    if (!clone.matches("text, title, desc")) copy.append(clone);
+    clone.querySelectorAll(`${WORDS}, ${OWN}`).forEach((words) => words.remove());
+    if (!clone.matches(WORDS)) copy.append(clone);
   }
-  // Nothing that names the original: it would be found, styled or counted twice.
+  // Nothing that names the original: it would be found, styled or counted twice. And nothing that does
+  // something: the copy is hidden from screen readers, so nobody may get to it with the keyboard.
   for (const each of copy.querySelectorAll("*"))
     for (const name of each.getAttributeNames())
-      if (/^(id$|data-|aria-)/.test(name)) each.removeAttribute(name);
+      if (DOES.test(name) || (name.endsWith("href") && each.localName === "a"))
+        each.removeAttribute(name);
   return copy;
 }
 

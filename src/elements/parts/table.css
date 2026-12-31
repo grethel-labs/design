@@ -1,13 +1,64 @@
+/* A table, or a card for each row where there is little room. That depends on the place it stands in and
+   not on the screen, and on how many columns it has. Two switches say which of the two it is, as they do
+   for light and dark (area.css): `var(--gl-wide, a) var(--gl-cards, b)` is `a` in a table and `b` on
+   cards. Themes use them too. */
+.gl-table-place {
+  min-width: 0;
+  container: gl-table / inline-size;
+}
 .gl-table {
+  --gl-wide: initial;
+  --gl-cards: ;
+}
+@container gl-table (max-width: 480px) {
+  .gl-table {
+    --gl-wide: ;
+    --gl-cards: initial;
+  }
+}
+@container gl-table (max-width: 720px) {
+  .gl-table:has(> thead th:nth-child(5)) {
+    --gl-wide: ;
+    --gl-cards: initial;
+  }
+}
+
+.gl-table {
+  display: var(--gl-wide, table) var(--gl-cards, block);
   width: 100%;
   border-collapse: collapse;
 }
+.gl-table tbody {
+  display: var(--gl-wide, table-row-group) var(--gl-cards, block);
+}
+/* Cells show their column from `data-label`; screen readers get it from the head, which stays in place
+   unseen. Some browsers forget that a table is one when its `display` changes, so the HTML names the
+   roles as well (docs/html.md). */
+.gl-table thead {
+  position: var(--gl-wide, static) var(--gl-cards, absolute);
+  width: var(--gl-wide, auto) var(--gl-cards, 1px);
+  height: var(--gl-wide, auto) var(--gl-cards, 1px);
+  overflow: var(--gl-wide, visible) var(--gl-cards, hidden);
+  clip-path: var(--gl-wide, none) var(--gl-cards, inset(50%));
+}
+.gl-table tbody tr {
+  display: var(--gl-wide, table-row) var(--gl-cards, grid);
+  gap: 4px;
+  padding: var(--gl-wide, 0) var(--gl-cards, 12px 0);
+  border-bottom: var(--gl-wide, 0) var(--gl-cards, 1px) solid;
+}
 .gl-table :is(th, td) {
-  padding: 11px 12px 11px 0;
-  border-bottom: 1px solid;
+  padding: var(--gl-wide, 11px 12px 11px 0) var(--gl-cards, 0);
+  border-bottom: var(--gl-wide, 1px) var(--gl-cards, 0) solid;
   overflow-wrap: anywhere;
   text-align: start;
   vertical-align: baseline;
+}
+.gl-table tbody :is(th, td) {
+  display: var(--gl-wide, table-cell) var(--gl-cards, flex);
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 16px;
 }
 .gl-table :is(th, td):last-child {
   padding-inline-end: 0;
@@ -18,6 +69,7 @@
 .gl-table tbody th {
   font-weight: var(--gl-weight-action);
 }
+.gl-table tbody tr:last-child,
 .gl-table tbody tr:last-child > * {
   border-bottom: 0;
 }
@@ -26,41 +78,7 @@
   font-variant-numeric: tabular-nums;
   text-align: end;
 }
-
-/* On a phone each row becomes a card. Every cell shows its column from `data-label`; screen readers
-   get it from the head, which stays in place unseen. Some browsers forget that a table is one when
-   its `display` changes, so the HTML names the roles as well (docs/html.md). */
-@media (max-width: 600px) {
-  .gl-table,
-  .gl-table tbody {
-    display: block;
-  }
-  .gl-table thead {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
-  .gl-table tbody tr {
-    display: grid;
-    gap: 4px;
-    padding: 12px 0;
-    border-bottom: 1px solid;
-  }
-  .gl-table tbody tr:last-child {
-    border-bottom: 0;
-  }
-  .gl-table tbody :is(th, td) {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 2px 16px;
-    padding: 0;
-    border: 0;
-  }
-  .gl-table td::before {
-    content: attr(data-label);
-    content: attr(data-label) / "";
-  }
+.gl-table td::before {
+  content: var(--gl-wide, none) var(--gl-cards, attr(data-label));
+  content: var(--gl-wide, none) var(--gl-cards, attr(data-label) / "");
 }

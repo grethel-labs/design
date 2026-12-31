@@ -120,6 +120,20 @@ function Shown() {
   );
 }
 
+/** Its author forgot to say from the start that it is secret. */
+function Late() {
+  const [secret, turn] = useState(false);
+  const kind = secret ? "password" : "field";
+  const spec = { id: "late", kind, name: "Late", value: "told too early", actions: [] } as AnySpec;
+  return (
+    <p {...useElement(spec)}>
+      <button type="button" onClick={() => turn(!secret)}>
+        Turn
+      </button>
+    </p>
+  );
+}
+
 function Form() {
   const [value, type] = useState("");
   const count = value ? 1 : 0;
@@ -170,6 +184,7 @@ function App() {
           <Part key={spec.id} spec={spec} />
         ))}
         <Shown />
+        <Late />
         <Form />
       </main>
       {asking && <Questions />}

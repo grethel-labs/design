@@ -1,0 +1,57 @@
+.gl-list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.gl-row {
+  position: relative;
+  display: flex;
+  box-sizing: border-box;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  min-height: 52px;
+  padding: 8px 0;
+  border-bottom: 1px solid;
+}
+.gl-row > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.gl-row:last-child {
+  border-bottom: 0;
+}
+/* What takes the whole width of a row, so that a state can stand at its end. */
+.gl-row > .gl-wide {
+  flex: 1 1 100%;
+}
+
+.gl-group {
+  border-bottom: 1px solid;
+}
+.gl-group:last-child {
+  border-bottom: 0;
+}
+/* The whole heading opens and closes the group, and is high enough for a finger. */
+.gl-group > summary {
+  box-sizing: border-box;
+  min-height: 48px;
+  padding: 10px 0;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.gl-group > summary > * {
+  display: inline-flex;
+  max-width: calc(100% - 1.5em);
+  vertical-align: top;
+}
+.gl-group > .gl-list-bounded {
+  max-height: min(60vh, 24rem);
+  overflow-y: auto;
+  padding-inline: 2px 8px;
+}
+:is(.gl-group > summary, .gl-group > .gl-list, .gl-big):focus-visible {
+  outline: 3px solid var(--gl-focus);
+  outline-offset: 2px;
+}

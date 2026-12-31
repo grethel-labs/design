@@ -101,8 +101,47 @@
   color: var(--gl-info);
 }
 
-.gl-table :is(th, td, tr) {
+:is(.gl-table :is(th, td, tr), .gl-row, .gl-fact, .gl-group) {
   border-color: var(--gl-line);
+}
+:is(.gl-fact dt, .gl-sub, .gl-text-quiet) {
+  color: var(--gl-muted);
+}
+.gl-big[role="link"]:hover {
+  border-color: var(--gl-accent);
+}
+.gl-meter {
+  border-color: var(--gl-line2);
+}
+.gl-meter rect {
+  fill: var(--gl-accent);
+}
+.gl-meter-warn rect {
+  fill: var(--gl-warn);
+}
+.gl-meter-bad rect {
+  fill: var(--gl-bad);
+}
+
+.gl-note {
+  border-color: var(--gl-info);
+  background: var(--gl-info-soft);
+  color: var(--gl-info);
+}
+.gl-note-ok {
+  border-color: var(--gl-ok);
+  background: var(--gl-ok-soft);
+  color: var(--gl-ok);
+}
+.gl-note-warn {
+  border-color: var(--gl-warn);
+  background: var(--gl-warn-soft);
+  color: var(--gl-warn);
+}
+.gl-note-bad {
+  border-color: var(--gl-bad);
+  background: var(--gl-bad-soft);
+  color: var(--gl-bad);
 }
 .gl-table thead th {
   border-color: var(--gl-line2);

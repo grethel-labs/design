@@ -4,7 +4,7 @@
 .gl-frame {
   display: none;
 }
-:is(.gl-button, .gl-card, .gl-box, .gl-dialog) {
+:is(.gl-button, .gl-card, .gl-box, .gl-dialog, .gl-row, .gl-fact) {
   isolation: isolate;
 }
 @media screen and (forced-colors: none) {
@@ -20,9 +20,16 @@
     z-index: -1;
     pointer-events: none;
   }
-  :is(.gl-button, .gl-card, .gl-box, .gl-dialog):has(> .gl-frame > .gl-ink) {
+  :is(.gl-button, .gl-card, .gl-box, .gl-dialog, .gl-row, .gl-fact):has(> .gl-frame > .gl-ink) {
     border-color: transparent !important;
   }
+}
+/* A row has a line below it, and the last one none. */
+:is(.gl-row, .gl-fact) > .gl-frame {
+  inset: 0 0 -1px;
+}
+:is(.gl-row, .gl-fact):last-child > .gl-frame {
+  display: none;
 }
 /* What is drawn. Only on a screen, see above. */
 .gl-ink {

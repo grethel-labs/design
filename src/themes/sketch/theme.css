@@ -100,7 +100,7 @@
   padding: 14px 18px;
   border-bottom: 1px solid var(--gl-line);
 }
-.gl-card-body {
+.gl-card-body:not(.gl-card-flush) {
   padding: 16px 18px;
 }
 .gl-card-head :is(h1, h2, h3, h4),
@@ -140,11 +140,21 @@
   border-color: var(--gl-line);
   font-size: 1rem;
 }
-@media (min-width: 601px) {
-  .gl-table :is(th, td) {
-    padding: 10px 14px;
-    vertical-align: middle;
-  }
+.gl-table :is(th, td) {
+  padding: var(--gl-wide, 10px 14px) var(--gl-cards, 0);
+  vertical-align: middle;
+}
+
+:is(.gl-row, .gl-fact) {
+  --gl-ink: var(--gl-line);
+  border-color: var(--gl-line);
+}
+.gl-big[role="link"]:hover {
+  --gl-ink: var(--gl-accent);
+  --gl-ink-width: 2.2;
+}
+.gl-big-value {
+  font-synthesis: none;
 }
 
 :is(.gl-empty, .gl-loading) {

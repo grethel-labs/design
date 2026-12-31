@@ -11,6 +11,7 @@
     "jsx-a11y/no-redundant-roles": [
       "error",
       {
+        "ul": ["list"],
         "table": ["table"],
         "thead": ["rowgroup"],
         "tbody": ["rowgroup"],

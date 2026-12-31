@@ -167,6 +167,44 @@ test("a mark on a drawing keeps its look, whatever the drawing says about its cl
   expect(looks[1]!.lines).toEqual(["none mark 12px 18px, 14px"]);
 });
 
+test("a marked link in a drawing is reached once with the keyboard, as before", async ({
+  page,
+}) => {
+  await app(page);
+  const stops = async () => {
+    const seen: string[] = [];
+    await page.locator("#start").focus();
+    for (let i = 0; i < 4; i++) {
+      await page.keyboard.press("Tab");
+      seen.push(
+        await page.evaluate(() => document.activeElement!.getAttribute("aria-label") ?? ""),
+      );
+    }
+    return seen;
+  };
+  await page.evaluate(() => {
+    document.body.insertAdjacentHTML(
+      "afterbegin",
+      `<button id="start">Start</button><div data-gl-theme="plain"><svg width="300" height="60">
+        <g id="node"><a href="#/x" aria-label="link"><rect width="80" height="40" /></a>
+        <g tabindex="0" role="button" focusable="true" aria-label="group"><rect x="90" width="80" height="40" /></g>
+        <foreignObject x="180" width="80" height="40"><button aria-label="button">B</button></foreignObject></g>
+      </svg></div>`,
+    );
+    const spec = { id: "drawn", kind: "node", name: "Drawn" } as const;
+    window.page!.enter(spec, null, document.querySelector("#node")!);
+  });
+  const before = await stops();
+  expect(before).toEqual(expect.arrayContaining(["link", "group", "button"]));
+  await page.evaluate(() => window.page!.mark("drawn", "problem"));
+  await expect(page.locator(".gl-mark-svg rect")).toHaveCount(6);
+  expect(await stops()).toEqual(before);
+  const left = await page
+    .locator(".gl-mark-svg *")
+    .evaluateAll((nodes) => [...new Set(nodes.flatMap((node) => node.getAttributeNames()))]);
+  expect(left.toSorted()).toEqual(["class", "height", "width", "x"]);
+});
+
 test("marks at the edge never make the page scroll sideways", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 700 });
   await page.emulateMedia({ reducedMotion: "reduce" });
