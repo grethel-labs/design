@@ -22,7 +22,7 @@ A state always has a sign and a word from the element. A theme only colours it.
 
 ## Cascade layers
 
-`gl.elements` → `gl.plain` → `gl.theme` → `gl.fallback` → your CSS.
+`gl.elements` → `gl.plain` → `gl.theme` → your CSS.
 
 CSS outside of any layer always beats CSS inside one. That is why your rules win over ours, and also why a broad rule such as `button { padding: 0 }` reaches our elements. Put such base rules into a layer that comes first:
 
@@ -39,9 +39,9 @@ Rules for reduced motion and for paper hold in every theme. They are `!important
 
 ## Areas
 
-`data-gl-theme` starts an area. The rules of a theme end where the next area begins, so nested themes do not mix. Colours are written as `light-dark(…)` and `data-gl-scheme` sets `color-scheme`.
+`data-gl-theme` starts an area. The rules of a theme end where the next area begins, so nested themes do not mix. `data-gl-scheme` chooses light, dark or `auto`, the choice of the device. Without it an area follows the one around it, and the outermost area the device.
 
-The colours are registered with `@property`, so `getComputedStyle` gives a real colour for `--gl-accent`. The tokens are set on each area with a theme or a scheme. To change one token yourself, set it there too: `[data-gl-theme], [data-gl-scheme] { --gl-accent: … }`.
+The tokens are set on each area with a theme or a scheme. To change one token yourself, set it there too: `[data-gl-theme], [data-gl-scheme] { --gl-accent: … }`.
 
 ## What is public
 

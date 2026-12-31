@@ -4,36 +4,28 @@ import type { ThemeFile } from "./theme.ts";
 import { COLOURS, VALUES } from "./tokens.ts";
 
 /** The order of all our layers. Every style sheet of this package starts with it. */
-export const LAYERS = "@layer gl.elements, gl.plain, gl.theme, gl.fallback;";
+export const LAYERS = "@layer gl.elements, gl.plain, gl.theme;";
 
 /**
- * Tells the browser that our colours are colours. An area then hands down the colour itself instead
- * of the text `light-dark(…)`. WebKit needs this: when only light and dark change, that text stays
- * the same, and elements inside the area would keep their old colours.
+ * The custom properties of a theme. A colour holds both values: in a light area `--gl-light` makes
+ * its fallback count and `--gl-dark` is empty, in a dark one it is the other way round (area.css).
+ *
+ * `light-dark()` would say the same in fewer words, but WebKit (seen in 27.2) keeps the old colour
+ * when an area switches between light and dark.
  */
-export const registrations = (file: ThemeFile): string =>
-  COLOURS.map(
-    (name) =>
-      `@property --gl-${name} { syntax: "<color>"; inherits: true; initial-value: ${file.colours[name].light}; }`,
-  ).join("\n");
-
-/** The custom properties of a theme, light and dark in one value or one of the two. */
-export function declarations(file: ThemeFile, scheme?: "light" | "dark"): string {
-  const colour = (name: (typeof COLOURS)[number]) => {
-    const { light, dark } = file.colours[name];
-    return scheme ? file.colours[name][scheme] : `light-dark(${light}, ${dark})`;
-  };
-  return [
-    ...COLOURS.map((name) => `--gl-${name}: ${colour(name)};`),
-    ...VALUES.map((name) => `--gl-${name}: ${file.values[name]};`),
+export const declarations = ({ colours, values }: ThemeFile): string =>
+  [
+    ...COLOURS.map((name) => {
+      const { light, dark } = colours[name];
+      return `--gl-${name}: var(--gl-light, ${light}) var(--gl-dark, ${dark});`;
+    }),
+    ...VALUES.map((name) => `--gl-${name}: ${values[name]};`),
   ].join("\n");
-}
 
 /**
  * The style sheet of a theme. Its rules reach from an area with this theme down to the next area
- * with any theme, so two themes on one page leave each other alone. The colours are set again on
- * areas that only choose light or dark: bundlers rewrite light-dark(), and then it is resolved where
- * it is written, not where it is used.
+ * with any theme, so two themes on one page leave each other alone. The tokens are set again on
+ * areas that only choose light or dark, because a colour is settled where its token stands.
  */
 export function themeCss(file: ThemeFile, rules = ""): string {
   const problems = checkTheme(file);

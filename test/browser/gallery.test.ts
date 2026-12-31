@@ -58,7 +58,7 @@ test("the scheme is chosen with the keyboard", async ({ page }) => {
   );
 });
 
-// Vite rewrites light-dark() for older browsers. Colours must follow an inner scheme all the same.
+// Bundlers rewrite and shorten CSS. Colours must follow an inner scheme all the same.
 test("an area that only sets a scheme is right after bundling", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "light" });
   const area = page.locator('[data-area="scheme-only"]');

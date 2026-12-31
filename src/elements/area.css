@@ -1,14 +1,27 @@
-/* An area with a theme. Light and dark follow the device unless the area says otherwise. */
-[data-gl-theme],
-[data-gl-theme] [data-gl-scheme="auto"] {
+/* Light and dark. An area says which with `data-gl-scheme`; an outermost area that says nothing
+   follows the device, an inner one the area around it. `initial` lets the fallback of var() count,
+   an empty value leaves it out; see src/contract/css.ts. */
+[data-gl-theme]:not([data-gl-theme] *),
+:is([data-gl-theme], [data-gl-theme] *)[data-gl-scheme="auto"] {
+  --gl-light: initial;
+  --gl-dark: ;
   color-scheme: light dark;
 }
-[data-gl-theme][data-gl-scheme="light"],
-[data-gl-theme] [data-gl-scheme="light"] {
+@media (prefers-color-scheme: dark) {
+  [data-gl-theme]:not([data-gl-theme] *),
+  :is([data-gl-theme], [data-gl-theme] *)[data-gl-scheme="auto"] {
+    --gl-light: ;
+    --gl-dark: initial;
+  }
+}
+:is([data-gl-theme], [data-gl-theme] *)[data-gl-scheme="light"] {
+  --gl-light: initial;
+  --gl-dark: ;
   color-scheme: light;
 }
-[data-gl-theme][data-gl-scheme="dark"],
-[data-gl-theme] [data-gl-scheme="dark"] {
+:is([data-gl-theme], [data-gl-theme] *)[data-gl-scheme="dark"] {
+  --gl-light: ;
+  --gl-dark: initial;
   color-scheme: dark;
 }
 
@@ -23,6 +36,8 @@
 }
 @media print {
   :is([data-gl-theme], [data-gl-theme] [data-gl-scheme]) {
+    --gl-light: initial !important;
+    --gl-dark: !important;
     background: none !important;
     color-scheme: light !important;
   }

@@ -18,7 +18,7 @@ execFileSync(
     stdio: "inherit",
   },
 );
-const { checkTheme, declarations, LAYERS, registrations, themeCss, themeSchema } = await import(
+const { checkTheme, declarations, LAYERS, themeCss, themeSchema } = await import(
   new URL("../dist/contract/index.js", import.meta.url).href
 );
 
@@ -46,7 +46,6 @@ const elements = readdirSync(join(src, "elements"), { recursive: true })
 writeFileSync(
   join(dist, "elements.css"),
   `${LAYERS}
-${registrations(plain.file)}
 @layer gl.elements {
 ${elements}
 }
@@ -55,15 +54,6 @@ ${AREA} {
 ${declarations(plain.file)}
 }
 ${plain.rules.trim()}
-}
-/* Browsers without light-dark() get the light colours of plain. */
-@supports not (color: light-dark(#000000, #ffffff)) {
-@layer gl.fallback {
-${AREA} {
-color-scheme: light;
-${declarations(plain.file, "light")}
-}
-}
 }
 `,
 );

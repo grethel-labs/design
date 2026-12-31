@@ -139,39 +139,39 @@ test("areas and layers keep their promise when motion is reduced and on paper", 
 
 // Current browsers cannot forget a feature, so its name is misspelt: to them it is unknown then,
 // just as the real name is to an old browser.
-const without = (css: string, ...names: string[]) =>
-  names.reduce((all, name) => all.replaceAll(name, name.replace(/(\w)$/, "$1x")), css);
-
-for (const [title, missing] of [
-  ["light-dark()", ["light-dark"]],
-  ["light-dark() and @scope", ["light-dark", "@scope"]],
-] as const)
-  test(`a browser without ${title} shows the light colours of plain`, async ({ page }) => {
-    await page.emulateMedia({ colorScheme: "dark" });
-    await show(
-      page,
-      without(elements + ember, ...missing),
-      `<div id="area" data-gl-theme="ember" data-gl-scheme="dark"><p id="text">Text</p>${button("a")}
-        <button id="b" type="button" class="gl-button">Open</button></div>`,
-    );
-    await expect(page.locator("#area")).toHaveCSS("background-color", "rgb(246, 247, 249)");
-    await expect(page.locator("#text")).toHaveCSS("color", "rgb(20, 24, 29)");
-    expect((await look(page, "a")).fill).toBe(PLAIN.light);
-    await expect(page.locator("#a")).toHaveCSS("color", "rgb(255, 255, 255)");
-    await expect(page.locator("#b")).toHaveCSS("border-top-color", "rgb(111, 121, 133)");
-    await expect(page.locator("#b")).toHaveCSS("min-height", "44px");
-    await page.locator("#b").focus();
-    await page.keyboard.press("Tab");
-    await page.keyboard.press("Shift+Tab");
-    await expect(page.locator("#b")).toBeFocused();
-    await expect(page.locator("#b")).toHaveCSS("outline-color", "rgb(29, 79, 143)");
-  });
-
-test("a browser without @scope alone shows plain, light and dark", async ({ page }) => {
+test("a browser without @scope shows plain, light and dark", async ({ page }) => {
   await show(
     page,
-    without(elements + ember, "@scope"),
-    `<div data-gl-theme="ember" data-gl-scheme="dark">${button("a")}</div>`,
+    (elements + ember).replaceAll("@scope", "@scopex"),
+    `<div id="area" data-gl-theme="ember" data-gl-scheme="dark"><p id="text">Text</p>${button("a")}
+      <button id="b" type="button" class="gl-button">Open</button>
+      <div data-gl-scheme="light">${button("c")}</div></div>`,
   );
+  await expect(page.locator("#area")).toHaveCSS("background-color", "rgb(17, 20, 23)");
+  await expect(page.locator("#text")).toHaveCSS("color", "rgb(234, 237, 240)");
   expect(await look(page, "a")).toEqual(plainLook(PLAIN.dark));
+  expect(await look(page, "c")).toEqual(plainLook(PLAIN.light));
+  await expect(page.locator("#b")).toHaveCSS("min-height", "44px");
+  await page.locator("#a").focus();
+  await page.keyboard.press("Tab");
+  await expect(page.locator("#b")).toBeFocused();
+  await expect(page.locator("#b")).toHaveCSS("outline-color", "rgb(143, 193, 255)");
+});
+
+test("nothing depends on light-dark()", () => {
+  expect(elements + ember).not.toContain("light-dark(");
+});
+
+test("an inner theme follows the light or dark around it", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" });
+  await show(
+    page,
+    elements + ember,
+    `<div id="area" data-gl-theme="plain" data-gl-scheme="dark"><div data-gl-theme="ember">${button("a")}
+      <div data-gl-scheme="auto">${button("b")}</div></div></div>`,
+  );
+  expect(await look(page, "a")).toEqual(emberLook(EMBER.dark));
+  expect(await look(page, "b")).toEqual(emberLook(EMBER.light));
+  await page.locator("#area").evaluate((node) => (node.dataset.glScheme = "light"));
+  expect(await look(page, "a")).toEqual(emberLook(EMBER.light));
 });
