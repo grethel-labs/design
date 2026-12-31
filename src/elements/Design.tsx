@@ -1,6 +1,7 @@
 // An area with a theme. Areas can stand inside each other.
-import type { ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import type { Scheme, Theme } from "../contract/theme.ts";
+import { paint, type Root } from "../paint/paint.ts";
 
 export interface DesignProps {
   /** A theme from its own entry, or its name when it draws nothing. Load its style sheet too. */
@@ -11,8 +12,17 @@ export interface DesignProps {
 }
 
 export function Design({ theme, scheme, children }: DesignProps) {
+  const area = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (typeof theme === "string") return undefined;
+    return paint(theme, area.current!.getRootNode() as Root);
+  }, [theme]);
   return (
-    <div data-gl-theme={typeof theme === "string" ? theme : theme.name} data-gl-scheme={scheme}>
+    <div
+      ref={area}
+      data-gl-theme={typeof theme === "string" ? theme : theme.name}
+      data-gl-scheme={scheme}
+    >
       {children}
     </div>
   );

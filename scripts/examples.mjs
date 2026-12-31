@@ -18,6 +18,7 @@ const TYPES = {
   ".js": "text/javascript",
   ".css": "text/css",
   ".svg": "image/svg+xml",
+  ".woff2": "font/woff2",
 };
 const env = { ...process.env, NEXT_TELEMETRY_DISABLED: "1" };
 const npm = (cwd, ...args) => execFileSync("npm", args, { cwd, env, stdio: "inherit" });
@@ -98,8 +99,12 @@ try {
       const fill = await button.evaluate((node) => getComputedStyle(node).backgroundColor);
       const expected = name === "next" ? "rgb(36, 86, 166)" : "rgb(11, 113, 104)";
       if (fill !== expected) problems.push(`The style sheet is missing: ${fill}`);
-      if (!drawn.some((url) => /triquetra-(light|dark)/.test(url)))
-        problems.push("The picture of the theme was not loaded.");
+      const [picture, file] =
+        name === "html" ? ["font", /Excalifont/] : ["picture", /triquetra-(light|dark)/];
+      if (!drawn.some((url) => file.test(url)))
+        problems.push(`The ${picture} of the theme was not loaded.`);
+      // The hand-drawn theme, by its own file and in React on a server.
+      if (name !== "vite") await page.locator(".gl-ink path").first().waitFor({ timeout: 5000 });
       if (problems.length > 0) throw new Error(`${name}: ${problems.join("\n")}`);
       console.log(`${name}: built, opened, works`);
       await page.close();

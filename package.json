@@ -40,6 +40,21 @@
       "types": "./dist/themes/plain/index.d.ts",
       "default": "./dist/themes/plain/index.js"
     },
+    "./paint": {
+      "types": "./dist/paint/index.d.ts",
+      "default": "./dist/paint/index.js"
+    },
+    "./themes/sketch": {
+      "types": "./dist/themes/sketch/index.d.ts",
+      "default": "./dist/themes/sketch/index.js"
+    },
+    "./themes/sketch.css": "./dist/themes/sketch.css",
+    "./themes/sketch.js": "./dist/themes/sketch.js",
+    "./themes/sketch/*.woff2": "./dist/themes/sketch/*.woff2",
+    "./themes/sketch/pen": {
+      "types": "./dist/themes/sketch/pen.d.ts",
+      "default": "./dist/themes/sketch/pen.js"
+    },
     "./themes/knot": {
       "types": "./dist/themes/knot/index.d.ts",
       "default": "./dist/themes/knot/index.js"

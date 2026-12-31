@@ -9,6 +9,22 @@ Everything here works without React and without a script. Load the style sheet a
 
 `data-gl-theme` can stand on `<html>` or on any element, also inside another area. Light and dark follow the device; `data-gl-scheme="light"`, `"dark"` or `"auto"` on the same or an inner element decides otherwise. Pages without `data-gl-theme` stay as they are.
 
+## Frames
+
+A theme can draw the outline of an element, as `sketch` does. For that the element holds an empty place, always its first child: `<span class="gl-frame" data-gl-frame="box" aria-hidden="true"></span>`. Without it, without the script, on paper and with forced colours a CSS border stands there, so leave it out when your theme draws nothing.
+
+`dist/themes/sketch.js` fills the places, also in what you add to the page later. It needs no bundler:
+
+```html
+<link rel="stylesheet" href="/design/elements.css" />
+<link rel="stylesheet" href="/design/themes/sketch.css" />
+<script type="module" src="/design/themes/sketch.js"></script>
+```
+
+Elements with an `id` are drawn with a hand of their own, so neighbours do not look like copies. When a script changes the words of an element, change a `<span>` around them and not the `textContent` of the element, which would remove the place too.
+
+## Examples
+
 A test compares every example below with what the React element renders.
 
 ## Button
@@ -16,7 +32,10 @@ A test compares every example below with what the React element renders.
 <!-- example: button/plain -->
 
 ```html
-<button type="button" class="gl-button">Open</button>
+<button type="button" class="gl-button">
+  <span class="gl-frame" data-gl-frame="box" aria-hidden="true"></span>
+  Open
+</button>
 ```
 
 The one thing to do here:
@@ -24,7 +43,10 @@ The one thing to do here:
 <!-- example: button/primary -->
 
 ```html
-<button type="button" class="gl-button gl-button-primary">Save</button>
+<button type="button" class="gl-button gl-button-primary">
+  <span class="gl-frame" data-gl-frame="box" aria-hidden="true"></span>
+  Save
+</button>
 ```
 
 It takes something away:
@@ -32,7 +54,10 @@ It takes something away:
 <!-- example: button/danger -->
 
 ```html
-<button type="button" class="gl-button gl-button-danger">Remove</button>
+<button type="button" class="gl-button gl-button-danger">
+  <span class="gl-frame" data-gl-frame="box" aria-hidden="true"></span>
+  Remove
+</button>
 ```
 
 Without an outline:
@@ -48,7 +73,10 @@ The one that holds, of several:
 <!-- example: button/pressed -->
 
 ```html
-<button type="button" class="gl-button" aria-pressed="true">Day</button>
+<button type="button" class="gl-button" aria-pressed="true">
+  <span class="gl-frame" data-gl-frame="box" aria-hidden="true"></span>
+  Day
+</button>
 ```
 
 At work:
@@ -57,6 +85,7 @@ At work:
 
 ```html
 <button type="button" class="gl-button" aria-disabled="true" aria-busy="true">
+  <span class="gl-frame" data-gl-frame="box" aria-hidden="true"></span>
   <span class="gl-spinner" aria-hidden="true"></span>
   Saving
 </button>
@@ -68,6 +97,7 @@ Not possible now, with the reason. **Known gap:** the reason is a `title` for no
 
 ```html
 <button type="button" class="gl-button" title="Enter a name first." aria-disabled="true">
+  <span class="gl-frame" data-gl-frame="box" aria-hidden="true"></span>
   Save
 </button>
 ```
@@ -77,7 +107,10 @@ It sends the form it stands in:
 <!-- example: button/submit -->
 
 ```html
-<button type="submit" class="gl-button gl-button-primary">Send</button>
+<button type="submit" class="gl-button gl-button-primary">
+  <span class="gl-frame" data-gl-frame="box" aria-hidden="true"></span>
+  Send
+</button>
 ```
 
 ## Field
@@ -90,7 +123,10 @@ A label, help, the box with the native field in it, and what is wrong with it. T
 <div class="gl-field">
   <label class="gl-label" for="name">Name</label>
   <span class="gl-help" id="name-help">This is how others see it.</span>
-  <span class="gl-box"><input class="gl-input" id="name" aria-describedby="name-help" /></span>
+  <span class="gl-box">
+    <span class="gl-frame" data-gl-frame="box" aria-hidden="true"></span>
+    <input class="gl-input" id="name" aria-describedby="name-help" />
+  </span>
 </div>
 ```
 
@@ -102,6 +138,7 @@ With a problem. `aria-invalid` colours the box, the sentence says what to do:
 <div class="gl-field">
   <label class="gl-label" for="port">Port</label>
   <span class="gl-box">
+    <span class="gl-frame" data-gl-frame="box" aria-hidden="true"></span>
     <input
       class="gl-input"
       id="port"
@@ -122,7 +159,10 @@ Not possible now:
 ```html
 <div class="gl-field">
   <label class="gl-label" for="region">Region</label>
-  <span class="gl-box"><input class="gl-input" id="region" disabled value="Europe" /></span>
+  <span class="gl-box">
+    <span class="gl-frame" data-gl-frame="box" aria-hidden="true"></span>
+    <input class="gl-input" id="region" disabled value="Europe" />
+  </span>
 </div>
 ```
 
@@ -168,6 +208,7 @@ Choose the level of the heading that fits your page.
 
 ```html
 <section class="gl-card">
+  <span class="gl-frame" data-gl-frame="box" aria-hidden="true"></span>
   <header class="gl-card-head"><h3>Storage</h3></header>
   <div class="gl-card-body"><p>120 GB of 400 GB are in use.</p></div>
 </section>
@@ -179,6 +220,7 @@ The most important one. Use `gl-card-main` **at most once on a page**; a theme m
 
 ```html
 <section class="gl-card gl-card-main">
+  <span class="gl-frame" data-gl-frame="box" aria-hidden="true"></span>
   <header class="gl-card-head">
     <h3>Photos</h3>
     <span class="gl-state gl-state-ok">running</span>
@@ -227,7 +269,10 @@ On a phone each row becomes a card, and every cell shows the name of its column 
 <div class="gl-empty">
   <h3>No apps yet</h3>
   <p>Get the first one from the catalogue.</p>
-  <button type="button" class="gl-button gl-button-primary">Open the catalogue</button>
+  <button type="button" class="gl-button gl-button-primary">
+    <span class="gl-frame" data-gl-frame="box" aria-hidden="true"></span>
+    Open the catalogue
+  </button>
 </div>
 ```
 
@@ -247,14 +292,21 @@ The browser's own dialog keeps the focus inside, closes with Escape and gives th
 
 ```html
 <dialog class="gl-dialog" id="sure" aria-labelledby="sure-title">
+  <span class="gl-frame" data-gl-frame="box" aria-hidden="true"></span>
   <form method="dialog">
     <header class="gl-dialog-head"><h2 id="sure-title">Remove photos?</h2></header>
     <div class="gl-dialog-body">
       <p>The data stays in the bin for 14 days. Until then you can bring it back.</p>
     </div>
     <footer class="gl-dialog-foot">
-      <button type="submit" class="gl-button">Keep</button>
-      <button type="submit" class="gl-button gl-button-danger">Remove photos</button>
+      <button type="submit" class="gl-button">
+        <span class="gl-frame" data-gl-frame="box" aria-hidden="true"></span>
+        Keep
+      </button>
+      <button type="submit" class="gl-button gl-button-danger">
+        <span class="gl-frame" data-gl-frame="box" aria-hidden="true"></span>
+        Remove photos
+      </button>
     </footer>
   </form>
 </dialog>

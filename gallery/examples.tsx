@@ -37,6 +37,7 @@ const field = (id: Id): Record<string, ReactElement> => ({
         This is how others see it.
       </span>
       <span className="gl-box">
+        <span className="gl-frame" data-gl-frame="box" aria-hidden="true" />
         <input className="gl-input" id={id("name")} aria-describedby={id("name-help")} />
       </span>
     </div>
@@ -47,6 +48,7 @@ const field = (id: Id): Record<string, ReactElement> => ({
         Port
       </label>
       <span className="gl-box">
+        <span className="gl-frame" data-gl-frame="box" aria-hidden="true" />
         <input
           className="gl-input"
           id={id("port")}
@@ -67,6 +69,7 @@ const field = (id: Id): Record<string, ReactElement> => ({
         Region
       </label>
       <span className="gl-box">
+        <span className="gl-frame" data-gl-frame="box" aria-hidden="true" />
         <input className="gl-input" id={id("region")} disabled defaultValue="Europe" />
       </span>
     </div>
@@ -84,6 +87,7 @@ const state: Record<string, ReactElement> = {
 const card: Record<string, ReactElement> = {
   "card/plain": (
     <section className="gl-card">
+      <span className="gl-frame" data-gl-frame="box" aria-hidden="true" />
       <header className="gl-card-head">
         <h3>Storage</h3>
       </header>
@@ -94,6 +98,7 @@ const card: Record<string, ReactElement> = {
   ),
   "card/main": (
     <section className="gl-card gl-card-main">
+      <span className="gl-frame" data-gl-frame="box" aria-hidden="true" />
       <header className="gl-card-head">
         <h3>Photos</h3>
         <span className="gl-state gl-state-ok">running</span>
@@ -167,6 +172,7 @@ const places: Record<string, ReactElement> = {
 const dialog = (id: Id): Record<string, ReactElement> => ({
   "dialog/plain": (
     <dialog className="gl-dialog" id={id("sure")} aria-labelledby={id("sure-title")}>
+      <span className="gl-frame" data-gl-frame="box" aria-hidden="true" />
       <form method="dialog">
         <header className="gl-dialog-head">
           <h2 id={id("sure-title")}>Remove photos?</h2>

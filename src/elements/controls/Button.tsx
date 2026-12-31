@@ -1,5 +1,6 @@
 // Something to press.
 import type { ButtonHTMLAttributes, MouseEvent, ReactNode } from "react";
+import { Frame } from "../Frame.tsx";
 
 /** `primary`: the one thing to do here. `danger`: takes something away. `quiet`: no outline. */
 export type ButtonLook = "plain" | "primary" | "danger" | "quiet";
@@ -57,6 +58,7 @@ export function Button({
       aria-pressed={pressed}
       onClick={press}
     >
+      {look !== "quiet" && <Frame shape="box" />}
       {busy && <span className="gl-spinner" aria-hidden="true" />}
       {children}
     </button>

@@ -1,17 +1,21 @@
 <!doctype html>
-<html lang="en" data-gl-theme="knot">
+<html lang="en" data-gl-theme="sketch">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>HTML example</title>
     <link rel="stylesheet" href="elements.css" />
-    <link rel="stylesheet" href="themes/knot.css" />
+    <link rel="stylesheet" href="themes/sketch.css" />
   </head>
   <body>
     <main>
       <h1 class="gl-title">HTML example</h1>
-      <button type="button" class="gl-button gl-button-primary">Pressed 0</button>
+      <button type="button" class="gl-button gl-button-primary">
+        <span class="gl-frame" data-gl-frame="box" aria-hidden="true"></span>
+        <span id="count">Pressed 0</span>
+      </button>
     </main>
+    <script type="module" src="themes/sketch.js"></script>
     <script type="module" src="count.js"></script>
   </body>
 </html>

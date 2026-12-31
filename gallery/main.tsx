@@ -1,14 +1,17 @@
 import "./gallery.css";
 import "@grethel-labs/design/elements.css";
 import "@grethel-labs/design/themes/knot.css";
+import "@grethel-labs/design/themes/sketch.css";
 import { StrictMode, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { Button, Design, type Scheme } from "@grethel-labs/design/elements";
 import { knot } from "@grethel-labs/design/themes/knot";
+import { paint } from "@grethel-labs/design/paint";
 import { plain } from "@grethel-labs/design/themes/plain";
+import { sketch } from "@grethel-labs/design/themes/sketch";
 import { groups } from "./examples.tsx";
 
-const THEMES = [plain, knot];
+const THEMES = [plain, sketch, knot];
 const SCHEMES: readonly Scheme[] = ["auto", "light", "dark"];
 
 function All({ place }: { place: string }) {
@@ -51,6 +54,8 @@ function Gallery() {
   useEffect(() => {
     Object.assign(document.documentElement.dataset, { glTheme: theme, glScheme: scheme });
   }, [theme, scheme]);
+  // For the page itself; an area draws its own theme.
+  useEffect(() => paint(THEMES), []);
   return (
     <main>
       <h1 className="gl-title">Gallery</h1>

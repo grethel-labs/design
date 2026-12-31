@@ -1,0 +1,44 @@
+/* The place of a drawn frame. The theme of the area fills it (src/paint); its colours are
+   `--gl-ink`, `--gl-ink-fill` and `--gl-ink-width` of the element around it. Until then, without a
+   script, on paper and with forced colours the CSS border of the element stands. */
+.gl-frame {
+  display: none;
+}
+:is(.gl-button, .gl-card, .gl-box, .gl-dialog) {
+  isolation: isolate;
+}
+@media screen and (forced-colors: none) {
+  .gl-frame {
+    display: block;
+    position: absolute;
+    /* Over the border too, so that a drawing has the full size of the element. */
+    inset: calc(-1 * var(--gl-border));
+    z-index: -1;
+    pointer-events: none;
+  }
+  :is(.gl-button, .gl-card, .gl-box, .gl-dialog):has(> .gl-frame > .gl-ink) {
+    border-color: transparent !important;
+  }
+}
+.gl-ink {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.gl-ink > path {
+  fill: none;
+  stroke: var(--gl-ink, currentcolor);
+  stroke-width: var(--gl-ink-width, 1.6);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.gl-ink > .gl-ink-hatch {
+  stroke: var(--gl-ink-fill, currentcolor);
+  stroke-width: 1;
+}
+.gl-ink > .gl-ink-fill {
+  fill: var(--gl-ink-fill, none);
+  stroke: none;
+}

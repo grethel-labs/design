@@ -120,6 +120,19 @@ const BAD: [string, unknown][] = [
   ["values.font-read", "\\75rl(x)"],
 ];
 
+test("fonts stand outside the scope, and nothing else can", () => {
+  const face = '@font-face { font-family: "X"; src: url("./x.woff2"); }';
+  const css = themeCss(plain(), "", `/* why */ ${face} ${face}`);
+  expect(css.indexOf("@font-face")).toBeLessThan(css.indexOf("@layer gl.theme {"));
+  for (const wrong of [
+    "p { color: red }",
+    `${face} body { margin: 0 }`,
+    `${face} }`,
+    "@import 'x';",
+  ])
+    expect(() => themeCss(plain(), "", wrong), wrong).toThrow(/fonts/);
+});
+
 test("schema and check agree", () => {
   for (const [path, value] of GOOD) {
     const file = change(path, value);

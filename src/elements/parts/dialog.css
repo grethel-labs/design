@@ -12,7 +12,7 @@
   padding: 0;
   border: var(--gl-border) solid;
   border-radius: var(--gl-radius-dialog);
-  overflow: hidden;
+  overflow: visible;
 }
 .gl-dialog[open] {
   display: flex;

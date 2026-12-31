@@ -13,6 +13,7 @@
   font-size: 0.875rem;
 }
 .gl-box {
+  position: relative;
   display: block;
   box-sizing: border-box;
   min-width: 0;
@@ -35,6 +36,11 @@
   background: transparent;
   color: inherit;
   font: 400 1rem/1.4 var(--gl-font-read);
+}
+/* The native field is what a finger has to hit. One line of it takes the border above and below as
+   well, so the box is as high as a button. */
+.gl-box > :is(input, select).gl-input {
+  margin-block: calc(-1 * var(--gl-border));
 }
 .gl-input::placeholder {
   color: var(--gl-muted);

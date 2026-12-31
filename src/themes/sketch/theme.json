@@ -1,0 +1,115 @@
+{
+  "name": "sketch",
+  "contract": 1,
+  "origin": "The hand-drawn look of grethel-labs/opstend, moved unchanged.",
+  "license": "Apache-2.0 AND MIT AND OFL-1.1",
+  "colours": {
+    "bg": {
+      "light": "#f7fbfa",
+      "dark": "#111827"
+    },
+    "card": {
+      "light": "#ffffff",
+      "dark": "#18222f"
+    },
+    "note": {
+      "light": "#fff3bf",
+      "dark": "#3b3515"
+    },
+    "shade": {
+      "light": "#08141373",
+      "dark": "#08141373"
+    },
+    "fg": {
+      "light": "#172e32",
+      "dark": "#f7f8fa"
+    },
+    "muted": {
+      "light": "#3f6261",
+      "dark": "#bfd1d3"
+    },
+    "line": {
+      "light": "#b9d2cd",
+      "dark": "#2c4a50"
+    },
+    "line2": {
+      "light": "#427d77",
+      "dark": "#7faeae"
+    },
+    "focus": {
+      "light": "#1d4f8f",
+      "dark": "#8fc1ff"
+    },
+    "accent": {
+      "light": "#0b7168",
+      "dark": "#2db8a8"
+    },
+    "on-accent": {
+      "light": "#ffffff",
+      "dark": "#06201d"
+    },
+    "soft": {
+      "light": "#d6f1e9",
+      "dark": "#143a3b"
+    },
+    "ok": {
+      "light": "#0b6b3a",
+      "dark": "#6ce9a6"
+    },
+    "ok-soft": {
+      "light": "#e1f3e8",
+      "dark": "#12301f"
+    },
+    "warn": {
+      "light": "#8a4b00",
+      "dark": "#fdb022"
+    },
+    "warn-soft": {
+      "light": "#fdf0d5",
+      "dark": "#33270f"
+    },
+    "bad": {
+      "light": "#b42318",
+      "dark": "#ff8a80"
+    },
+    "bad-soft": {
+      "light": "#fde7e6",
+      "dark": "#3a1a17"
+    },
+    "info": {
+      "light": "#1d4f8f",
+      "dark": "#8fc1ff"
+    },
+    "info-soft": {
+      "light": "#e3effb",
+      "dark": "#14283f"
+    },
+    "idle": {
+      "light": "#4d5e5b",
+      "dark": "#a9b8b5"
+    },
+    "idle-soft": {
+      "light": "#eaefee",
+      "dark": "#1d2a29"
+    }
+  },
+  "values": {
+    "font-read": "system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+    "font-head": "\"Excalifont\", system-ui, sans-serif",
+    "font-action": "\"Excalifont\", system-ui, sans-serif",
+    "font-mono": "ui-monospace, \"SFMono-Regular\", Menlo, Consolas, monospace",
+    "weight-head": "400",
+    "weight-action": "400",
+    "radius-card": "6px",
+    "radius-control": "6px",
+    "radius-dialog": "6px",
+    "border": "1px",
+    "t-fast": "120ms",
+    "t-mid": "180ms",
+    "t-slow": "240ms",
+    "ease-out": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+    "ease-in": "cubic-bezier(0.4, 0, 1, 1)",
+    "ease-pop": "cubic-bezier(0.3, 1.5, 0.5, 1)",
+    "typing": "1"
+  }
+}

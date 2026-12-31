@@ -2,7 +2,7 @@
 
 Interface elements that work with every keyboard, screen and colour setting, and themes that can be swapped without touching them. For React, and in large parts for plain HTML.
 
-> **Early work.** Nothing is on npm yet. So far there is the theme contract, the themes `plain` and `knot` (a preview), one React element, the button, and the first forms for plain HTML. Until 1.0.0 anything may change.
+> **Early work.** Nothing is on npm yet. So far there is the theme contract, the themes `plain`, `sketch` and `knot` (a preview), one React element, the button, and the first forms for plain HTML. Until 1.0.0 anything may change.
 
 ## Use it
 

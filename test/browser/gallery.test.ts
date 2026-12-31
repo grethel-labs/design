@@ -14,7 +14,7 @@ test.beforeEach(async ({ page }) => {
 });
 test.afterEach(() => expect(problems).toEqual([]));
 
-const THEMES = ["plain", "knot"] as const;
+const THEMES = ["plain", "sketch", "knot"] as const;
 const choose = (page: Page, name: string) =>
   page.getByRole("button", { name, exact: true }).click();
 const outside = (page: Page) =>
@@ -137,6 +137,56 @@ test("knot leaves its ornament out on paper", async ({ page }) => {
   expect(await pictures(page, ".gl-card-main")).toEqual([]);
   expect(await pictures(page, ".gl-empty", "::before")).toEqual([]);
   await expect(page.locator(".gl-card-main").first()).toHaveCSS("border-top-width", "1px");
+});
+
+test("sketch draws its area with its own font, and only there", async ({ page }) => {
+  const ink = (area: string) => page.locator(`[data-area="${area}"] .gl-button .gl-ink`);
+  await page.locator('[data-area="sketch"]').scrollIntoViewIfNeeded();
+  await expect(ink("sketch").first()).toBeVisible();
+  await expect(ink("plain")).toHaveCount(0);
+  await expect(page.locator("main > section").first().locator(".gl-ink")).toHaveCount(0);
+  expect(await page.evaluate(() => document.fonts.check('16px "Excalifont"'))).toBe(true);
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await choose(page, "sketch");
+  await expect(page.locator('[data-example="button/plain"] .gl-ink').first()).toBeVisible();
+  await choose(page, "knot");
+  await expect(page.locator("main > section").first().locator(".gl-ink")).toHaveCount(0);
+});
+
+test("a table is still one on a phone", async ({ page, browserName }) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  const table = page.locator('[data-example="table/plain"] table').first();
+  await expect(table.locator("tbody tr").first()).toHaveCSS("display", "grid");
+  await expect(table).toMatchAriaSnapshot(`
+    - table:
+      - rowgroup:
+        - row:
+          - columnheader "App"
+          - columnheader "State"
+          - columnheader "Memory"
+      - rowgroup:
+        - row:
+          - rowheader "Photos"
+          - cell "running"
+          - cell "1,240 MB"
+        - row:
+          - rowheader "Wiki"
+          - cell "stopped"
+          - cell "0 MB"
+  `);
+  if (browserName !== "chromium") return;
+  // What the browser itself tells screen readers. Only Chromium lets a test ask.
+  const session = await page.context().newCDPSession(page);
+  await session.send("DOM.enable");
+  const { root } = await session.send("DOM.getDocument");
+  const { nodeId } = await session.send("DOM.querySelector", {
+    nodeId: root.nodeId,
+    selector: '[data-example="table/plain"] table',
+  });
+  const { nodes } = await session.send("Accessibility.queryAXTree", { nodeId });
+  const roles = nodes.filter(({ ignored }) => !ignored).map(({ role }) => String(role?.value));
+  const count = (name: string) => roles.filter((role) => role === name).length;
+  expect(["table", "row", "columnheader", "rowheader", "cell"].map(count)).toEqual([1, 3, 3, 2, 4]);
 });
 
 test("the scheme is chosen with the keyboard", async ({ page }) => {

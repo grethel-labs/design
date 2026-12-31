@@ -10,7 +10,7 @@ const src = fileURLToPath(new URL("../../src", import.meta.url));
 /** Which folders of src/ and which packages a folder may import. */
 const ALLOWED: Record<string, { folders: string[]; packages: string[] }> = {
   contract: { folders: [], packages: [] },
-  elements: { folders: ["contract"], packages: ["react"] },
+  elements: { folders: ["contract", "paint"], packages: ["react"] },
   paint: { folders: ["contract"], packages: [] },
   "themes/plain": { folders: ["contract"], packages: [] },
   "themes/knot": { folders: ["contract"], packages: [] },

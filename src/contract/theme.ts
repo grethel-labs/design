@@ -38,13 +38,19 @@ export type FrameShape =
 export type MarkKind = "important" | "edited" | "missing" | "problem" | "new" | "done";
 export type MarkShape = "box" | "pill" | "circle" | "row";
 
-/** One path. A theme returns path data only, never markup. */
+/**
+ * One path. A theme returns path data only, never markup. `line` is the outline, `hatch` the strokes
+ * of a filling, `fill` a filled area.
+ */
 export interface Stroke {
-  part: "line" | "fill";
+  part: "line" | "hatch" | "fill";
   d: string;
 }
 
-/** The places a theme may draw. All are optional; without one the plain CSS look stays. */
+/**
+ * The places a theme may draw. All are optional; without one, and for an empty list, the plain CSS
+ * look stays. The same `seed` has to give the same strokes; it is a whole number from 0 on.
+ */
 export interface Painters {
   frame?(shape: FrameShape, size: Size, seed: number): readonly Stroke[];
   mark?(kind: MarkKind, shape: MarkShape, size: Size, seed: number): readonly Stroke[];

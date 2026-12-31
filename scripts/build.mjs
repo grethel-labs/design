@@ -3,6 +3,7 @@ import { execFileSync } from "node:child_process";
 import { cpSync, existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { build } from "vite";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const src = join(root, "src");
@@ -60,12 +61,35 @@ ${plain.rules.trim()}
 `,
 );
 
+/** For pages without a bundler: one file with the theme and the painter, which starts by itself. */
+async function standalone(name) {
+  const code = `import { paint } from "${join(dist, "paint/paint.js")}";
+import * as theme from "${join(dist, "themes", name, "index.js")}";
+paint(Object.values(theme));`;
+  const { output } = await build({
+    configFile: false,
+    logLevel: "error",
+    plugins: [
+      {
+        name: "entry",
+        resolveId: (id) => (id === "entry" ? "\0entry" : undefined),
+        load: (id) => (id === "\0entry" ? code : undefined),
+      },
+    ],
+    build: { write: false, rollupOptions: { input: "entry" }, modulePreload: false },
+  });
+  // The file may be copied somewhere on its own, so the notices go with it.
+  const notices = readFileSync(join(root, "THIRD_PARTY_NOTICES.md"), "utf8");
+  writeFileSync(join(dist, "themes", `${name}.js`), `/*!\n${notices}*/\n${output[0].code}`);
+}
+
 for (const { file, fonts, rules } of themes) {
   if (file === plain.file) continue;
   writeFileSync(join(dist, "themes", `${file.name}.css`), themeCss(file, rules, fonts));
   const folder = join(src, "themes", file.name);
   if (existsSync(join(folder, "assets")))
     cpSync(join(folder, "assets"), join(dist, "themes", file.name), { recursive: true });
+  if (existsSync(join(folder, "painters.ts"))) await standalone(file.name);
   // A theme with pictures has a script that draws them in its colours. It is not in the package.
   if (!existsSync(join(folder, "pictures.mjs"))) continue;
   const { pictures } = await import(pathToFileURL(join(folder, "pictures.mjs")).href);

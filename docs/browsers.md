@@ -12,7 +12,7 @@ Safari 26.0 to 26.3 does not apply rules in `@scope` to `<input>` and `<textarea
 
 ## Older browsers
 
-Without `@scope`, every theme looks like `plain`, light and dark: readable and usable. A test shows it by hiding `@scope` from the browser. Without `@layer` there is no styling at all.
+Without `@scope`, every theme looks like `plain`, light and dark: readable and usable. A test shows it by hiding `@scope` from the browser. Nothing is drawn there either, so the frames are those of `plain`. Without `@layer` there is no styling at all.
 
 ## Why not `light-dark()`
 
