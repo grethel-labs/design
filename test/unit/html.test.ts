@@ -7,10 +7,26 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { Page } from "@grethel-labs/design/elements";
 import { groups } from "../../gallery/examples.tsx";
 
+/** Ids are made up by React and by the guide; what counts is what points at what. */
+const numbered = (html: string) => {
+  const ids = [...html.matchAll(/ id="([^"]+)"/g)].map(([, id]) => id!);
+  return html.replace(
+    / (id|for|name|aria-labelledby|aria-describedby)="([^"]*)"/g,
+    (_, key, value) => {
+      const names = (value as string).split(" ").map((id) => {
+        const owner = ids.findIndex((one) => one === id || one === `${id}-label`);
+        return owner < 0 ? id : `#${owner}`;
+      });
+      return ` ${key}="${names.join(" ")}"`;
+    },
+  );
+};
+
 const tidy = (html: string) =>
-  html
+  numbered(html)
     // Only for the index of a page, which plain HTML has none of.
     .replace(/ data-(el|kind|shape)="[^"]*"/g, "")
+    .replaceAll(' value=""', "")
     .replaceAll('=""', "")
     .replace("inputMode=", "inputmode=")
     .replace(/\s+/g, " ")

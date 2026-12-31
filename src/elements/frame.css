@@ -4,7 +4,17 @@
 .gl-frame {
   display: none;
 }
-:is(.gl-button, .gl-card, .gl-box, .gl-dialog, .gl-row, .gl-fact) {
+:is(
+  .gl-button,
+  .gl-card,
+  .gl-box,
+  .gl-dialog,
+  .gl-row,
+  .gl-fact,
+  .gl-chip,
+  .gl-choice,
+  .gl-tick-box
+) {
   isolation: isolate;
 }
 @media screen and (forced-colors: none) {
@@ -20,7 +30,17 @@
     z-index: -1;
     pointer-events: none;
   }
-  :is(.gl-button, .gl-card, .gl-box, .gl-dialog, .gl-row, .gl-fact):has(> .gl-frame > .gl-ink) {
+  :is(
+    .gl-button,
+    .gl-card,
+    .gl-box,
+    .gl-dialog,
+    .gl-row,
+    .gl-fact,
+    .gl-chip,
+    .gl-choice,
+    .gl-tick-box
+  ):has(> .gl-frame > .gl-ink) {
     border-color: transparent !important;
   }
 }

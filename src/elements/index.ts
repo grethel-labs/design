@@ -1,5 +1,9 @@
 "use client";
 export { Button, type ButtonLook, type ButtonProps } from "./controls/Button.tsx";
+export { Choice, type ChoiceProps, type Option } from "./controls/Choice.tsx";
+export { Field, type FieldProps } from "./controls/Field.tsx";
+export type { FormState } from "./controls/formMarks.ts";
+export { Switch, type SwitchProps } from "./controls/Switch.tsx";
 export { Design, type DesignProps } from "./Design.tsx";
 export { AskFirst, type AskFirstProps } from "./parts/AskFirst.tsx";
 export { BigFact, Fact, Facts, type BigFactProps, type FactProps } from "./parts/Fact.tsx";

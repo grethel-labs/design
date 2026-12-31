@@ -23,6 +23,7 @@ const FRAMES: FrameShape[] = [
   "right",
   "down",
   "bubble",
+  "chosen",
 ];
 const KINDS: MarkKind[] = ["important", "edited", "missing", "problem", "new", "done"];
 const MARKS: MarkShape[] = ["box", "pill", "circle", "row"];

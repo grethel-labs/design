@@ -124,10 +124,66 @@
   border-color: var(--gl-ink);
   box-shadow: none;
 }
-.gl-box:has(:disabled) {
+.gl-box:has(> :disabled) {
   border-style: solid;
   background: var(--gl-card);
   color: var(--gl-fg);
+  opacity: 0.6;
+}
+
+.gl-button-small {
+  padding: 4px 12px;
+  font-size: 1rem;
+}
+.gl-button-icon {
+  padding: 8px;
+}
+
+:is(.gl-chip, .gl-choice, .gl-tick-box) {
+  --gl-ink: var(--gl-line2);
+  --gl-ink-width: 1.6;
+  border-color: var(--gl-ink);
+}
+:is(.gl-chip, .gl-tick) {
+  font-size: 1.0625rem;
+  font-synthesis: none;
+}
+.gl-chip {
+  --gl-ink-fill: var(--gl-soft);
+  background: transparent;
+  transition: scale var(--gl-t-fast) var(--gl-ease-out);
+}
+.gl-chip:active:not([aria-disabled="true"], :disabled) {
+  scale: 0.97;
+}
+.gl-tick-box {
+  --gl-ink: var(--gl-fg);
+}
+:is(.gl-chip:hover, .gl-choice:hover, .gl-tick:hover > .gl-tick-box) {
+  --gl-ink: var(--gl-accent);
+}
+:is(.gl-chip[aria-pressed="true"], .gl-choice:has(:checked)) {
+  --gl-ink: var(--gl-accent);
+  --gl-ink-width: 2.3;
+  box-shadow: none;
+}
+.gl-chip[aria-pressed="true"]:not(:has(.gl-ink)) {
+  background: var(--gl-soft);
+}
+:is(.gl-chip:is(:disabled, [aria-disabled="true"]), .gl-choice:has(:disabled)) {
+  border-style: solid;
+  color: var(--gl-fg);
+}
+.gl-tick > [aria-disabled="true"] + .gl-tick-box {
+  border-style: solid;
+}
+/* Not the sentence that says why. */
+:is(
+  .gl-chip:is(:disabled, [aria-disabled="true"]),
+  .gl-choice > :disabled,
+  .gl-choice:has(:disabled) :is(.gl-frame, .gl-choice-name),
+  .gl-tick:has(> [aria-disabled="true"])
+) {
   opacity: 0.6;
 }
 

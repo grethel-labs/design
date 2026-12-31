@@ -19,7 +19,7 @@ import { LATER, LOADING } from "./view.ts";
 
 /** How long a page holds back what stands below, for all its parts together, in milliseconds. */
 const PATIENCE = 10_000;
-/** What this file holds back; a dialog that goes out says the same of itself. */
+/** What this file holds back; a closed dialog says the same of itself. */
 const HELD = `[${LATER}]:not(dialog)`;
 
 /** Whether a person could see it: not in a closed group, and its box takes room. By hand:

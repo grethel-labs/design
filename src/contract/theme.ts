@@ -26,6 +26,8 @@ export interface Size {
 export type FrameShape =
   | "box"
   | "pill"
+  /** A pill that is the chosen one of several. */
+  | "chosen"
   | "circle"
   | "row"
   | "underline"
