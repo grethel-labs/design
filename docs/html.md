@@ -200,6 +200,14 @@ A sign and a word. The sign comes from the class and is silent for screen reader
 <span class="gl-state">off</span>
 ```
 
+Where no sign is wanted:
+
+<!-- example: state/plain -->
+
+```html
+<span class="gl-state gl-state-plain">version 4</span>
+```
+
 ## Card
 
 Choose the level of the heading that fits your page.
@@ -229,36 +237,253 @@ The most important one. Use `gl-card-main` **at most once on a page**; a theme m
 </section>
 ```
 
+With a line below the heading:
+
+<!-- example: card/sub -->
+
+```html
+<section class="gl-card">
+  <span class="gl-frame" data-gl-frame="box" aria-hidden="true"></span>
+  <header class="gl-card-head">
+    <div>
+      <h3>Backups</h3>
+      <div class="gl-sub">Every night at two</div>
+    </div>
+  </header>
+  <div class="gl-card-body"><p>14 are kept.</p></div>
+</section>
+```
+
 ## Table
 
-On a phone each row becomes a card, and every cell shows the name of its column from `data-label`. The first cell of a row is its heading.
+Where the table has little room each row becomes a card, and every cell shows the name of its column from `data-label`. That depends on the `gl-table-place` around it and not on the screen: below 480 px, or below 800 px from five columns on. Without that place it always stays a table. The first cell of a row is its heading.
 
 **Keep the roles.** They look needless on a `<table>`, but some browsers stop telling screen readers that it is one once its rows are laid out as cards.
 
 <!-- example: table/plain -->
 
 ```html
-<table class="gl-table" role="table">
-  <thead role="rowgroup">
-    <tr role="row">
-      <th role="columnheader" scope="col">App</th>
-      <th role="columnheader" scope="col">State</th>
-      <th role="columnheader" scope="col" class="gl-number">Memory</th>
-    </tr>
-  </thead>
-  <tbody role="rowgroup">
-    <tr role="row">
-      <th role="rowheader" scope="row">Photos</th>
-      <td role="cell" data-label="State"><span class="gl-state gl-state-ok">running</span></td>
-      <td role="cell" data-label="Memory" class="gl-number">1,240 MB</td>
-    </tr>
-    <tr role="row">
-      <th role="rowheader" scope="row">Wiki</th>
-      <td role="cell" data-label="State"><span class="gl-state gl-state-bad">stopped</span></td>
-      <td role="cell" data-label="Memory" class="gl-number">0 MB</td>
-    </tr>
-  </tbody>
-</table>
+<div class="gl-table-place">
+  <table class="gl-table" role="table" aria-label="Apps">
+    <thead role="rowgroup">
+      <tr role="row">
+        <th role="columnheader" scope="col">App</th>
+        <th role="columnheader" scope="col">State</th>
+        <th role="columnheader" scope="col" class="gl-number">Memory</th>
+      </tr>
+    </thead>
+    <tbody role="rowgroup">
+      <tr role="row">
+        <th role="rowheader" scope="row">Photos</th>
+        <td role="cell" data-label="State"><span class="gl-state gl-state-ok">running</span></td>
+        <td role="cell" data-label="Memory" class="gl-number">1,240 MB</td>
+      </tr>
+      <tr role="row">
+        <th role="rowheader" scope="row">Wiki</th>
+        <td role="cell" data-label="State"><span class="gl-state gl-state-bad">stopped</span></td>
+        <td role="cell" data-label="Memory" class="gl-number">0 MB</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+```
+
+## List
+
+The role is needed: without bullets Safari no longer says that it is a list.
+
+<!-- example: list/plain -->
+
+```html
+<div>
+  <ul class="gl-list" role="list" aria-label="Apps">
+    <li class="gl-row">
+      <span class="gl-frame" data-gl-frame="row" aria-hidden="true"></span>
+      <span>Photos</span>
+      <span class="gl-state gl-state-ok">running</span>
+    </li>
+    <li class="gl-row">
+      <span class="gl-frame" data-gl-frame="row" aria-hidden="true"></span>
+      <span>Wiki</span>
+      <span class="gl-state gl-state-bad">stopped</span>
+    </li>
+  </ul>
+</div>
+```
+
+In groups that open and close:
+
+<!-- example: list/groups -->
+
+```html
+<div>
+  <details class="gl-group" data-group="running" open>
+    <summary><span>running: 1</span></summary>
+    <ul class="gl-list" role="list" aria-label="Apps that are running">
+      <li class="gl-row">
+        <span class="gl-frame" data-gl-frame="row" aria-hidden="true"></span>
+        <span>Photos</span>
+      </li>
+    </ul>
+  </details>
+  <details class="gl-group" data-group="stopped">
+    <summary><span>stopped: 1</span></summary>
+    <ul class="gl-list" role="list" aria-label="Apps that are stopped">
+      <li class="gl-row">
+        <span class="gl-frame" data-gl-frame="row" aria-hidden="true"></span>
+        <span>Wiki</span>
+      </li>
+    </ul>
+  </details>
+</div>
+```
+
+## Facts
+
+<!-- example: fact/plain -->
+
+```html
+<dl class="gl-facts">
+  <div class="gl-fact">
+    <span class="gl-frame" data-gl-frame="row" aria-hidden="true"></span>
+    <dt>Version</dt>
+    <dd>4.2</dd>
+  </div>
+  <div class="gl-fact">
+    <span class="gl-frame" data-gl-frame="row" aria-hidden="true"></span>
+    <dt>Address</dt>
+    <dd><a href="https://photos.example.org">photos.example.org</a></dd>
+  </div>
+</dl>
+```
+
+One number that says it all:
+
+<!-- example: fact/big -->
+
+```html
+<div class="gl-card gl-big">
+  <span class="gl-frame" data-gl-frame="box" aria-hidden="true"></span>
+  <span class="gl-sub">Apps</span>
+  <span class="gl-big-value">24</span>
+  <span class="gl-sub">2 need you</span>
+</div>
+```
+
+How full something is. The width of the bar is a number in the drawing, so no `style` is needed:
+
+<!-- example: fact/meter -->
+
+```html
+<div
+  class="gl-meter"
+  role="meter"
+  aria-valuemin="0"
+  aria-valuemax="32"
+  aria-valuenow="12"
+  aria-valuetext="38 %"
+  aria-label="Memory"
+>
+  <svg viewBox="0 0 100 1" preserveAspectRatio="none" aria-hidden="true">
+    <rect width="37.5" height="1"></rect>
+  </svg>
+</div>
+```
+
+From 75 % on, from 90 % on, and while nobody knows:
+
+<!-- example: fact/meter-warn -->
+
+```html
+<div
+  class="gl-meter gl-meter-warn"
+  role="meter"
+  aria-valuemin="0"
+  aria-valuemax="400"
+  aria-valuenow="320"
+  aria-valuetext="80 %"
+  aria-label="Storage"
+>
+  <svg viewBox="0 0 100 1" preserveAspectRatio="none" aria-hidden="true">
+    <rect width="80" height="1"></rect>
+  </svg>
+</div>
+```
+
+<!-- example: fact/meter-bad -->
+
+```html
+<div
+  class="gl-meter gl-meter-bad"
+  role="meter"
+  aria-valuemin="0"
+  aria-valuemax="40"
+  aria-valuenow="39"
+  aria-valuetext="98 %"
+  aria-label="Backups"
+>
+  <svg viewBox="0 0 100 1" preserveAspectRatio="none" aria-hidden="true">
+    <rect width="97.5" height="1"></rect>
+  </svg>
+</div>
+```
+
+<!-- example: fact/meter-unknown -->
+
+```html
+<div class="gl-meter" role="img" aria-label="Processor: unknown"></div>
+```
+
+## Text and notes
+
+<!-- example: text/plain -->
+
+```html
+<div class="gl-text">Updates come in the night.</div>
+```
+
+<!-- example: text/quiet -->
+
+```html
+<div class="gl-text gl-text-quiet">Last looked at 02:10.</div>
+```
+
+<!-- example: note/info -->
+
+```html
+<div class="gl-note gl-note-info">The app restarts once.</div>
+```
+
+<!-- example: note/ok -->
+
+```html
+<div class="gl-note gl-note-ok">The backup can be read.</div>
+```
+
+<!-- example: note/warn -->
+
+```html
+<div class="gl-note gl-note-warn">This backup is 3 days old.</div>
+```
+
+What has to be read out at once:
+
+<!-- example: note/bad -->
+
+```html
+<div class="gl-note gl-note-bad" role="alert">The disk is full.</div>
+```
+
+## Icon
+
+Strokes on a grid of 24. An icon only repeats a word beside it.
+
+<!-- example: icon/plain -->
+
+```html
+<svg class="gl-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+  <path d="M4 4h16v6H4zM4 14h16v6H4zM8 7h.01M8 17h.01"></path>
+</svg>
 ```
 
 ## Empty and loading

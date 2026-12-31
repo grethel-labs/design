@@ -110,7 +110,7 @@ test("an input has to be what the action takes, and a refusal does not repeat it
 test("a change that only asks opens a question, or is refused where nobody shows it", async ({
   page,
 }) => {
-  expect(await page.locator("button").allTextContents()).toEqual(["Show"]);
+  expect(await page.locator("button").allTextContents()).toEqual(["Show", "Turn"]);
   const asked = page.evaluate(async () => {
     const result = await window.page!.invoke("test", "press");
     return result.ok ? result.later : result;
@@ -177,6 +177,21 @@ test("no secret in answers, errors, marks, events or what an assistant reads", a
   const after = await all();
   expect(after).toContain('"kind":"field","name":"Password"');
   expect(after + heard.join()).not.toMatch(/hunter/);
+});
+
+test("a field that says too late that it is secret has no value from then on", async ({ page }) => {
+  const told = () =>
+    page.evaluate(() => {
+      const view = window.page!;
+      return JSON.stringify([view.index(), view.tree(), view.spec("late")]);
+    });
+  // What it said before nobody can take back: docs/contract.md tells authors.
+  expect(await told()).toContain("told too early");
+  for (const kind of ["password", "field"]) {
+    await page.getByRole("button", { name: "Turn" }).click();
+    await expect(page.locator('[data-el="late"]')).toHaveAttribute("data-kind", kind);
+    expect(await told()).not.toContain("told too early");
+  }
 });
 
 test("leaving with something typed is asked once; staying keeps it, leaving drops it", async ({

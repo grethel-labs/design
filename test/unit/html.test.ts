@@ -2,11 +2,15 @@
 import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 import type { ReactElement } from "react";
+import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import { Page } from "@grethel-labs/design/elements";
 import { groups } from "../../gallery/examples.tsx";
 
 const tidy = (html: string) =>
   html
+    // Only for the index of a page, which plain HTML has none of.
+    .replace(/ data-(el|kind|shape)="[^"]*"/g, "")
     .replaceAll('=""', "")
     .replace("inputMode=", "inputmode=")
     .replace(/\s+/g, " ")
@@ -24,12 +28,12 @@ test("the documented HTML is what React renders", () => {
   const documented = shown.map(([, name]) => name);
   expect(documented.toSorted()).toEqual(
     Object.keys(examples)
-      .filter((name) => name !== "button/long")
+      .filter((name) => !["button/long", "table/six", "table/empty"].includes(name))
       .toSorted(),
   );
   for (const [, name, html] of shown) {
     const element = examples[name!];
     expect(element, name).toBeDefined();
-    expect(tidy(html!), name).toBe(tidy(renderToStaticMarkup(element)));
+    expect(tidy(html!), name).toBe(tidy(renderToStaticMarkup(createElement(Page, null, element))));
   }
 });

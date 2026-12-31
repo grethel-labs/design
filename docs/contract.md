@@ -49,6 +49,8 @@ function Disk({ disk }) {
 
 **Secrets.** The value of a `secret` or a `password` is dropped before it enters the register, whatever the spec says, and stays out when a button shows the field as text. It is not in the index, a mark, an error or an event. Do not put it into the name or the `why` of a mark: those are shown.
 
+**Say from the start that a field is secret.** What a field says before it turns into a `password` has been in the index already, and nobody can take that back. From the moment it is one its value is gone, and stays so. Where a secret comes back in other texts, it is found from three characters on; shorter ones are everywhere by chance and stay.
+
 ## Ask the page
 
 `usePage()` gives it to elements, `window.page` to code outside.

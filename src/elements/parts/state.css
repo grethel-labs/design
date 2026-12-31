@@ -30,3 +30,7 @@
   content: "→";
   content: "→" / "";
 }
+/* Without a sign, or one already. */
+:is(.gl-state-plain, .gl-state-signed)::before {
+  display: none;
+}

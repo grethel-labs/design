@@ -141,7 +141,7 @@ test("knot leaves its ornament out on paper", async ({ page }) => {
 
 test("sketch draws its area with its own font, and only there", async ({ page }) => {
   const ink = (area: string) => page.locator(`[data-area="${area}"] .gl-button .gl-ink`);
-  await page.locator('[data-area="sketch"]').scrollIntoViewIfNeeded();
+  await page.locator('[data-area="sketch"] .gl-button').first().scrollIntoViewIfNeeded();
   await expect(ink("sketch").first()).toBeVisible();
   await expect(ink("plain")).toHaveCount(0);
   await expect(page.locator("main > section").first().locator(".gl-ink")).toHaveCount(0);
@@ -151,6 +151,64 @@ test("sketch draws its area with its own font, and only there", async ({ page })
   await expect(page.locator('[data-example="button/plain"] .gl-ink').first()).toBeVisible();
   await choose(page, "knot");
   await expect(page.locator("main > section").first().locator(".gl-ink")).toHaveCount(0);
+});
+
+test("a table follows the room it has, not the screen", async ({ page }) => {
+  const look = (name: string) =>
+    page
+      .locator(`[data-example="table/${name}"]`)
+      .first()
+      .evaluate((place) => {
+        const table = place.querySelector("table")!;
+        const { left, right } = place.getBoundingClientRect();
+        const out = [...table.querySelectorAll("tbody *")].filter((node) => {
+          const box = node.getBoundingClientRect();
+          return (
+            box.left < left - 0.5 ||
+            box.right > right + 0.5 ||
+            (node.scrollWidth > node.clientWidth + 1 && node.clientWidth > 0)
+          );
+        });
+        return {
+          row: getComputedStyle(table.querySelector("tbody tr")!).display,
+          out: out.map((node) => node.outerHTML),
+        };
+      });
+  for (const theme of ["plain", "sketch", "knot"]) {
+    await choose(page, theme);
+    for (const [screen, room, three, six] of [
+      [1280, "", "table-row", "table-row"],
+      [700, "", "table-row", "grid"], // six columns on 700 px
+      [1280, "400px", "grid", "grid"], // in a small card on a large screen
+      [320, "", "grid", "grid"],
+    ] as const) {
+      await page.setViewportSize({ width: screen, height: 800 });
+      await page.locator('[data-example^="table/"]').evaluateAll((places, room) => {
+        for (const place of places) (place as HTMLElement).style.width = room;
+      }, room);
+      const where = `${theme}, ${screen} px, ${room || "all of it"}`;
+      expect(await look("plain"), where).toEqual({ row: three, out: [] });
+      expect(await look("six"), where).toEqual({ row: six, out: [] });
+    }
+  }
+});
+
+test("a table does not tear short words apart", async ({ page }) => {
+  for (const theme of ["plain", "sketch", "knot"]) {
+    await choose(page, theme);
+    const lines = await page
+      .locator('[data-example="table/six"]')
+      .first()
+      .evaluate((place) => {
+        (place as HTMLElement).style.width = "810px";
+        return [...place.querySelectorAll("tbody th, tbody .gl-state")].map((node) => {
+          const words = document.createRange();
+          words.selectNodeContents(node);
+          return new Set([...words.getClientRects()].map((box) => Math.round(box.top))).size;
+        });
+      });
+    expect(lines, theme).toEqual([1, 1, 1, 1]);
+  }
 });
 
 test("a table is still one on a phone", async ({ page, browserName }) => {
