@@ -1,7 +1,6 @@
 /** @jsxImportSource react */
 // Every element in every state. The gallery shows them; test/unit/html.test.ts compares them with
-// the HTML in docs/html.md. The dialog is written with its classes: the one of React is closed until it
-// is opened, and then renders nothing.
+// the HTML in docs/html.md. The dialog is written with its classes: React opens its own by script.
 import type { ReactElement } from "react";
 import {
   BigFact,
