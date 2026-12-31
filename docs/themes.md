@@ -81,6 +81,6 @@ Ornament can be pictures of your own, light and dark: `background-image: var(--g
 
 The painter calls you when an element is near the screen, at its real size, and again when size or theme change. The same arguments have to give the same strokes. What you return is checked: anything but path data, more than 200,000 characters, or an error in your code leaves the CSS border and one message in the console. An empty list leaves the border too.
 
-Contract 1 also names `mark` and `line`. `sketch` has them; the elements that use them follow.
+`painters.mark(kind, shape, size, seed)` does the same for the six [marks](contract.md#marks); the first strokes to be drawn come first, because a mark appears stroke by stroke. Contract 1 also names `line`, for drawings; `sketch` has it, the elements that use it follow.
 
 A theme with painters exports functions, so its `index.ts` starts with `"use client"`. Then it can be passed on from a server component.

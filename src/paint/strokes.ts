@@ -32,13 +32,35 @@ export function canvas(): SVGSVGElement {
   return svg;
 }
 
-export function fill(svg: SVGSVGElement, strokes: readonly Stroke[]) {
-  svg.replaceChildren(
-    ...strokes.map(({ part, d }) => {
-      const path = document.createElementNS(SVG, "path");
-      path.setAttribute("class", `gl-ink-${part}`);
-      path.setAttribute("d", d);
+/** Marks whose outline is dashed or dotted by CSS. */
+const BROKEN = ["missing", "new"];
+
+/** `mark`: the kind of mark, when it is one. */
+export function fill(svg: SVGSVGElement, strokes: readonly Stroke[], mark?: string) {
+  const whole = mark === undefined || BROKEN.includes(mark);
+  svg.replaceChildren(...(whole ? strokes.map(pathOf) : pieces(strokes)));
+}
+
+function pathOf({ part, d }: Stroke): SVGPathElement {
+  const path = document.createElementNS(SVG, "path");
+  path.setAttribute("class", `gl-ink-${part}`);
+  path.setAttribute("d", d);
+  return path;
+}
+
+/** The outline cut into its pieces, so that CSS can draw one after the other: `--gl-i` of `--gl-n`,
+ * each as long as 1. A piece that starts with a relative move depends on the one before it. */
+function pieces(strokes: readonly Stroke[]): SVGPathElement[] {
+  const outline = strokes.filter(({ part }) => part === "line");
+  const lines = outline.flatMap(({ d }) => (d.includes("m") ? [d] : d.trim().split(/(?=M)/)));
+  return [
+    ...strokes.filter(({ part }) => part !== "line").map(pathOf),
+    ...lines.map((d, i) => {
+      const path = pathOf({ part: "line", d });
+      path.setAttribute("pathLength", "1");
+      path.style.setProperty("--gl-i", String(i));
+      path.style.setProperty("--gl-n", String(lines.length));
       return path;
     }),
-  );
+  ];
 }

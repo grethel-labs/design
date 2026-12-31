@@ -38,6 +38,36 @@
   .stack > .gl-button {
     justify-self: start;
   }
+  .marks {
+    gap: 26px 32px;
+  }
+  .marked {
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    padding: 0 14px;
+  }
+  .marked-circle {
+    width: 80px;
+    height: 80px;
+    padding: 0;
+  }
+  .marked-field {
+    box-sizing: border-box;
+    width: 160px;
+    min-height: 44px;
+    border: 1px solid;
+    background: transparent;
+    color: inherit;
+    font-size: 1rem;
+  }
+  .marked-rows {
+    border-spacing: 0 24px;
+  }
+  .marked-rows :is(th, td) {
+    padding: 8px 32px 8px 8px;
+    text-align: start;
+  }
   .area {
     margin-top: 24px;
     padding: 16px;

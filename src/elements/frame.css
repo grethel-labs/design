@@ -1,4 +1,4 @@
-/* The place of a drawn frame. The theme of the area fills it (src/paint); its colours are
+/* The places a theme draws in. First that of a frame. The theme of the area fills it (src/paint); its colours are
    `--gl-ink`, `--gl-ink-fill` and `--gl-ink-width` of the element around it. Until then, without a
    script, on paper and with forced colours the CSS border of the element stands. */
 .gl-frame {
@@ -8,6 +8,10 @@
   isolation: isolate;
 }
 @media screen and (forced-colors: none) {
+  .gl-frame > .gl-ink,
+  .gl-mark > .gl-ink {
+    display: block;
+  }
   .gl-frame {
     display: block;
     position: absolute;
@@ -20,7 +24,9 @@
     border-color: transparent !important;
   }
 }
+/* What is drawn. Only on a screen, see above. */
 .gl-ink {
+  display: none;
   position: absolute;
   inset: 0;
   width: 100%;

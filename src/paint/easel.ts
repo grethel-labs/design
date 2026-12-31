@@ -8,15 +8,23 @@ import { canvas, fill } from "./strokes.ts";
 /** How much of one frame drawing may take, in milliseconds. */
 const FRAME = 6;
 const NEAR = "300px";
-/** How many places are drawn at once at most. */
-const LIMIT = 400;
+/** Told to a place when something has been drawn in it for the first time. */
+export const DRAWN = "gl-drawn";
+
+/** Places that share a limit: how many of them are drawn at once at most. */
+export interface Budget {
+  limit: number;
+  used: number;
+}
 
 interface Job {
   place: HTMLElement;
   /** What to draw at a size. An empty list leaves the CSS border. */
   draw: (size: Size) => readonly Stroke[];
+  budget: Budget;
   size: Size;
-  near: boolean;
+  /** Null until the browser has said whether it is near the screen. */
+  near: boolean | null;
   /** What stands there is not what should stand there. */
   dirty: boolean;
   svg: SVGSVGElement | null;
@@ -26,7 +34,6 @@ const jobs = new Map<Element, Job>();
 const wanted = new Set<Job>();
 /** Near the screen, not drawn, and no room left. */
 const waiting = new Set<Job>();
-let drawn = 0;
 let frame = 0;
 let sizes: ResizeObserver | undefined;
 let nearby: IntersectionObserver | undefined;
@@ -34,12 +41,12 @@ let nearby: IntersectionObserver | undefined;
 export const places = () => jobs.keys();
 
 /** Keeps a place drawn until it is dropped. */
-export function hang(place: HTMLElement, draw: Job["draw"]) {
+export function hang(place: HTMLElement, budget: Budget, draw: Job["draw"]) {
   if (jobs.has(place)) return;
   sizes ??= new ResizeObserver(resized);
   nearby ??= new IntersectionObserver(moved, { rootMargin: NEAR });
   const size = { width: 0, height: 0 };
-  jobs.set(place, { place, draw, size, near: false, dirty: true, svg: null });
+  jobs.set(place, { place, draw, budget, size, near: null, dirty: true, svg: null });
   sizes.observe(place);
   nearby.observe(place);
 }
@@ -54,13 +61,21 @@ export function drop(place: Element) {
   erase(job);
 }
 
+/** Whether something near the screen may still be about to be drawn. What waits for room does not
+ * count, nor does a place that is not shown: on paper, or with forced colours. */
+export function inking(): boolean {
+  if (wanted.size > 0) return true;
+  for (const job of jobs.values()) if (job.near === null) return true;
+  return false;
+}
+
 /** Its theme or its shape is another one now. */
 export function redraw(place: Element) {
   const job = jobs.get(place);
   if (!job) return;
   job.dirty = true;
   if (job.near) want(job);
-  else erase(job);
+  else if (job.near === false) erase(job);
 }
 
 function resized(entries: ResizeObserverEntry[]) {
@@ -83,7 +98,7 @@ function moved(entries: IntersectionObserverEntry[]) {
     else {
       waiting.delete(job);
       // Far away while room is short: its room goes to something a person sees.
-      if (drawn > LIMIT / 2) erase(job);
+      if (job.budget.used > job.budget.limit / 2) erase(job);
     }
   }
 }
@@ -115,19 +130,21 @@ function put(job: Job) {
     job.dirty = false;
     return;
   }
+  const first = !job.svg;
   if (!job.svg) {
-    if (drawn >= LIMIT) {
+    if (job.budget.used >= job.budget.limit) {
       waiting.add(job);
       return;
     }
-    drawn++;
+    job.budget.used++;
     job.svg = canvas();
     job.place.append(job.svg);
   }
   // Until it is drawn anew it is stretched with its place, so an old size never stands beyond it.
   job.svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
-  fill(job.svg, strokes);
+  fill(job.svg, strokes, job.place.dataset.glMark);
   job.dirty = false;
+  if (first) job.place.dispatchEvent(new Event(DRAWN));
 }
 
 function erase(job: Job) {
@@ -136,9 +153,11 @@ function erase(job: Job) {
   if (!job.svg) return;
   job.svg.remove();
   job.svg = null;
-  drawn--;
-  const [next] = waiting;
-  if (!next) return;
-  waiting.delete(next);
-  want(next);
+  job.budget.used--;
+  for (const next of waiting)
+    if (next.budget === job.budget) {
+      waiting.delete(next);
+      want(next);
+      return;
+    }
 }

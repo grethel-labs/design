@@ -1,0 +1,195 @@
+/* The six marks. Each lies behind its element, in the shape of the element and a little larger, and is
+   told apart by stroke, filling and badge; colour only repeats it. The theme may draw it
+   (src/paint); until then, and wherever nothing is drawn, a border of the same kind stands. */
+:where([data-gl-theme]) [data-mark] {
+  --gl-mark: var(--gl-accent);
+  --gl-mark-fill: transparent;
+  isolation: isolate;
+}
+:where([data-gl-theme] [data-mark]) {
+  position: relative;
+}
+:where([data-gl-theme]) [data-mark="important"] {
+  --gl-badge: "→";
+  --gl-mark-fill: var(--gl-soft);
+}
+:where([data-gl-theme]) [data-mark="edited"] {
+  --gl-badge: "•";
+  --gl-mark: var(--gl-info);
+}
+:where([data-gl-theme]) [data-mark="missing"] {
+  --gl-badge: "?";
+  --gl-mark: var(--gl-warn);
+}
+:where([data-gl-theme]) [data-mark="problem"] {
+  --gl-badge: "!";
+  --gl-mark: var(--gl-bad);
+  --gl-mark-fill: color-mix(in srgb, var(--gl-bad) 30%, transparent);
+}
+:where([data-gl-theme]) [data-mark="new"] {
+  --gl-badge: "+";
+}
+:where([data-gl-theme]) [data-mark="done"] {
+  --gl-badge: "✓";
+  --gl-mark: var(--gl-ok);
+  --gl-mark-fill: var(--gl-ok-soft);
+}
+
+.gl-mark {
+  --gl-ink: var(--gl-mark);
+  --gl-ink-fill: var(--gl-mark-fill);
+  --gl-ink-width: 2.2;
+  position: absolute;
+  z-index: -2;
+  box-sizing: border-box;
+  inset: -5px;
+  border: 2.2px solid var(--gl-mark);
+  border-radius: 8px;
+  background: var(--gl-mark-fill);
+  pointer-events: none;
+}
+.gl-mark-as-pill {
+  border-radius: 999px;
+}
+.gl-mark-as-circle {
+  border-radius: 50%;
+}
+.gl-mark-missing {
+  border-style: dashed;
+}
+.gl-mark-new {
+  --gl-ink-width: 3;
+  border-width: 3px;
+  border-style: dotted;
+}
+.gl-mark-done {
+  --gl-ink-width: 1.4;
+  border-width: 1.4px;
+}
+.gl-mark-problem {
+  border-width: 5px;
+  border-style: double;
+  background: repeating-linear-gradient(131deg, var(--gl-mark-fill) 0 1.5px, transparent 1.5px 7px);
+}
+.gl-mark-missing > .gl-ink > .gl-ink-line {
+  stroke-dasharray: 9 7;
+}
+.gl-mark-new > .gl-ink > .gl-ink-line {
+  stroke-dasharray: 1.5 7;
+}
+@media screen and (forced-colors: none) {
+  .gl-mark:has(> .gl-ink) {
+    border-width: 0 !important;
+    background: none !important;
+  }
+}
+
+/* The badge in the upper corner, silent for screen readers: the sentence says it. */
+:where([data-gl-theme]) :is([data-mark]:not(tr), tr[data-mark] > :last-child)::after {
+  position: absolute;
+  z-index: 2;
+  top: -15px;
+  right: -14px;
+  display: grid;
+  box-sizing: border-box;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--gl-mark);
+  color: var(--gl-bg);
+  content: var(--gl-badge);
+  content: var(--gl-badge) / "";
+  font: 700 14px/1 var(--gl-font-read);
+  letter-spacing: 0;
+  pointer-events: none;
+  text-transform: none;
+}
+/* At the edge of the screen all of it stays inside, so a mark never makes a page scroll sideways. */
+:where([data-gl-theme]) :is([data-mark-edge]:not(tr), tr[data-mark-edge] > :last-child)::after {
+  right: 1px;
+}
+.gl-mark[data-edge] {
+  right: 0;
+}
+
+/* An element that can hold nothing, such as a bare field, is outlined itself. */
+:where([data-gl-theme]) :is(input, select, textarea, img, video, canvas, iframe)[data-mark] {
+  outline: 2.2px solid var(--gl-mark);
+  outline-offset: 3px;
+}
+:where([data-gl-theme])
+  :is(input, select, textarea, img, video, canvas, iframe)[data-mark="missing"] {
+  outline-style: dashed;
+}
+:where([data-gl-theme]) :is(input, select, textarea, img, video, canvas, iframe)[data-mark="new"] {
+  outline-style: dotted;
+}
+:where([data-gl-theme])
+  :is(input, select, textarea, img, video, canvas, iframe)[data-mark="problem"] {
+  outline-width: 5px;
+  outline-style: double;
+}
+
+/* Words for screen readers. They stand at the end of the page, outside of any area. */
+.gl-unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* A mark comes in: its stroke goes once around, one piece after the other, then the filling and the
+   badge come. Dashed and dotted strokes fade in. */
+@keyframes gl-show {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes gl-pop {
+  from {
+    opacity: 0;
+    scale: 0.5;
+  }
+}
+@keyframes gl-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.gl-mark[data-gl-enter]:not(:has(> .gl-ink)) {
+  animation: gl-show var(--gl-t-mid) var(--gl-ease-out) both;
+}
+.gl-mark[data-gl-enter] > .gl-ink > path {
+  animation: gl-show var(--gl-t-mid) var(--gl-ease-out) 100ms both;
+}
+.gl-mark[data-gl-enter]:not(.gl-mark-missing, .gl-mark-new) > .gl-ink > .gl-ink-line {
+  stroke-dasharray: 1;
+  animation: gl-draw calc(var(--gl-t-slow) / var(--gl-n)) linear
+    calc(var(--gl-i) * var(--gl-t-slow) / var(--gl-n)) both;
+}
+:where([data-gl-theme]) [data-mark]:has(> .gl-mark[data-gl-enter])::after {
+  animation: gl-pop var(--gl-t-mid) var(--gl-ease-pop) 160ms both;
+}
+@media print, (prefers-reduced-motion: reduce) {
+  .gl-ink > path,
+  [data-mark]::after {
+    animation: none !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .gl-mark {
+    border-color: Highlight;
+    background: none;
+  }
+  :where([data-gl-theme]) :is([data-mark]:not(tr), tr[data-mark] > :last-child)::after {
+    background: Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+}
