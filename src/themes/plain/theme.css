@@ -53,3 +53,68 @@
   color: var(--gl-muted);
   text-decoration: none;
 }
+
+.gl-card {
+  border-color: var(--gl-line);
+  background: var(--gl-card);
+}
+
+.gl-label {
+  color: var(--gl-fg);
+}
+.gl-help {
+  color: var(--gl-muted);
+}
+.gl-why {
+  color: var(--gl-bad);
+}
+.gl-box {
+  border-color: var(--gl-line2);
+  background: var(--gl-card);
+}
+.gl-box:hover {
+  border-color: var(--gl-accent);
+}
+.gl-box:has([aria-invalid="true"]) {
+  border-color: var(--gl-bad);
+  box-shadow: inset 0 0 0 1px var(--gl-bad);
+}
+.gl-box:has(:disabled) {
+  border-style: dashed;
+  background: transparent;
+  color: var(--gl-muted);
+}
+
+.gl-state {
+  color: var(--gl-idle);
+}
+.gl-state-ok {
+  color: var(--gl-ok);
+}
+.gl-state-warn {
+  color: var(--gl-warn);
+}
+.gl-state-bad {
+  color: var(--gl-bad);
+}
+.gl-state-info {
+  color: var(--gl-info);
+}
+
+.gl-table :is(th, td, tr) {
+  border-color: var(--gl-line);
+}
+.gl-table thead th {
+  border-color: var(--gl-line2);
+  color: var(--gl-muted);
+}
+.gl-table td::before {
+  color: var(--gl-muted);
+}
+
+.gl-dialog {
+  border-color: var(--gl-line2);
+  background: var(--gl-card);
+  color: var(--gl-fg);
+  box-shadow: 0 16px 48px var(--gl-shade);
+}

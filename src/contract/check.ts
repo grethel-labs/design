@@ -1,4 +1,5 @@
 // Finds what is wrong with a theme.json: gaps, unsafe values and weak contrast.
+import { HEX, HEX_ALPHA, LONGEST, NAME, TEXT, VALUE } from "./patterns.ts";
 import { CONTRACT } from "./theme.ts";
 import { COLOURS, PAIRS, VALUES } from "./tokens.ts";
 
@@ -9,12 +10,10 @@ export interface Problem {
   message: string;
 }
 
-const NAME = /^[a-z][a-z0-9-]{0,39}$/;
-const HEX = /^#[0-9a-f]{6}$/i;
-/** `shade` lies over the page and may be see-through. */
-const HEX_ALPHA = /^#[0-9a-f]{6}(?:[0-9a-f]{2})?$/i;
-/** A value ends up in a style sheet: nothing that could end the declaration or load a file. */
-const UNSAFE = /[;{}<>\\@!]|\/\*|url\s*\(|image(?:-set)?\s*\(/i;
+const KEYS = ["$schema", "name", "contract", "origin", "license", "preview", "colours", "values"];
+
+const fits = (value: unknown, pattern: string): value is string =>
+  typeof value === "string" && value.length <= LONGEST && new RegExp(pattern).test(value);
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value);
@@ -41,31 +40,38 @@ export function checkTheme(file: unknown): Problem[] {
   const say = (code: Problem["code"], at: string, message: string) =>
     void problems.push({ code, at, message });
 
-  if (typeof file.name !== "string" || !NAME.test(file.name))
+  if (!fits(file.name, NAME))
     say("shape", "name", "Use lower-case letters, digits and hyphens, at most 40.");
   if (file.contract !== CONTRACT)
     say("shape", "contract", `This version reads contract ${CONTRACT}.`);
   for (const key of ["origin", "license"])
-    if (typeof file[key] !== "string" || !file[key].trim())
-      say("missing", key, "Say it in a few words.");
+    if (!fits(file[key], TEXT))
+      say("missing", key, `Say it in a few words, at most ${LONGEST} characters.`);
+  if (file.preview !== undefined && typeof file.preview !== "boolean")
+    say("shape", "preview", "Say true or false.");
+  if (file.$schema !== undefined && typeof file.$schema !== "string")
+    say("shape", "$schema", "Give the address of the schema.");
 
   const colours = isRecord(file.colours) ? file.colours : {};
   const values = isRecord(file.values) ? file.values : {};
   const unknown = (at: string, given: object, known: readonly string[]) => {
     for (const key of Object.keys(given))
-      if (!known.includes(key)) say("unknown", `${at}.${key}`, "The contract has no such token.");
+      if (!known.includes(key))
+        say("unknown", `${at}${key}`, "The contract does not know this name.");
   };
-  unknown("colours", colours, COLOURS);
-  unknown("values", values, VALUES);
+  unknown("", file, KEYS);
+  unknown("colours.", colours, COLOURS);
+  unknown("values.", values, VALUES);
 
   const good = new Map<string, string>();
   for (const name of COLOURS) {
     const pair = colours[name];
+    if (isRecord(pair)) unknown(`colours.${name}.`, pair, ["light", "dark"]);
     for (const scheme of ["light", "dark"] as const) {
       const at = `colours.${name}.${scheme}`;
       const value = isRecord(pair) ? pair[scheme] : undefined;
       if (value === undefined) say("missing", at, "Every colour needs a light and a dark value.");
-      else if (typeof value !== "string" || !(name === "shade" ? HEX_ALPHA : HEX).test(value))
+      else if (!fits(value, name === "shade" ? HEX_ALPHA : HEX))
         say("value", at, "Write the colour as #rrggbb.");
       else good.set(`${name}.${scheme}`, value);
     }
@@ -73,8 +79,8 @@ export function checkTheme(file: unknown): Problem[] {
   for (const name of VALUES) {
     const value = values[name];
     if (value === undefined) say("missing", `values.${name}`, "The contract needs this token.");
-    else if (typeof value !== "string" || !value.trim() || value.length > 300 || UNSAFE.test(value))
-      say("value", `values.${name}`, "Use a plain CSS value, at most 300 characters.");
+    else if (!fits(value, VALUE))
+      say("value", `values.${name}`, `Use a plain CSS value, at most ${LONGEST} characters.`);
   }
 
   for (const { front, back, least } of PAIRS)

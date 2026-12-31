@@ -1,0 +1,19 @@
+/* What stands where nothing is: an empty place, or one that still loads. A theme may put a picture
+   above the words. */
+.gl-empty,
+.gl-loading {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 24px 16px;
+  text-align: center;
+}
+:is(.gl-empty, .gl-loading) > * {
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+}
+:is(.gl-empty, .gl-loading) > :is(h1, h2, h3) {
+  font: var(--gl-weight-head) 1.25rem/1.25 var(--gl-font-head);
+  overflow-wrap: anywhere;
+}

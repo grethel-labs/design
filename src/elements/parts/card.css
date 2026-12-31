@@ -1,0 +1,29 @@
+.gl-card {
+  position: relative;
+  box-sizing: border-box;
+  min-width: 0;
+  border: var(--gl-border) solid;
+  border-radius: var(--gl-radius-card);
+}
+.gl-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px 0;
+}
+.gl-card-head :is(h1, h2, h3, h4) {
+  margin: 0;
+  font: var(--gl-weight-head) 1.25rem/1.25 var(--gl-font-head);
+  overflow-wrap: anywhere;
+}
+.gl-card-body {
+  display: grid;
+  gap: 16px;
+  padding: 16px 18px 18px;
+}
+.gl-card-body > * {
+  min-width: 0;
+  margin: 0;
+}

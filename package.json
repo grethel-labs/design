@@ -40,6 +40,12 @@
       "types": "./dist/themes/plain/index.d.ts",
       "default": "./dist/themes/plain/index.js"
     },
+    "./themes/knot": {
+      "types": "./dist/themes/knot/index.d.ts",
+      "default": "./dist/themes/knot/index.js"
+    },
+    "./themes/knot.css": "./dist/themes/knot.css",
+    "./themes/knot/*.svg": "./dist/themes/knot/*.svg",
     "./theme.schema.json": "./dist/theme.schema.json",
     "./package.json": "./package.json"
   },
@@ -72,6 +78,7 @@
     "@types/node": "24.19.5",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
+    "ajv": "8.21.0",
     "oxlint": "1.100.0",
     "prettier": "3.10.3",
     "publint": "0.3.25",

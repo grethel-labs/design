@@ -16,7 +16,8 @@
     "isolatedModules": true,
     "skipLibCheck": true,
     "noEmit": true,
-    "types": ["node", "react", "react-dom"]
+    "types": ["node", "react", "react-dom"],
+    "allowJs": true
   },
   "include": ["src", "gallery", "test", "*.config.ts"]
 }

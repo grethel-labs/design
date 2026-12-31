@@ -25,6 +25,19 @@
   legend {
     padding: 0 0 8px;
   }
+  .row > h2 {
+    flex-basis: 100%;
+  }
+  .stack {
+    display: grid;
+    gap: 16px;
+  }
+  .stack > * {
+    min-width: 0;
+  }
+  .stack > .gl-button {
+    justify-self: start;
+  }
   .area {
     margin-top: 24px;
     padding: 16px;

@@ -42,3 +42,21 @@
     color-scheme: light !important;
   }
 }
+/* Ornament is left out on paper and with forced colours. What it hangs on has a plain border too.
+   Not `border-image: none`: Lightning CSS, which Vite uses, shortens that to nothing. */
+@media print {
+  [data-gl-theme] :is([class^="gl-"], [class*=" gl-"]),
+  [data-gl-theme] :is([class^="gl-"], [class*=" gl-"])::before,
+  [data-gl-theme] :is([class^="gl-"], [class*=" gl-"])::after {
+    border-image-source: none !important;
+    background-image: none !important;
+  }
+}
+@media (forced-colors: active) {
+  [data-gl-theme] :is([class^="gl-"], [class*=" gl-"]),
+  [data-gl-theme] :is([class^="gl-"], [class*=" gl-"])::before,
+  [data-gl-theme] :is([class^="gl-"], [class*=" gl-"])::after {
+    border-image-source: none !important;
+    background-image: none !important;
+  }
+}

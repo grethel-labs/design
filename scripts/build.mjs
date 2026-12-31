@@ -1,6 +1,6 @@
 // Builds dist/: modules and types with tsc, then the style sheets and the schema from the sources.
 import { execFileSync } from "node:child_process";
-import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -58,8 +58,13 @@ ${plain.rules.trim()}
 `,
 );
 
-mkdirSync(join(dist, "themes"), { recursive: true });
-for (const { file, rules } of themes)
-  if (file !== plain.file)
-    writeFileSync(join(dist, "themes", `${file.name}.css`), themeCss(file, rules));
+for (const { file, rules } of themes) {
+  if (file === plain.file) continue;
+  writeFileSync(join(dist, "themes", `${file.name}.css`), themeCss(file, rules));
+  // A theme with pictures has a script that draws them in its colours.
+  if (!existsSync(join(root, "scripts/themes", `${file.name}.mjs`))) continue;
+  const { pictures } = await import(`./themes/${file.name}.mjs`);
+  for (const [name, content] of Object.entries(pictures(file)))
+    writeFileSync(join(dist, "themes", file.name, `${name}.svg`), content);
+}
 writeFileSync(join(dist, "theme.schema.json"), `${JSON.stringify(themeSchema, null, 2)}\n`);

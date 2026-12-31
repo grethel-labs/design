@@ -5,6 +5,10 @@ updates:
     schedule: { interval: weekly, day: monday, time: "06:00", timezone: "Europe/Berlin" }
     open-pull-requests-limit: 5
     labels: [dependencies, "release:patch"]
+    # The types follow the Node.js version of CI, not the newest one.
+    ignore:
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
     commit-message: { prefix: "deps", prefix-development: "deps-dev", include: scope }
     groups:
       production: { dependency-type: production, update-types: [minor, patch] }

@@ -1,0 +1,5 @@
+.gl-title {
+  margin: 0;
+  font: var(--gl-weight-head) 2rem/1.2 var(--gl-font-head);
+  overflow-wrap: anywhere;
+}
