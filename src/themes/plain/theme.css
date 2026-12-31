@@ -151,6 +151,12 @@
   color: var(--gl-muted);
 }
 
+.gl-band {
+  border-color: var(--gl-fg);
+  background: var(--gl-note);
+  color: var(--gl-fg);
+}
+
 .gl-dialog {
   border-color: var(--gl-line2);
   background: var(--gl-card);

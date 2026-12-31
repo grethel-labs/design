@@ -23,7 +23,14 @@ const outside = (page: Page) =>
 const tooSmall = (page: Page) =>
   page.evaluate(() => {
     const seen = [...document.querySelectorAll("body *")].filter((node) => node.checkVisibility());
-    const targets = seen.filter((node) => node.matches("button, input, select, textarea, a[href]"));
+    // A link inside a sentence is as high as its line: WCAG leaves it out (2.5.5, "Inline").
+    const inline = (node: Element) =>
+      node.matches("a") &&
+      getComputedStyle(node).display === "inline" &&
+      [...node.parentElement!.childNodes].some((one) => one instanceof Text && one.data.trim());
+    const targets = seen.filter(
+      (node) => node.matches("button, input, select, textarea, a[href]") && !inline(node),
+    );
     return [
       ...targets
         .map((node) => ({ node, box: node.getBoundingClientRect() }))
@@ -295,4 +302,62 @@ test("forced colours keep an outline on every button", async ({ page, browserNam
   await choose(page, "knot");
   expect(await pictures(page, ".gl-card-main")).toEqual([]);
   expect(await pictures(page, ".gl-dialog")).toEqual([]);
+});
+
+test("a plain link has the colour of the theme and can be read", async ({ page }) => {
+  await page
+    .locator('[data-example="note/warn"] .gl-note')
+    .first()
+    .evaluate((note) => {
+      note.insertAdjacentHTML("beforeend", ' <a href="#why">Why</a>');
+    });
+  for (const theme of ["plain", "sketch", "knot"]) {
+    for (const scheme of ["light", "dark"]) {
+      await choose(page, theme);
+      await choose(page, scheme);
+      const links = await page.evaluate(() => {
+        const paper = document
+          .createElement("canvas")
+          .getContext("2d", { willReadFrequently: true })!;
+        const light = (colour: string) => {
+          paper.fillStyle = colour;
+          paper.fillRect(0, 0, 1, 1);
+          const [r, g, b] = [...paper.getImageData(0, 0, 1, 1).data].map((part) => {
+            const one = part / 255;
+            return one <= 0.04045 ? one / 12.92 : ((one + 0.055) / 1.055) ** 2.4;
+          });
+          return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
+        };
+        const behind = (node: Element): string => {
+          const { backgroundColor } = getComputedStyle(node);
+          return /^(transparent|rgba\(.*, 0\))$/.test(backgroundColor) && node.parentElement
+            ? behind(node.parentElement)
+            : backgroundColor;
+        };
+        const named = ["text/link", "fact/plain", "note/warn"];
+        return named.map((name) => {
+          const link = document.querySelector(`[data-example="${name}"] a`)!;
+          const { color, textDecorationLine } = getComputedStyle(link);
+          const [a, b] = [light(color), light(behind(link))].toSorted((x, y) => y - x);
+          return { name, line: textDecorationLine, enough: (a! + 0.05) / (b! + 0.05) >= 4.5 };
+        });
+      });
+      for (const link of links)
+        expect(link, `${theme}, ${scheme}`).toMatchObject({ line: "underline", enough: true });
+    }
+  }
+});
+
+test("a note says its tone with a sign, and in a word where a person has to act", async ({
+  page,
+}) => {
+  const note = (tone: string) => page.locator(`[data-example="note/${tone}"] .gl-note`).first();
+  const signs = await Promise.all(
+    ["info", "ok", "warn", "bad"].map((tone) =>
+      note(tone).evaluate((node) => getComputedStyle(node, "::before").content[1]),
+    ),
+  );
+  expect(new Set(signs).size).toBe(4);
+  await expect(note("warn")).toHaveText(/^Warning: /);
+  await expect(note("bad")).toHaveText(/^Error: /);
 });

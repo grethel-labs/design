@@ -11,10 +11,12 @@ User-visible changes are listed here. Versions come from pull request labels; se
 - `Design`, an area with its own theme and its own light or dark.
 - `Button`, for React and plain HTML.
 - `Page` and `useElement`: parts of a page say what they are; an index of them, marks and `ready` ([docs/contract.md](docs/contract.md)).
-- Actions: `page.invoke`, rules for what only a person may do, `useQuestion`.
+- Actions: `page.invoke`, rules for what only a person may do.
 - Parts for React: `Section`, `Table`, `List`, `Groups`, `Facts`, `Fact`, `BigFact`, `Meter`, `State`, `Text`, `Note`, `Empty`, `Loading`, `Icon`. With an id they are in the index of the page.
 - A table becomes cards where its place is narrow, also in a small card on a large screen.
-- `useUnsaved` and `useLeaveQuestion`: asked before something typed is lost. Links to one element with `?el=`.
+- Windows: `Dialog`, `AskFirst` before an assistant tests something, `LeaveQuestion` before something typed is lost. `SaveBand` for what is not saved yet; `useQuestion`, `useLeaving` and `useUnsaved` for your own.
+- `Button` with an `id` is in the index of the page, and code can press it.
+- Links to one element with `?el=`.
 - `assistant`, an entry for apps that have one.
 - Field, state, card, table, list, facts, text, note, dialog, title, empty and loading places as classes for plain HTML.
 - Theme `sketch`: drawn by hand, the look of OpsTend.

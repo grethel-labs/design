@@ -2,11 +2,13 @@
 import { createElement } from "react";
 import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
-import { Button, Design } from "@grethel-labs/design/elements";
+import { Button, Design, Page } from "@grethel-labs/design/elements";
 import { paint } from "@grethel-labs/design/paint";
 import { sketch } from "@grethel-labs/design/themes/sketch";
 
-const app = createElement(Design, { theme: sketch }, createElement(Button, { id: "a" }, "Open"));
+const press = { id: "a", name: "Open", effect: "look", onPress: () => undefined };
+const area = createElement(Design, { theme: sketch }, createElement(Button, press));
+const app = createElement(Page, null, area);
 const host = document.createElement("div");
 host.innerHTML = renderToString(app);
 document.body.append(host);

@@ -442,11 +442,23 @@ From 75 % on, from 90 % on, and while nobody knows:
 <div class="gl-text">Updates come in the night.</div>
 ```
 
+<!-- example: text/link -->
+
+```html
+<div class="gl-text">
+  The rules are in
+  <a href="https://photos.example.org/rules">the handbook</a>
+  .
+</div>
+```
+
 <!-- example: text/quiet -->
 
 ```html
 <div class="gl-text gl-text-quiet">Last looked at 02:10.</div>
 ```
+
+A note has a sign for each tone, from the style sheet. Where a person has to act, say it in a word for screen readers too, unseen.
 
 <!-- example: note/info -->
 
@@ -463,7 +475,10 @@ From 75 % on, from 90 % on, and while nobody knows:
 <!-- example: note/warn -->
 
 ```html
-<div class="gl-note gl-note-warn">This backup is 3 days old.</div>
+<div class="gl-note gl-note-warn">
+  <span class="gl-unseen">Warning:</span>
+  This backup is 3 days old.
+</div>
 ```
 
 What has to be read out at once:
@@ -471,7 +486,10 @@ What has to be read out at once:
 <!-- example: note/bad -->
 
 ```html
-<div class="gl-note gl-note-bad" role="alert">The disk is full.</div>
+<div class="gl-note gl-note-bad" role="alert">
+  <span class="gl-unseen">Error:</span>
+  The disk is full.
+</div>
 ```
 
 ## Icon
@@ -507,6 +525,41 @@ Use `role="status"` so that screen readers say it:
 
 ```html
 <div class="gl-loading" role="status"><p>Loading photos</p></div>
+```
+
+## Save band
+
+What is typed and not saved yet. It stays at the lower edge of what is seen; `--gl-band-gap` keeps it clear of a bar you have there.
+
+<!-- example: band/typed -->
+
+```html
+<div class="gl-band-place" role="region" aria-label="Unsaved changes">
+  <div class="gl-band">
+    <div class="gl-band-words" role="status">
+      <span>2 changes, not saved · the app restarts once</span>
+    </div>
+    <button type="button" class="gl-button">
+      <span class="gl-frame" data-gl-frame="box" aria-hidden="true"></span>
+      Discard
+    </button>
+    <button type="button" class="gl-button gl-button-primary">
+      <span class="gl-frame" data-gl-frame="box" aria-hidden="true"></span>
+      Save
+    </button>
+  </div>
+</div>
+```
+
+<!-- example: band/saved -->
+
+```html
+<div class="gl-band-place" role="region" aria-label="Settings">
+  <div class="gl-band">
+    <div class="gl-band-words" role="status">Saved.</div>
+    <button type="button" class="gl-button gl-button-quiet">Close</button>
+  </div>
+</div>
 ```
 
 ## Dialog
