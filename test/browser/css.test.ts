@@ -68,6 +68,10 @@ test("theme and scheme change at once, without a reload", async ({ page }) => {
   expect(await look(page, "a")).toEqual(emberLook(EMBER.dark));
   await page.locator("#area").evaluate((node) => (node.dataset.glScheme = "light"));
   expect(await look(page, "a")).toEqual(emberLook(EMBER.light));
+  await page.locator("#area").evaluate((node) => (node.dataset.glScheme = "auto"));
+  expect(await look(page, "a")).toEqual(emberLook(EMBER.dark));
+  await page.emulateMedia({ colorScheme: "light" });
+  expect(await look(page, "a")).toEqual(emberLook(EMBER.light));
 });
 
 test("text in an inner area takes the colour of its scheme", async ({ page }) => {

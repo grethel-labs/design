@@ -41,7 +41,7 @@ Rules for reduced motion and for paper hold in every theme. They are `!important
 
 `data-gl-theme` starts an area. The rules of a theme end where the next area begins, so nested themes do not mix. Colours are written as `light-dark(…)` and `data-gl-scheme` sets `color-scheme`.
 
-The tokens are set on each area with a theme or a scheme. To change one token yourself, set it there too: `[data-gl-theme], [data-gl-scheme] { --gl-accent: … }`.
+The colours are registered with `@property`, so `getComputedStyle` gives a real colour for `--gl-accent`. The tokens are set on each area with a theme or a scheme. To change one token yourself, set it there too: `[data-gl-theme], [data-gl-scheme] { --gl-accent: … }`.
 
 ## What is public
 

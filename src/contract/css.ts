@@ -6,6 +6,17 @@ import { COLOURS, VALUES } from "./tokens.ts";
 /** The order of all our layers. Every style sheet of this package starts with it. */
 export const LAYERS = "@layer gl.elements, gl.plain, gl.theme, gl.fallback;";
 
+/**
+ * Tells the browser that our colours are colours. An area then hands down the colour itself instead
+ * of the text `light-dark(…)`. WebKit needs this: when only light and dark change, that text stays
+ * the same, and elements inside the area would keep their old colours.
+ */
+export const registrations = (file: ThemeFile): string =>
+  COLOURS.map(
+    (name) =>
+      `@property --gl-${name} { syntax: "<color>"; inherits: true; initial-value: ${file.colours[name].light}; }`,
+  ).join("\n");
+
 /** The custom properties of a theme, light and dark in one value or one of the two. */
 export function declarations(file: ThemeFile, scheme?: "light" | "dark"): string {
   const colour = (name: (typeof COLOURS)[number]) => {
