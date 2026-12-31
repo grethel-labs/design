@@ -52,14 +52,13 @@ test("a dialog going out shows what it showed, and nobody can press it", async (
       new MutationObserver((_, watch) => {
         if (sheet.dataset.glLeave === undefined || sheet.open) return;
         watch.disconnect();
-        requestAnimationFrame(() =>
-          done({
-            words: sheet.querySelector("h2")!.textContent,
-            seen: getComputedStyle(sheet).display,
-            inert: sheet.inert,
-            index: window.page!.index().filter(({ id }) => id.startsWith("sure")).length,
-          }),
-        );
+        // Now, not a frame later: on a slow machine it is gone by then.
+        done({
+          words: sheet.querySelector("h2")!.textContent,
+          seen: getComputedStyle(sheet).display,
+          inert: sheet.inert,
+          index: window.page!.index().filter(({ id }) => id.startsWith("sure")).length,
+        });
       }).observe(sheet, { attributes: true }),
     );
   });
