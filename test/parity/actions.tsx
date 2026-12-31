@@ -330,7 +330,9 @@ export async function playActions({ Page, useElement, usePage, ...kit }: ActionK
     );
   const draw = (kind: string) => async () => {
     for (const id of ["draw/group", "draw/shape", "draw/parts"]) page.mark(id, kind, "Why.");
-    await later(50);
+    // Badges come a few in each frame; how many frames that takes is up to the machine.
+    const badges = `[class*="mark-badge"][class*="mark-${kind}"]`;
+    for (let i = 0; i < 100 && svg.querySelectorAll(badges).length < 3; i++) await later(20);
     return drawn();
   };
   await step("marks on a drawing", draw("important"));
