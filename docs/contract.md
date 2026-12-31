@@ -152,6 +152,18 @@ const did = await act(
 
 Put `data-gl-assistant` on the assistant's own window, so that what is typed there is not taken for a part of the page, and `data-gl-private` on fields that hold something secret without being an element.
 
+## The order in which a page appears
+
+Data comes in any order, and a button must not move away under a finger. Give `useTurns` the one box your pages stand in:
+
+```jsx
+const box = useRef(null);
+useTurns(box);
+return <main ref={box}>{page}</main>;
+```
+
+While a part shows `<Loading />`, what stands after it is not drawn, cannot be reached and is not in the index. A part that shows nothing until its data is there puts `<Waits on={!data} />` in its place. What was drawn once stays, and after ten seconds nothing is held back. `data-together` on a row lets it wait as a whole; `data-announces` on an empty place where news is read out keeps it there from the start.
+
 ## Marks
 
 | Kind        | Badge | Outline              |

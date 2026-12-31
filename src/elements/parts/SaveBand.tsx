@@ -91,8 +91,15 @@ function Band(props: BandProps) {
             )}
             {some && details}
           </div>
+          {/* What a person typed cannot be brought back, so only a person drops it. */}
           {some && (
-            <Button id={`${id}/discard`} name={say("Discard")} effect="draft" onPress={onDiscard} />
+            <Button
+              id={`${id}/discard`}
+              name={say("Discard")}
+              effect="draft"
+              by="person"
+              onPress={onDiscard}
+            />
           )}
           {some && onSave && (
             <Button
