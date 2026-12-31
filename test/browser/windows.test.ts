@@ -4,7 +4,11 @@ import type { ActionResult, Held } from "@grethel-labs/design/elements";
 import { openApp } from "../app.ts";
 
 declare global {
-  var next: { save: (held: Held) => Promise<ActionResult>; fail: (error: Error) => void };
+  var next: {
+    keeps: boolean;
+    save: (held: Held) => Promise<ActionResult>;
+    fail: (error: Error) => void;
+  };
   var ran: string[];
 }
 
@@ -147,4 +151,19 @@ test("a button that works keeps the focus and answers no one", async ({ page }) 
     reason: "It is still working.",
   });
   expect(await page.evaluate(() => ran)).toEqual([]);
+});
+
+test("what is typed after leaving counts again, also when the number stays the same", async ({
+  page,
+}) => {
+  const lost = () => page.evaluate(() => window.page!.forms.lostAt(null).length);
+  await page.evaluate(() => (next.keeps = true));
+  await go(page, "#/start");
+  await page.getByLabel("Note").fill("one");
+  await go(page, "#/away");
+  await page.getByRole("button", { name: "Leave and drop them" }).click();
+  await expect(page).toHaveURL(/#\/away$/);
+  expect(await lost()).toBe(0);
+  await page.getByLabel("Note").fill("two");
+  expect(await lost()).toBe(1);
 });

@@ -1,6 +1,6 @@
 // Two questions only a person answers. The app shows them where and how it likes; it shows nothing while
 // there is none.
-import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { pathOf } from "../../ports/routes.ts";
 import type { Question } from "./actions.ts";
 import type { Unsaved } from "./leave.ts";
@@ -14,6 +14,8 @@ const none = () => null;
 export function useQuestion():
   (Question & { answer: (yes: boolean) => Promise<ActionResult> }) | null {
   const page = usePage();
+  // At once: the store below only listens a moment later, and `ready` may have answered by then.
+  useLayoutEffect(() => page.watch(() => undefined), [page]);
   const question = useSyncExternalStore(page.watch, () => page.question, none);
   return question && { ...question, answer: page.answer };
 }
@@ -69,7 +71,7 @@ export interface Leaving {
 export function useLeaving(): Leaving | null {
   const { forms } = usePage();
   const [asked, setAsked] = useState<{ to: string; leave: () => void } | null>(null);
-  useEffect(() => forms.asks((to, leave) => setAsked({ to, leave })), [forms]);
+  useLayoutEffect(() => forms.asks((to, leave) => setAsked({ to, leave })), [forms]);
   // Looked at again when a form changes: it may be sent, or a value be set back, while it asks.
   const lost = useSyncExternalStore(
     forms.watch,

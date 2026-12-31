@@ -16,7 +16,9 @@ import {
 
 const ran: string[] = [];
 /** How the next save goes; the test decides. */
-const next: { save: (held: Held) => Promise<ActionResult> } = {
+const next: { save: (held: Held) => Promise<ActionResult>; keeps: boolean } = {
+  /** Whether "Discard" leaves something behind. */
+  keeps: false,
   save: async () => ({ ok: true }),
 };
 Object.assign(window, { ran, next });
@@ -67,7 +69,7 @@ function App() {
         values={note}
         save="Save"
         onSave={(held) => next.save(held)}
-        onDiscard={() => type("")}
+        onDiscard={() => next.keeps || type("")}
       />
       <AskFirst name="Robo asks" />
       <LeaveQuestion />
