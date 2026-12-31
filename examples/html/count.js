@@ -1,6 +1,6 @@
-const button = document.querySelector("button");
+const words = document.querySelector("#count");
 let count = 0;
-button.addEventListener("click", () => {
+document.querySelector("button").addEventListener("click", () => {
   count += 1;
-  button.textContent = `Pressed ${count}`;
+  words.textContent = `Pressed ${count}`;
 });

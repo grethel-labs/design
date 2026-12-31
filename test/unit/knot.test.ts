@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { interlace, labyrinth } from "../../scripts/themes/knot.mjs";
+import { interlace, labyrinth } from "../../src/themes/knot/pictures.mjs";
 
 test("every cell of the labyrinth can be reached, and the way in is long", () => {
   const options = { seed: 29926, ...SAMPLE };

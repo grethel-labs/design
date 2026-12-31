@@ -1,4 +1,4 @@
-/* The pictures are made by scripts/themes/knot.mjs, one for light and one for dark areas. They only
+/* The pictures are made by pictures.mjs, one for light and one for dark areas. They only
    decorate. `#k` keeps bundlers from turning them into data: addresses, which a strict content
    security policy refuses. */
 

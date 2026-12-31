@@ -16,7 +16,7 @@
   font: var(--gl-weight-action) 0.875rem/1.3 var(--gl-font-action);
 }
 .gl-table tbody th {
-  font-weight: 600;
+  font-weight: var(--gl-weight-action);
 }
 .gl-table tbody tr:last-child > * {
   border-bottom: 0;
@@ -27,7 +27,9 @@
   text-align: end;
 }
 
-/* On a phone each row becomes a card. Every cell says its column in `data-label`. */
+/* On a phone each row becomes a card. Every cell shows its column from `data-label`; screen readers
+   get it from the head, which stays in place unseen. Some browsers forget that a table is one when
+   its `display` changes, so the HTML names the roles as well (docs/html.md). */
 @media (max-width: 600px) {
   .gl-table,
   .gl-table tbody {
@@ -59,5 +61,6 @@
   }
   .gl-table td::before {
     content: attr(data-label);
+    content: attr(data-label) / "";
   }
 }

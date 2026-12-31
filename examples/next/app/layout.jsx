@@ -1,5 +1,6 @@
 import "@grethel-labs/design/elements.css";
 import "@grethel-labs/design/themes/knot.css";
+import "@grethel-labs/design/themes/sketch.css";
 
 export const metadata = { title: "Next example" };
 

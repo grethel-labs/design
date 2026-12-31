@@ -37,6 +37,7 @@ const field = (id: Id): Record<string, ReactElement> => ({
         This is how others see it.
       </span>
       <span className="gl-box">
+        <span className="gl-frame" data-gl-frame="box" aria-hidden="true" />
         <input className="gl-input" id={id("name")} aria-describedby={id("name-help")} />
       </span>
     </div>
@@ -47,6 +48,7 @@ const field = (id: Id): Record<string, ReactElement> => ({
         Port
       </label>
       <span className="gl-box">
+        <span className="gl-frame" data-gl-frame="box" aria-hidden="true" />
         <input
           className="gl-input"
           id={id("port")}
@@ -67,6 +69,7 @@ const field = (id: Id): Record<string, ReactElement> => ({
         Region
       </label>
       <span className="gl-box">
+        <span className="gl-frame" data-gl-frame="box" aria-hidden="true" />
         <input className="gl-input" id={id("region")} disabled defaultValue="Europe" />
       </span>
     </div>
@@ -84,6 +87,7 @@ const state: Record<string, ReactElement> = {
 const card: Record<string, ReactElement> = {
   "card/plain": (
     <section className="gl-card">
+      <span className="gl-frame" data-gl-frame="box" aria-hidden="true" />
       <header className="gl-card-head">
         <h3>Storage</h3>
       </header>
@@ -94,6 +98,7 @@ const card: Record<string, ReactElement> = {
   ),
   "card/main": (
     <section className="gl-card gl-card-main">
+      <span className="gl-frame" data-gl-frame="box" aria-hidden="true" />
       <header className="gl-card-head">
         <h3>Photos</h3>
         <span className="gl-state gl-state-ok">running</span>
@@ -107,32 +112,40 @@ const card: Record<string, ReactElement> = {
 
 const table: Record<string, ReactElement> = {
   "table/plain": (
-    <table className="gl-table">
-      <thead>
-        <tr>
-          <th scope="col">App</th>
-          <th scope="col">State</th>
-          <th scope="col" className="gl-number">
+    <table className="gl-table" role="table">
+      <thead role="rowgroup">
+        <tr role="row">
+          <th role="columnheader" scope="col">
+            App
+          </th>
+          <th role="columnheader" scope="col">
+            State
+          </th>
+          <th role="columnheader" scope="col" className="gl-number">
             Memory
           </th>
         </tr>
       </thead>
-      <tbody>
-        <tr>
-          <th scope="row">Photos</th>
-          <td data-label="State">
+      <tbody role="rowgroup">
+        <tr role="row">
+          <th role="rowheader" scope="row">
+            Photos
+          </th>
+          <td role="cell" data-label="State">
             <span className="gl-state gl-state-ok">running</span>
           </td>
-          <td data-label="Memory" className="gl-number">
+          <td role="cell" data-label="Memory" className="gl-number">
             1,240 MB
           </td>
         </tr>
-        <tr>
-          <th scope="row">Wiki</th>
-          <td data-label="State">
+        <tr role="row">
+          <th role="rowheader" scope="row">
+            Wiki
+          </th>
+          <td role="cell" data-label="State">
             <span className="gl-state gl-state-bad">stopped</span>
           </td>
-          <td data-label="Memory" className="gl-number">
+          <td role="cell" data-label="Memory" className="gl-number">
             0 MB
           </td>
         </tr>
@@ -159,6 +172,7 @@ const places: Record<string, ReactElement> = {
 const dialog = (id: Id): Record<string, ReactElement> => ({
   "dialog/plain": (
     <dialog className="gl-dialog" id={id("sure")} aria-labelledby={id("sure-title")}>
+      <span className="gl-frame" data-gl-frame="box" aria-hidden="true" />
       <form method="dialog">
         <header className="gl-dialog-head">
           <h2 id={id("sure-title")}>Remove photos?</h2>

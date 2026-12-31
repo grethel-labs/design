@@ -7,7 +7,22 @@
   "rules": {
     "react/rules-of-hooks": "error",
     "react/react-in-jsx-scope": "off",
-    "jsx-a11y/prefer-tag-over-role": "off"
+    "jsx-a11y/prefer-tag-over-role": "off",
+    "jsx-a11y/no-redundant-roles": [
+      "error",
+      {
+        "table": ["table"],
+        "thead": ["rowgroup"],
+        "tbody": ["rowgroup"],
+        "tr": ["row"],
+        "th": ["columnheader", "rowheader"],
+        "td": ["cell"]
+      }
+    ],
+    "jsx-a11y/no-interactive-element-to-noninteractive-role": [
+      "error",
+      { "tr": ["row"], "td": ["cell"] }
+    ]
   },
   "env": {
     "browser": true,

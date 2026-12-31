@@ -4,3 +4,4 @@ gallery-dist/
 test-results/
 package-lock.json
 LICENSE
+src/themes/*/assets/

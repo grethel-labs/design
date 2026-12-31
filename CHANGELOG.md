@@ -11,4 +11,7 @@ User-visible changes are listed here. Versions come from pull request labels; se
 - `Design`, an area with its own theme and its own light or dark.
 - `Button`, for React and plain HTML.
 - Field, state, card, table, dialog, title, empty and loading places as classes for plain HTML.
+- Theme `sketch`: drawn by hand, the look of OpsTend.
+- `paint`: draws the frames of a theme, on React and plain HTML pages.
+- `themes/sketch/pen`: the pen for drawings of your own.
 - Theme `knot`, a preview: knotwork, a triquetra and a labyrinth.

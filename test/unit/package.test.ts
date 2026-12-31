@@ -21,7 +21,7 @@ test("every module can be loaded on a server, without a page", () => {
 });
 
 test("client entries say so for server components", () => {
-  for (const key of ["./elements", "./themes/plain"]) {
+  for (const key of ["./elements", "./paint", "./themes/plain", "./themes/sketch"]) {
     const entry = entries[key] as { default: string };
     expect(readFileSync(root + entry.default, "utf8")).toMatch(/^"use client";/);
   }
