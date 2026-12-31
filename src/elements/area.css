@@ -1,0 +1,29 @@
+/* An area with a theme. Light and dark follow the device unless the area says otherwise. */
+[data-gl-theme],
+[data-gl-theme] [data-gl-scheme="auto"] {
+  color-scheme: light dark;
+}
+[data-gl-theme][data-gl-scheme="light"],
+[data-gl-theme] [data-gl-scheme="light"] {
+  color-scheme: light;
+}
+[data-gl-theme][data-gl-scheme="dark"],
+[data-gl-theme] [data-gl-scheme="dark"] {
+  color-scheme: dark;
+}
+
+/* These rules hold for every theme. `!important` in our first layer wins over all later ones. */
+@media (prefers-reduced-motion: reduce) {
+  [data-gl-theme] :is([class^="gl-"], [class*=" gl-"]),
+  [data-gl-theme] :is([class^="gl-"], [class*=" gl-"])::before,
+  [data-gl-theme] :is([class^="gl-"], [class*=" gl-"])::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media print {
+  :is([data-gl-theme], [data-gl-theme] [data-gl-scheme]) {
+    background: none !important;
+    color-scheme: light !important;
+  }
+}

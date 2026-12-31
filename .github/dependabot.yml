@@ -1,0 +1,27 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: "/"
+    schedule: { interval: weekly, day: monday, time: "06:00", timezone: "Europe/Berlin" }
+    open-pull-requests-limit: 5
+    labels: [dependencies, "release:patch"]
+    commit-message: { prefix: "deps", prefix-development: "deps-dev", include: scope }
+    groups:
+      production: { dependency-type: production, update-types: [minor, patch] }
+      development: { dependency-type: development, update-types: [minor, patch] }
+
+  - package-ecosystem: npm
+    directories: ["/examples/*"]
+    schedule: { interval: weekly, day: monday, time: "06:00", timezone: "Europe/Berlin" }
+    labels: [dependencies, "release:none"]
+    commit-message: { prefix: "deps-dev", include: scope }
+    groups:
+      examples: { patterns: ["*"] }
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule: { interval: weekly, day: monday, time: "06:00", timezone: "Europe/Berlin" }
+    labels: [dependencies, github-actions, "release:none"]
+    commit-message: { prefix: "ci", include: scope }
+    groups:
+      actions: { patterns: ["*"] }

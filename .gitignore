@@ -1,0 +1,10 @@
+node_modules/
+dist/
+gallery-dist/
+test-results/
+playwright-report/
+.next/
+*.tgz
+*.log
+*.tsbuildinfo
+.DS_Store
