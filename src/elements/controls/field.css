@@ -42,6 +42,17 @@
 .gl-box > :is(input, select).gl-input {
   margin-block: calc(-1 * var(--gl-border));
 }
+.gl-input-mono {
+  font-family: var(--gl-font-mono);
+  font-size: 0.875rem;
+}
+textarea.gl-input {
+  resize: vertical;
+}
+select.gl-input option {
+  background: var(--gl-card);
+  color: var(--gl-fg);
+}
 .gl-input::placeholder {
   color: var(--gl-muted);
   opacity: 1;

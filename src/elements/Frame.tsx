@@ -5,11 +5,13 @@ import type { FrameShape } from "../contract/theme.ts";
 // page is hydrated only after it was drawn.
 const FOREIGN = { __html: "" };
 
-export function Frame({ shape }: { shape: FrameShape }) {
+export function Frame({ shape, seed }: { shape: FrameShape; seed?: string }) {
   return (
     <span
       className="gl-frame"
       data-gl-frame={shape}
+      // Those that share an element are not drawn alike.
+      data-gl-seed={seed}
       aria-hidden="true"
       suppressHydrationWarning
       dangerouslySetInnerHTML={FOREIGN}

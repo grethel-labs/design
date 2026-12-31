@@ -2,7 +2,7 @@
 import type { FrameShape, MarkKind, Painters, Stroke } from "../../contract/theme.ts";
 import { draw, handOf, trace, type Fill } from "./pen.ts";
 
-const FRAMES: Partial<Record<FrameShape, Fill>> = { marker: "hachure" };
+const FRAMES: Partial<Record<FrameShape, Fill>> = { marker: "hachure", chosen: "zigzag" };
 const MARKS: Partial<Record<MarkKind, Fill>> = {
   important: "solid",
   problem: "hachure",
@@ -11,7 +11,10 @@ const MARKS: Partial<Record<MarkKind, Fill>> = {
 
 export const painters: Painters = {
   frame: (shape, { width, height }, seed) =>
-    draw(shape, width, height, { fill: FRAMES[shape], seed: handOf(seed) }),
+    draw(shape === "chosen" ? "pill" : shape, width, height, {
+      fill: FRAMES[shape],
+      seed: handOf(seed),
+    }),
 
   mark(kind, shape, { width, height }, seed) {
     const outline = shape === "row" ? "box" : shape;

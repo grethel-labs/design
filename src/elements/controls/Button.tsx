@@ -3,7 +3,9 @@ import type { ButtonHTMLAttributes, MouseEvent, ReactNode } from "react";
 import type { ActionResult, ActionSpec, ControlSpec, Effect } from "../contract/types.ts";
 import { useElement } from "../contract/useElement.ts";
 import { Frame } from "../Frame.tsx";
-import { useSay } from "../parts/named.tsx";
+import { Icon, type IconName } from "../parts/Icon.tsx";
+import { classes, useSay } from "../parts/named.tsx";
+import { offBecause } from "./why.ts";
 
 /** `primary`: the one thing to do here. `danger`: takes something away. `quiet`: no outline. */
 export type ButtonLook = "plain" | "primary" | "danger" | "quiet";
@@ -35,11 +37,16 @@ interface Shown extends Native, Pick<ActionSpec, "by" | "call" | "asks"> {
   /** What the action is called in the index: "restart". */
   action?: string;
   look?: ButtonLook;
+  small?: boolean;
+  icon?: IconName;
+  /** Only the icon is seen; the name is read out. */
+  iconOnly?: boolean;
   /** It works on what was asked of it. Presses do nothing until then; the focus stays. */
   busy?: boolean;
   /** It is one of several, and the one that holds. */
   pressed?: boolean;
-  /** Why it cannot be pressed, as a sentence. The button can still be reached. */
+  /** Why it cannot be pressed, as a sentence. It can still be reached, and says so when
+   * it is pressed. */
   disabled?: string | false;
   /** It sends the form it stands in; what the form does then is `onPress` too, for code. */
   submit?: boolean;
@@ -59,6 +66,9 @@ export function Button({
   action = "press",
   children = name,
   look = "plain",
+  small = false,
+  icon,
+  iconOnly = false,
   busy = false,
   pressed,
   disabled = false,
@@ -67,9 +77,8 @@ export function Button({
   ...rest
 }: ButtonProps) {
   const say = useSay();
-  const off = busy || Boolean(disabled);
   const press = (event: MouseEvent) => {
-    if (off) event.preventDefault();
+    if (busy) event.preventDefault();
     else if (!submit) void onPress?.();
   };
   const run = async (): Promise<ActionResult> => {
@@ -91,16 +100,24 @@ export function Button({
       {...rest}
       {...useElement(spec)}
       type={submit ? "submit" : "button"}
-      className={look === "plain" ? "gl-button" : `gl-button gl-button-${look}`}
-      title={disabled || title}
-      aria-disabled={off || undefined}
+      className={classes(
+        "gl-button",
+        look !== "plain" && `gl-button-${look}`,
+        small && "gl-button-small",
+        iconOnly && "gl-button-icon",
+      )}
+      title={title ?? (iconOnly ? name : undefined)}
+      aria-label={iconOnly ? name : undefined}
+      aria-disabled={busy || undefined}
       aria-busy={busy || undefined}
       aria-pressed={pressed}
       onClick={press}
+      {...(disabled && !busy && offBecause(disabled))}
     >
       {look !== "quiet" && <Frame shape="box" />}
       {busy && <span className="gl-spinner" aria-hidden="true" />}
-      {children}
+      {icon && !busy && <Icon name={icon} size={small ? 14 : 16} />}
+      {!iconOnly && children}
     </button>
   );
 }

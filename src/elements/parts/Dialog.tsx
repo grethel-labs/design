@@ -87,8 +87,8 @@ export function Dialog(props: DialogProps) {
       aria-labelledby={titleId}
       inert={!open}
       aria-hidden={!open || undefined}
-      // What only goes out is no longer in the index.
-      {...(going && { [LATER]: "" })}
+      // What a closed one holds is not on the page, also while it is still seen going out.
+      {...(!open && { [LATER]: "" })}
       onCancel={(event) => {
         if (event.target !== event.currentTarget) return; // a file picker inside says it too
         event.preventDefault();

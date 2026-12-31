@@ -6,9 +6,11 @@ import type { ReactElement } from "react";
 import {
   BigFact,
   Button,
+  Choice,
   Empty,
   Fact,
   Facts,
+  Field,
   Groups,
   Icon,
   List,
@@ -18,8 +20,10 @@ import {
   SaveBand,
   Section,
   State,
+  Switch,
   Table,
   Text,
+  type Option,
   type Column,
 } from "@grethel-labs/design/elements";
 
@@ -34,6 +38,9 @@ const button: Record<string, ReactElement> = {
   "button/pressed": <Button pressed>Day</Button>,
   "button/busy": <Button busy>Saving</Button>,
   "button/off": <Button disabled="Enter a name first.">Save</Button>,
+  "button/small": <Button small>Details</Button>,
+  "button/icon": <Button icon="refresh">Look again</Button>,
+  "button/icon-only": <Button icon="close" iconOnly name="Close" look="quiet" />,
   "button/submit": (
     <Button submit look="primary">
       Send
@@ -46,54 +53,67 @@ const button: Record<string, ReactElement> = {
   ),
 };
 
-const field = (id: Id): Record<string, ReactElement> => ({
+const nothing = () => undefined;
+const field: Record<string, ReactElement> = {
   "field/plain": (
-    <div className="gl-field">
-      <label className="gl-label" htmlFor={id("name")}>
-        Name
-      </label>
-      <span className="gl-help" id={id("name-help")}>
-        This is how others see it.
-      </span>
-      <span className="gl-box">
-        <span className="gl-frame" data-gl-frame="box" aria-hidden="true" />
-        <input className="gl-input" id={id("name")} aria-describedby={id("name-help")} />
-      </span>
-    </div>
+    <Field name="Name" value="" onChange={nothing} help="This is how others see it." />
   ),
   "field/problem": (
-    <div className="gl-field">
-      <label className="gl-label" htmlFor={id("port")}>
-        Port
-      </label>
-      <span className="gl-box">
-        <span className="gl-frame" data-gl-frame="box" aria-hidden="true" />
-        <input
-          className="gl-input"
-          id={id("port")}
-          inputMode="numeric"
-          defaultValue="99999"
-          aria-invalid="true"
-          aria-describedby={id("port-why")}
-        />
-      </span>
-      <span className="gl-why" id={id("port-why")}>
-        Enter a number from 1 to 65535.
-      </span>
-    </div>
+    <Field
+      name="Port"
+      value="99999"
+      onChange={nothing}
+      inputMode="numeric"
+      problem="Enter a number from 1 to 65535."
+    />
+  ),
+  "field/missing": (
+    <Field name="Address" value="" onChange={nothing} missing="An address is still needed." />
   ),
   "field/off": (
-    <div className="gl-field">
-      <label className="gl-label" htmlFor={id("region")}>
-        Region
-      </label>
-      <span className="gl-box">
-        <span className="gl-frame" data-gl-frame="box" aria-hidden="true" />
-        <input className="gl-input" id={id("region")} disabled defaultValue="Europe" />
-      </span>
-    </div>
+    <Field
+      name="Region"
+      value="Europe"
+      onChange={nothing}
+      disabled="It is set when the app is installed."
+    />
   ),
-});
+  "field/lines": (
+    <Field name="Settings" value={"mode: daily\nkeep: 14"} onChange={nothing} lines={3} mono />
+  ),
+};
+
+const PLANS: Option[] = [
+  { value: "daily", name: "Daily", help: "Every night at two." },
+  { value: "weekly", name: "Weekly", help: "On Sundays." },
+  { value: "live", name: "Live", disabled: "The disk is too slow for it." },
+];
+const choice: Record<string, ReactElement> = {
+  "choice/menu": <Choice name="Backup" options={PLANS} value="daily" onChange={nothing} />,
+  "choice/chips": (
+    <Choice look="chips" name="Backup" options={PLANS} value="daily" onChange={nothing} />
+  ),
+  "choice/list": (
+    <Choice look="list" name="Backup" options={PLANS} value="daily" onChange={nothing} />
+  ),
+  "choice/off": (
+    <Choice
+      look="chips"
+      name="Backup"
+      options={PLANS.slice(0, 2)}
+      value="weekly"
+      onChange={nothing}
+      disabled="Only an administrator can change this."
+    />
+  ),
+};
+const switches: Record<string, ReactElement> = {
+  "switch/on": <Switch name="Start with the machine" on onChange={nothing} />,
+  "switch/no": <Switch name="Reachable from outside" on={false} onChange={nothing} />,
+  "switch/off": (
+    <Switch name="Encrypted" on onChange={nothing} disabled="This cannot be turned off again." />
+  ),
+};
 
 const state: Record<string, ReactElement> = {
   "state/ok": <State tone="ok">running</State>,
@@ -254,7 +274,6 @@ const dialog = (id: Id): Record<string, ReactElement> => ({
   ),
 });
 
-const nothing = () => undefined;
 const band = (id: Id): Record<string, ReactElement> => ({
   "band/typed": (
     <SaveBand
@@ -286,7 +305,9 @@ const band = (id: Id): Record<string, ReactElement> => ({
 
 export const groups = (id: Id): Record<string, Record<string, ReactElement>> => ({
   Button: button,
-  Field: field(id),
+  Field: field,
+  Choice: choice,
+  Switch: switches,
   State: state,
   Card: card,
   Table: table(id),

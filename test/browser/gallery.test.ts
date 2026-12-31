@@ -33,6 +33,11 @@ const tooSmall = (page: Page) =>
     );
     return [
       ...targets
+        // A box to tick is pressed by its label too.
+        .map(
+          (node) =>
+            (node.matches("[type=checkbox], [type=radio]") && node.closest("label")) || node,
+        )
         .map((node) => ({ node, box: node.getBoundingClientRect() }))
         .filter(({ box }) => box.width < 44 || box.height < 44)
         .map(({ node, box }) => `${node.outerHTML.slice(0, 80)} ${box.width}x${box.height}`),

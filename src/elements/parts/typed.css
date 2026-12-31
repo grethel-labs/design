@@ -25,7 +25,7 @@
     visibility: visible;
   }
 }
-/* What is still to come (contract/turns.ts). A dialog only says so of itself while it goes out. */
+/* What is still to come (contract/turns.ts). A closed dialog says so of itself, and is seen going out. */
 [data-later]:not(dialog) {
   display: none !important;
 }

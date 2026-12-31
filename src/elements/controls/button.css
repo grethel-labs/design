@@ -31,6 +31,14 @@
   cursor: progress;
 }
 
+.gl-button-small {
+  padding: 4px 12px;
+  font-size: 0.9375rem;
+}
+.gl-button-icon {
+  padding: 8px;
+}
+
 .gl-spinner {
   flex: none;
   box-sizing: border-box;

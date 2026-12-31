@@ -104,6 +104,44 @@ Not possible now, with the reason. **Known gap:** the reason is a `title` for no
 
 It sends the form it stands in:
 
+<!-- example: button/small -->
+
+```html
+<button type="button" class="gl-button gl-button-small">
+  <span class="gl-frame" data-gl-frame="box" aria-hidden="true"></span>
+  Details
+</button>
+```
+
+<!-- example: button/icon -->
+
+```html
+<button type="button" class="gl-button">
+  <span class="gl-frame" data-gl-frame="box" aria-hidden="true"></span>
+  <svg class="gl-icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M20 11a8 8 0 0 0-14.9-3M4 5v4h4M4 13a8 8 0 0 0 14.9 3M20 19v-4h-4"></path>
+  </svg>
+  Look again
+</button>
+```
+
+Only a sign, with its name in `aria-label`:
+
+<!-- example: button/icon-only -->
+
+```html
+<button
+  type="button"
+  class="gl-button gl-button-quiet gl-button-icon"
+  title="Close"
+  aria-label="Close"
+>
+  <svg class="gl-icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M18 6 6 18M6 6l12 12"></path>
+  </svg>
+</button>
+```
+
 <!-- example: button/submit -->
 
 ```html
@@ -125,7 +163,7 @@ A label, help, the box with the native field in it, and what is wrong with it. T
   <span class="gl-help" id="name-help">This is how others see it.</span>
   <span class="gl-box">
     <span class="gl-frame" data-gl-frame="box" aria-hidden="true"></span>
-    <input class="gl-input" id="name" aria-describedby="name-help" />
+    <input id="name" class="gl-input" aria-describedby="name-help" type="text" />
   </span>
 </div>
 ```
@@ -140,11 +178,12 @@ With a problem. `aria-invalid` colours the box, the sentence says what to do:
   <span class="gl-box">
     <span class="gl-frame" data-gl-frame="box" aria-hidden="true"></span>
     <input
-      class="gl-input"
-      id="port"
       inputmode="numeric"
+      id="port"
+      class="gl-input"
       aria-invalid="true"
       aria-describedby="port-why"
+      type="text"
       value="99999"
     />
   </span>
@@ -152,7 +191,22 @@ With a problem. `aria-invalid` colours the box, the sentence says what to do:
 </div>
 ```
 
-Not possible now:
+Still needed:
+
+<!-- example: field/missing -->
+
+```html
+<div class="gl-field">
+  <label class="gl-label" for="address">Address</label>
+  <span class="gl-box">
+    <span class="gl-frame" data-gl-frame="box" aria-hidden="true"></span>
+    <input id="address" class="gl-input" aria-describedby="address-why" type="text" />
+  </span>
+  <span class="gl-why gl-why-missing" id="address-why">An address is still needed.</span>
+</div>
+```
+
+Not possible now. The sentence says why, for everyone to see:
 
 <!-- example: field/off -->
 
@@ -161,9 +215,181 @@ Not possible now:
   <label class="gl-label" for="region">Region</label>
   <span class="gl-box">
     <span class="gl-frame" data-gl-frame="box" aria-hidden="true"></span>
-    <input class="gl-input" id="region" disabled value="Europe" />
+    <input
+      id="region"
+      class="gl-input"
+      disabled
+      aria-describedby="region-why"
+      type="text"
+      value="Europe"
+    />
+  </span>
+  <span class="gl-why gl-why-off" id="region-why">It is set when the app is installed.</span>
+</div>
+```
+
+Several lines, and letters of one width:
+
+<!-- example: field/lines -->
+
+```html
+<div class="gl-field">
+  <label class="gl-label" for="settings">Settings</label>
+  <span class="gl-box">
+    <span class="gl-frame" data-gl-frame="box" aria-hidden="true"></span>
+    <textarea id="settings" class="gl-input gl-input-mono" rows="3">
+mode: daily
+keep: 14</textarea>
   </span>
 </div>
+```
+
+## Choice
+
+A menu:
+
+<!-- example: choice/menu -->
+
+```html
+<div class="gl-field">
+  <label class="gl-label" for="menu">Backup</label>
+  <span class="gl-box">
+    <span class="gl-frame" data-gl-frame="box" aria-hidden="true"></span>
+    <select class="gl-input" id="menu">
+      <option value="daily" selected>Daily</option>
+      <option value="weekly">Weekly</option>
+      <option value="live" disabled>Live (The disk is too slow for it.)</option>
+    </select>
+  </span>
+</div>
+```
+
+Beside each other. Your script sets `aria-pressed`, and `data-gl-frame` to `chosen` or `pill`. `data-gl-seed` is any word of your own; it keeps drawn neighbours from looking alike.
+
+<!-- example: choice/chips -->
+
+```html
+<div class="gl-field">
+  <span id="chips-label" class="gl-label">Backup</span>
+  <div aria-labelledby="chips-label" class="gl-chips" role="group">
+    <button type="button" class="gl-chip" aria-pressed="true">
+      <span class="gl-frame" data-gl-frame="chosen" data-gl-seed="daily" aria-hidden="true"></span>
+      Daily
+    </button>
+    <button type="button" class="gl-chip" aria-pressed="false">
+      <span class="gl-frame" data-gl-frame="pill" data-gl-seed="weekly" aria-hidden="true"></span>
+      Weekly
+    </button>
+    <button
+      type="button"
+      class="gl-chip"
+      aria-pressed="false"
+      title="The disk is too slow for it."
+      aria-disabled="true"
+    >
+      <span class="gl-frame" data-gl-frame="pill" data-gl-seed="live" aria-hidden="true"></span>
+      Live
+    </button>
+  </div>
+</div>
+```
+
+With a sentence for each:
+
+<!-- example: choice/list -->
+
+```html
+<div class="gl-field">
+  <span id="plan-label" class="gl-label">Backup</span>
+  <div aria-labelledby="plan-label" class="gl-choices" role="radiogroup">
+    <label class="gl-choice">
+      <span class="gl-frame" data-gl-frame="box" data-gl-seed="daily" aria-hidden="true"></span>
+      <input type="radio" name="plan" checked value="daily" />
+      <span class="gl-choice-words">
+        <span class="gl-choice-name">Daily</span>
+        <span class="gl-sub">Every night at two.</span>
+      </span>
+    </label>
+    <label class="gl-choice">
+      <span class="gl-frame" data-gl-frame="box" data-gl-seed="weekly" aria-hidden="true"></span>
+      <input type="radio" name="plan" value="weekly" />
+      <span class="gl-choice-words">
+        <span class="gl-choice-name">Weekly</span>
+        <span class="gl-sub">On Sundays.</span>
+      </span>
+    </label>
+    <label class="gl-choice">
+      <span class="gl-frame" data-gl-frame="box" data-gl-seed="live" aria-hidden="true"></span>
+      <input type="radio" disabled name="plan" value="live" />
+      <span class="gl-choice-words">
+        <span class="gl-choice-name">Live</span>
+        <span class="gl-sub">The disk is too slow for it.</span>
+      </span>
+    </label>
+  </div>
+</div>
+```
+
+<!-- example: choice/off -->
+
+```html
+<div class="gl-field">
+  <span id="locked-label" class="gl-label">Backup</span>
+  <div aria-labelledby="locked-label" aria-describedby="locked-why" class="gl-chips" role="group">
+    <button type="button" class="gl-chip" aria-pressed="false" disabled>
+      <span class="gl-frame" data-gl-frame="pill" data-gl-seed="daily" aria-hidden="true"></span>
+      Daily
+    </button>
+    <button type="button" class="gl-chip" aria-pressed="true" disabled>
+      <span class="gl-frame" data-gl-frame="chosen" data-gl-seed="weekly" aria-hidden="true"></span>
+      Weekly
+    </button>
+  </div>
+  <span class="gl-why gl-why-off" id="locked-why">Only an administrator can change this.</span>
+</div>
+```
+
+## Switch
+
+<!-- example: switch/on -->
+
+```html
+<label class="gl-tick">
+  <input type="checkbox" checked />
+  <span class="gl-tick-box">
+    <span class="gl-frame" data-gl-frame="box" aria-hidden="true"></span>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l5 5L20 6"></path></svg>
+  </span>
+  <span class="gl-tick-words">Start with the machine</span>
+</label>
+```
+
+<!-- example: switch/no -->
+
+```html
+<label class="gl-tick">
+  <input type="checkbox" />
+  <span class="gl-tick-box">
+    <span class="gl-frame" data-gl-frame="box" aria-hidden="true"></span>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l5 5L20 6"></path></svg>
+  </span>
+  <span class="gl-tick-words">Reachable from outside</span>
+</label>
+```
+
+A box that cannot be changed stays within reach, so that everyone gets the reason. Your script keeps it from changing; in React the reason appears beside it when it is pressed or reached with the keyboard:
+
+<!-- example: switch/off -->
+
+```html
+<label class="gl-tick">
+  <input type="checkbox" title="This cannot be turned off again." aria-disabled="true" checked />
+  <span class="gl-tick-box">
+    <span class="gl-frame" data-gl-frame="box" aria-hidden="true"></span>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l5 5L20 6"></path></svg>
+  </span>
+  <span class="gl-tick-words">Encrypted</span>
+</label>
 ```
 
 ## State

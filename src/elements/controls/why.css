@@ -1,0 +1,19 @@
+/* Why a control is off, beside it for a moment. A finger goes through it to what lies below. */
+.gl-tip {
+  position: fixed;
+  inset: auto;
+  z-index: 95;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(320px, calc(100vw - 16px));
+  margin: 0;
+  padding: 8px 12px;
+  border: 1px solid;
+  border-radius: var(--gl-radius-control);
+  font: 400 0.9375rem/1.4 var(--gl-font-read);
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}
+.gl-tip:empty {
+  opacity: 0;
+}
