@@ -1,7 +1,7 @@
 // Two questions only a person answers. The app shows them where and how it likes; it shows nothing while
 // there is none.
 import { useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
-import { pathOf } from "../../ports/routes.ts";
+import { viewOf } from "../../ports/routes.ts";
 import type { Question } from "./actions.ts";
 import type { Unsaved } from "./leave.ts";
 import { usePage } from "./Page.tsx";
@@ -21,7 +21,7 @@ export function useQuestion():
 }
 
 /** Tells the page that something typed here is not sent yet. `stays` says at which addresses it is still
- * there; left out, those of the same page. `values` is what is typed, where the count alone does not tell
+ * there; left out, those of the same page and `tab`. `values` is what is typed, where the count alone does not tell
  * that something new was. */
 type Form = Omit<Unsaved, "stays"> & { stays?: Unsaved["stays"]; values?: string };
 
@@ -33,11 +33,11 @@ export function useUnsaved(form: Form) {
   const some = count > 0;
   useLayoutEffect(() => {
     if (!some) return undefined;
-    const home = pathOf(routes.current());
+    const home = viewOf(routes.current());
     const mine: Unsaved = {
       count: 0,
       summary: "",
-      stays: (address) => pathOf(address) === home,
+      stays: (address) => viewOf(address) === home,
       drop: () => undefined,
     };
     signed.current = mine;

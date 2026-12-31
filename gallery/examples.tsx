@@ -302,6 +302,26 @@ const WIDE: Column<App>[] = [
 const table = (id: Id): Record<string, ReactElement> => ({
   "table/plain": <Table id={id("apps")} {...apps} columns={columns} />,
   "table/six": <Table id={id("six")} {...apps} columns={WIDE} />,
+  "table/card": (
+    <Section title={id("Apps in a card")} flush>
+      <Table
+        id={id("in-card")}
+        {...apps}
+        columns={[
+          {
+            key: "app",
+            name: "App",
+            cell: (app) => (
+              <>
+                <b>{app.name}</b> <span className="gl-sub">on the machine in the attic</span>
+              </>
+            ),
+          },
+          ...columns.slice(1),
+        ]}
+      />
+    </Section>
+  ),
   "table/empty": (
     <Table id={id("none")} {...apps} items={[]} columns={columns} empty="No apps yet." />
   ),

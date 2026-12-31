@@ -43,8 +43,9 @@
 }
 .gl-table tbody tr {
   display: var(--gl-wide, table-row) var(--gl-cards, grid);
-  gap: 4px;
-  padding: var(--gl-wide, 0) var(--gl-cards, 12px 0);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9em), 1fr));
+  gap: 8px 16px;
+  padding: var(--gl-wide, 0) var(--gl-cards, 12px var(--gl-edge, 0));
   border-bottom: var(--gl-wide, 0) var(--gl-cards, 1px) solid;
 }
 .gl-table :is(th, td) {
@@ -56,13 +57,15 @@
   vertical-align: baseline;
 }
 .gl-table tbody :is(th, td) {
-  display: var(--gl-wide, table-cell) var(--gl-cards, flex);
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 2px 16px;
+  display: var(--gl-wide, table-cell) var(--gl-cards, block);
+  min-width: 0;
+}
+/* In a card without an edge of its own the words keep away from its outline. */
+.gl-table :is(th, td):first-child {
+  padding-inline-start: var(--gl-wide, var(--gl-edge, 0)) var(--gl-cards, 0);
 }
 .gl-table :is(th, td):last-child {
-  padding-inline-end: 0;
+  padding-inline-end: var(--gl-wide, var(--gl-edge, 0)) var(--gl-cards, 0);
 }
 .gl-table thead th {
   font: var(--gl-weight-action) 0.875rem/1.3 var(--gl-font-action);
@@ -72,6 +75,7 @@
 }
 /* Long addresses may break anywhere; the name of a thing and its state are not torn apart for them. */
 .gl-table tbody th {
+  grid-column: 1 / -1;
   min-width: var(--gl-wide, 6em) var(--gl-cards, 0);
 }
 .gl-table .gl-state {
@@ -84,9 +88,16 @@
 /* Numbers stand under each other digit by digit. */
 .gl-table .gl-number {
   font-variant-numeric: tabular-nums;
-  text-align: end;
+  text-align: var(--gl-wide, end) var(--gl-cards, start);
 }
+/* What else there is to say about the value stands below it. */
+.gl-table :is(th, td) > .gl-sub {
+  display: block;
+}
+/* Above the value and not beside it: a cell may hold several things. */
 .gl-table td::before {
+  display: block;
+  font: 400 0.8125rem/1.5 var(--gl-font-read);
   content: var(--gl-wide, none) var(--gl-cards, attr(data-label));
   content: var(--gl-wide, none) var(--gl-cards, attr(data-label) / "");
 }

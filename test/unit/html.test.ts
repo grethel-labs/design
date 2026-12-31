@@ -48,7 +48,10 @@ test("the documented HTML is what React renders", () => {
   const documented = shown.map(([, name]) => name);
   expect(documented.toSorted()).toEqual(
     Object.keys(examples)
-      .filter((name) => !["button/long", "table/six", "table/empty", "tabs/choose"].includes(name))
+      .filter(
+        (name) =>
+          !["button/long", "table/six", "table/card", "table/empty", "tabs/choose"].includes(name),
+      )
       .toSorted(),
   );
   for (const [, name, html] of shown) {

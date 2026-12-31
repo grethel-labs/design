@@ -205,6 +205,37 @@ test("a table follows the room it has, not the screen", async ({ page }) => {
   }
 });
 
+test("a cell may hold several things, and keeps away from the edge of its card", async ({
+  page,
+}) => {
+  for (const theme of ["plain", "sketch", "knot"]) {
+    await choose(page, theme);
+    for (const width of [320, 1280]) {
+      await page.setViewportSize({ width, height: 800 });
+      const found = await page
+        .locator('[data-example="table/card"]')
+        .first()
+        .evaluate((place) => {
+          const card = place.querySelector(".gl-card")!.getBoundingClientRect();
+          const cell = place.querySelector("tbody td")!;
+          const words = [...cell.childNodes].filter((node) => node.textContent!.trim());
+          const boxes = words.map((node) => {
+            const range = document.createRange();
+            range.selectNodeContents(node);
+            return range.getClientRects()[0]!;
+          });
+          return {
+            edge: boxes[0]!.left - card.left,
+            // The second part follows the first, in the same line or in the next one.
+            follows: boxes[1]!.top >= boxes[0]!.top - 2 && boxes[1]!.left - boxes[0]!.right < 12,
+          };
+        });
+      expect(found.edge, `${theme} ${width}`).toBeGreaterThanOrEqual(12);
+      expect(found.follows, `${theme} ${width}`).toBe(true);
+    }
+  }
+});
+
 test("a table does not tear short words apart", async ({ page }) => {
   for (const theme of ["plain", "sketch", "knot"]) {
     await choose(page, theme);

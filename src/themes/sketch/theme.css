@@ -203,6 +203,17 @@
 .gl-nav:has(> .gl-frame > .gl-ink) {
   background: transparent;
 }
+:is(.gl-tab, .gl-tabs-choose > summary) {
+  font-size: 1.125rem;
+}
+.gl-tab > .gl-sub {
+  font-size: inherit;
+}
+@media (max-width: 759px) {
+  .gl-tabs > .gl-tab {
+    font-size: 1rem;
+  }
+}
 .gl-tab {
   --gl-ink: var(--gl-accent);
   --gl-ink-width: 2.2;

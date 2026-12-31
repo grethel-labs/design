@@ -194,6 +194,23 @@ test("a field that says too late that it is secret has no value from then on", a
   }
 });
 
+test("going back asks too where the entry before is older than the page", async ({ page }) => {
+  // As when a person goes on while the app still loads: nobody has numbered that entry.
+  await page.addInitScript(() => {
+    if (location.hash) return;
+    history.replaceState(null, "", "#/before");
+    history.pushState(null, "", "#/start");
+  });
+  await openApp(page, "fixtures/actions.tsx");
+  await page.getByLabel("Note").fill("typed");
+  await page.evaluate(() => history.back());
+  const leaving = page.locator("#leaving");
+  await expect(leaving).toContainText("1: 1 change is not saved.");
+  await expect(page).toHaveURL(/#\/start$/);
+  await page.getByRole("button", { name: "Leave" }).click();
+  await expect(page).toHaveURL(/#\/before$/);
+});
+
 test("leaving with something typed is asked once; staying keeps it, leaving drops it", async ({
   page,
 }) => {
@@ -214,8 +231,12 @@ test("leaving with something typed is asked once; staying keeps it, leaving drop
     await expect(leaving).toHaveCount(0);
     await expect(note).toHaveValue("typed");
   }
+  // Another tab shows another form; anything else in the address leaves this one where it is.
   await page.evaluate(() => (location.hash = "#/start?tab=2"));
-  await expect(page).toHaveURL(/tab=2$/);
+  await expect(leaving).toContainText("1: 1 change is not saved.");
+  await page.getByRole("button", { name: "Stay" }).click();
+  await page.evaluate(() => (location.hash = "#/start?open=2"));
+  await expect(page).toHaveURL(/open=2$/);
   await expect(leaving).toHaveCount(0);
   await page.evaluate(() => (location.hash = "#/away"));
   await page.getByRole("button", { name: "Leave" }).click();
