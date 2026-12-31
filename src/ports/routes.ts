@@ -25,6 +25,10 @@ export interface Routes {
 /** The page of an address, without the part that chooses something on it. */
 export const pathOf = (address: string) => address.replace(/^#/, "").split("?")[0]!;
 
+/** The page and tab of an address: what decides which form is on the screen. */
+export const viewOf = (address: string) =>
+  `${pathOf(address) || "/"}?${queryOf(address).get("tab") ?? ""}`;
+
 /** What the address chooses on its page. */
 export const queryOf = (address: string) =>
   new URLSearchParams(address.replace(/^#/, "").split("?")[1]?.split("#")[0] ?? "");
@@ -55,7 +59,8 @@ function holdHash(guard: Guard): () => void {
   /** Where in the history `at` stands: each entry is numbered, so that back and forward can be told
    * apart and undone. */
   let place: number = history.state?.glPlace ?? 0;
-  /** The browser's own number, where it has one: it tells an entry that was replaced from a new one. */
+  /** The browser's own number, where it has one. It tells where an entry stands that has none of ours:
+   * after this one, in its place, or before it, from when the page was still loading. */
   const index = () => globalThis.navigation?.currentEntry?.index;
   let last = index();
   let returning: (() => void) | null = null;
@@ -65,9 +70,7 @@ function holdHash(guard: Guard): () => void {
 
   const changed = (event: Event) => {
     const known: number | undefined = history.state?.glPlace;
-    // An entry without a number is a new one, after this one, or it took the place of this one.
-    const replaced = last !== undefined && last === index();
-    const now = known ?? (replaced ? place : place + 1);
+    const now = known ?? place + (last === undefined ? 1 : index()! - last);
     if (known === undefined) number(now);
     if (returning && location.hash === at) {
       const ask = returning;

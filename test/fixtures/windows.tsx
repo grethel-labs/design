@@ -1,15 +1,17 @@
 /** @jsxImportSource react */
 // An app for windows.test.ts: a dialog, the two questions and the save band.
 import "@grethel-labs/design/elements.css";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { createRoot } from "react-dom/client";
 import {
   AskFirst,
   Button,
   Dialog,
   LeaveQuestion,
+  hashRoutes,
   Page,
   SaveBand,
+  Tabs,
   type ActionResult,
   type Held,
 } from "@grethel-labs/design/elements";
@@ -23,7 +25,15 @@ const next: { save: (held: Held) => Promise<ActionResult>; keeps: boolean } = {
 };
 Object.assign(window, { ran, next });
 
+const SIDES = ["mail", "log", "time"].map((key) => ({
+  key,
+  name: `Side ${key}`,
+  path: `/settings?tab=${key}`,
+}));
+
 function App() {
+  const at = useSyncExternalStore(hashRoutes.watch, hashRoutes.current);
+  const side = new URLSearchParams(at.split("?")[1]).get("tab") ?? "mail";
   const [app, choose] = useState<string | null>(null);
   const [note, type] = useState("");
   return (
@@ -61,6 +71,14 @@ function App() {
       >
         <p>{app} stays in the bin for 14 days.</p>
       </Dialog>
+      <Tabs id="links" name="Links" current={side} items={SIDES} />
+      <Tabs
+        id="keys"
+        name="Keys"
+        current={side}
+        items={SIDES}
+        onSelect={(key) => hashRoutes.go(`/settings?tab=${key}`)}
+      />
       <input aria-label="Note" value={note} onChange={(event) => type(event.target.value)} />
       <div style={{ height: 1500 }} />
       <SaveBand

@@ -20,6 +20,7 @@ User-visible changes are listed here. Versions come from pull request labels; se
 - An assistant is told the value and the name of each choice, and may write numbers as text.
 - `Button` with an `id` is in the index of the page, and code can press it.
 - `useTurns` and `Waits`: a page appears from the top down, so nothing moves away. `Typed` and `typeOut`: words that appear as if typed, in themes that do so.
+- A person is asked before another tab, or a step back, takes away what they typed.
 - Links to one element with `?el=`.
 - `assistant`, an entry for apps that have one.
 - Field, state, card, table, list, facts, text, note, dialog, title, empty and loading places as classes for plain HTML.

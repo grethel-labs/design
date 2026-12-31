@@ -39,7 +39,7 @@ export type SaveBandProps = Data & {
   values: unknown;
   /** For a page that knows itself how many values nothing holds; it replaces that rule. */
   unsent?: number;
-  /** Where the typed values are still there; without it, the same page and tab. */
+  /** Where the typed values are still there; without it, the same page and `tab` in the address. */
   stays?: (address: string) => boolean;
 };
 

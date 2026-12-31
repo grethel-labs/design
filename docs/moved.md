@@ -108,7 +108,13 @@ The elements and the hand-drawn look began in [OpsTend](https://github.com/greth
 
 ## What OpsTend has to look at when it moves over
 
-Found by reading its code and its tests at `47facd7d`; not yet tried on a copy.
+Found by reading its code and its tests at `47facd7d`, and by running a copy of its whole web app on this package with demo data. Two pages were compared with the original, the network and the settings, at 1280 and 375 px in light colours. Their index was the same, element by element.
+
+- **Base rules go into a layer.** Rules of its `styles.css` for `a`, `button`, `input`, `h1` to `h3`, `code` and `*` win over the package while they stand outside of a layer. Put them into `@layer base` and write `@layer base, gl;` first.
+- **`components/Loading.tsx` has to go.** `page.ready()` looks for the `Loading` of the package. With the old one it answers before the page is there.
+- **Texts.** Its catalog is loaded inside of `<Page>`, but `texts` is a prop of `Page`. The catalog has to move up, or into a store.
+- **Its own rules for old class names** no longer hold: "More" in the bar of the phone, the buttons of the presets, the rows of `systems/hosts` and of the jobs.
+- **Types** name most of the rest: about 45 errors, in 11 files of its own beside the files that are replaced. Among them: an icon given as any text, `Tabs` without a `name`, `pageContext`, which is `pageData`.
 
 - **Notes without a tone.** 59 of its 78 `<Note>` give none and are warnings by that. The default is still `warn`. Notes now have a sign, and `warn` and `bad` a word for screen readers: tests that compare the whole text of a note see "Warning:" in front.
 - **Tables become cards earlier.** They follow the width of their place and not of the window: below 480 px, or 800 px from five columns on. 21 files use `<Table>`.

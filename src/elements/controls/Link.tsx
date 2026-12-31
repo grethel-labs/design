@@ -6,7 +6,7 @@ import { Frame } from "../Frame.tsx";
 import { Icon, type IconName } from "../parts/Icon.tsx";
 import { classes, useSay, type Data, type Named } from "../parts/named.tsx";
 import type { ButtonLook } from "./Button.tsx";
-import { useWay } from "./way.ts";
+import { NOWHERE, useWay } from "./way.ts";
 
 type Where = { to: string; href?: undefined } | { href: string; to?: undefined };
 
@@ -34,7 +34,7 @@ export function Link(props: LinkProps) {
   const inside = to === undefined ? null : way(to, onOpen);
   const safe = href !== undefined && OUTSIDE.test(href);
   const leave = async (): Promise<ActionResult> => {
-    if (!safe) return { ok: false, reason: say("This is not an address to open.") };
+    if (!safe) return { ok: false, reason: say(NOWHERE) };
     onOpen?.();
     window.open(href, "_blank", "noopener,noreferrer");
     return { ok: true };
@@ -51,7 +51,7 @@ export function Link(props: LinkProps) {
     href: safe ? href : undefined,
     target: "_blank",
     rel: "noopener noreferrer",
-    onClick: onOpen,
+    onClick: safe ? onOpen : undefined,
   };
   const words = look === "text" || look === "alone";
   return (

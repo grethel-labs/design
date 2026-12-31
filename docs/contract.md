@@ -14,13 +14,13 @@ import { Page } from "@grethel-labs/design/elements";
 
 `Page` stands once, around the whole app. What it does not know it asks through ports; each has a default:
 
-| Property  | Default                 | What it is for                                                                                                |
-| --------- | ----------------------- | ------------------------------------------------------------------------------------------------------------- |
-| `name`    | "Page"                  | what the app is called when the document has no title                                                         |
-| `texts`   | English                 | `{ say(text) }` translates the few words of this package                                                      |
-| `routes`  | `hashRoutes`            | `{ current(), watch(tell), hold?(guard) }`: the address, when it changes, and how to hold a person. Read once |
-| `rules`   | built in                | what only a person may do, and what is asked first; see [Rules](#rules)                                       |
-| `exposed` | only under a test robot | whether code outside finds the page as `window.page`; the default is `navigator.webdriver`                    |
+| Property  | Default                 | What it is for                                                                                                                                          |
+| --------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `name`    | "Page"                  | what the app is called when the document has no title                                                                                                   |
+| `texts`   | English                 | `{ say(text) }` translates the few words of this package                                                                                                |
+| `routes`  | `hashRoutes`            | `{ current(), watch(tell), href(path), go(path), hold?(guard) }`: the address, when it changes, where a path leads, and how to hold a person. Read once |
+| `rules`   | built in                | what only a person may do, and what is asked first; see [Rules](#rules)                                                                                 |
+| `exposed` | only under a test robot | whether code outside finds the page as `window.page`; the default is `navigator.webdriver`                                                              |
 
 `window.page` shows what is on the page to every script in it. Leave it off when you do not need it.
 
@@ -123,7 +123,7 @@ Two questions are for a person. Put both windows into the app once, inside `<Pag
 ```
 
 - `AskFirst` stands before something that an assistant only asks or tests. An app without it refuses such actions; nothing else changes.
-- `LeaveQuestion` stands before a person goes while something typed is not sent. Forms say so with their `SaveBand`, or with `useUnsaved({ count, summary, drop, stays, values })`. Without the question nobody is held. Reload and close are asked by the browser.
+- `LeaveQuestion` stands before a person goes while something typed is not sent. Forms say so with their `SaveBand`, or with `useUnsaved({ count, summary, drop, stays, values })`. What is typed counts as still there on the same page with the same `tab` in the address (`#/settings?tab=mail`); `stays` says otherwise. The question hangs on the address: tabs that switch in place (`onSelect`) do not change it, so a form below them has to stay drawn, or the tabs get a `path`. Without the question nobody is held. Reload and close are asked by the browser.
 
 Both start at the button that does nothing, and code cannot press the other one. For windows of your own, `useQuestion()` gives `{ sentence, name, answer(yes) }` and `useLeaving()` gives `{ count, summaries, stay(), leave() }`, or `null` while there is nothing to ask.
 
