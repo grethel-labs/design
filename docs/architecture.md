@@ -32,6 +32,8 @@ Whether a place is shown at all is decided in `src/elements/frame.css`, not by t
 
 Elements with an id enter a register, `Page`, which gives an index and carries marks: [contract.md](contract.md). A mark is a node the register puts into the element by itself, outside of React, so marking one of 500 rows renders nothing anew.
 
+`page.invoke` does what elements offer, and every rule holds in it. What only an assistant needs is an entry of its own, `assistant`; `test/unit/direction.test.ts` fails when something else loads it.
+
 ## Cascade layers
 
 `gl.elements` → `gl.plain` → `gl.theme` → your CSS.

@@ -1,7 +1,7 @@
 /* The six marks. Each lies behind its element, in the shape of the element and a little larger, and is
    told apart by stroke, filling and badge; colour only repeats it. The theme may draw it
    (src/paint); until then, and wherever nothing is drawn, a border of the same kind stands. */
-:where([data-gl-theme]) [data-mark] {
+:where([data-gl-theme]) :is([data-mark], .gl-mark-svg, .gl-mark-badge) {
   --gl-mark: var(--gl-accent);
   --gl-mark-fill: transparent;
   isolation: isolate;
@@ -9,27 +9,33 @@
 :where([data-gl-theme] [data-mark]) {
   position: relative;
 }
-:where([data-gl-theme]) [data-mark="important"] {
+:where([data-gl-theme])
+  :is([data-mark="important"], .gl-mark-svg.gl-mark-important, .gl-mark-badge.gl-mark-important) {
   --gl-badge: "→";
   --gl-mark-fill: var(--gl-soft);
 }
-:where([data-gl-theme]) [data-mark="edited"] {
+:where([data-gl-theme])
+  :is([data-mark="edited"], .gl-mark-svg.gl-mark-edited, .gl-mark-badge.gl-mark-edited) {
   --gl-badge: "•";
   --gl-mark: var(--gl-info);
 }
-:where([data-gl-theme]) [data-mark="missing"] {
+:where([data-gl-theme])
+  :is([data-mark="missing"], .gl-mark-svg.gl-mark-missing, .gl-mark-badge.gl-mark-missing) {
   --gl-badge: "?";
   --gl-mark: var(--gl-warn);
 }
-:where([data-gl-theme]) [data-mark="problem"] {
+:where([data-gl-theme])
+  :is([data-mark="problem"], .gl-mark-svg.gl-mark-problem, .gl-mark-badge.gl-mark-problem) {
   --gl-badge: "!";
   --gl-mark: var(--gl-bad);
   --gl-mark-fill: color-mix(in srgb, var(--gl-bad) 30%, transparent);
 }
-:where([data-gl-theme]) [data-mark="new"] {
+:where([data-gl-theme])
+  :is([data-mark="new"], .gl-mark-svg.gl-mark-new, .gl-mark-badge.gl-mark-new) {
   --gl-badge: "+";
 }
-:where([data-gl-theme]) [data-mark="done"] {
+:where([data-gl-theme])
+  :is([data-mark="done"], .gl-mark-svg.gl-mark-done, .gl-mark-badge.gl-mark-done) {
   --gl-badge: "✓";
   --gl-mark: var(--gl-ok);
   --gl-mark-fill: var(--gl-ok-soft);
@@ -131,6 +137,50 @@
   outline-style: double;
 }
 
+/* A node of a drawing: a second copy of its outline behind it, wider, and the badge as two shapes of its
+   own. They may stand beside their node, not inside it. The widths are units of the drawing.
+   Important, because the copy keeps the classes of the drawing, whose rules lie outside of our layer. */
+.gl-mark-svg * {
+  fill: none !important;
+  stroke: var(--gl-mark) !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+  stroke-width: 12 !important;
+  vector-effect: none !important;
+}
+.gl-mark-svg.gl-mark-important * {
+  fill: var(--gl-soft) !important;
+  stroke-width: 16 !important;
+}
+.gl-mark-svg.gl-mark-missing * {
+  stroke-dasharray: 18 14 !important;
+}
+.gl-mark-svg.gl-mark-new * {
+  stroke-dasharray: 2 18 !important;
+}
+.gl-mark-svg.gl-mark-done * {
+  stroke-width: 7 !important;
+}
+.gl-mark-svg.gl-mark-problem * {
+  stroke-width: 20 !important;
+}
+.gl-mark-svg.gl-mark-problem .gl-mark-gap * {
+  stroke: var(--gl-card) !important;
+  stroke-width: 12 !important;
+}
+.gl-mark-svg.gl-mark-problem .gl-mark-gap + g * {
+  stroke-width: 6 !important;
+}
+.gl-mark-badge > circle {
+  fill: var(--gl-mark) !important;
+  stroke: none !important;
+}
+.gl-mark-badge > text {
+  fill: var(--gl-bg) !important;
+  font: 700 16px var(--gl-font-read) !important;
+  stroke: none !important;
+}
+
 /* Words for screen readers. They stand at the end of the page, outside of any area. */
 .gl-unseen {
   position: absolute;
@@ -183,6 +233,17 @@
 }
 
 @media (forced-colors: active) {
+  .gl-mark-svg * {
+    stroke: Highlight !important;
+  }
+  .gl-mark-badge > circle {
+    fill: Highlight !important;
+    forced-color-adjust: none;
+  }
+  .gl-mark-badge > text {
+    fill: HighlightText !important;
+    forced-color-adjust: none;
+  }
   .gl-mark {
     border-color: Highlight;
     background: none;

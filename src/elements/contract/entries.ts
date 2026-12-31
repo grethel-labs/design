@@ -1,13 +1,15 @@
 // From what an element says about itself to what the index says about it.
-import type { ActionSpec, AnySpec, IndexEntry, Mark, Rows, TreeEntry } from "./types.ts";
+import type { ActionSpec, AnySpec, IndexEntry, Mark, Rows, ToldSpec, TreeEntry } from "./types.ts";
 
 export const actionsOf = (spec: AnySpec): ActionSpec[] => ("actions" in spec ? spec.actions : []);
 export const rowsOf = (spec: AnySpec): Rows | undefined => ("rows" in spec ? spec.rows : undefined);
 
-/** Secrets never enter the register, whatever the author wrote. */
-export function withoutSecret(spec: AnySpec): AnySpec {
-  const secret = spec.kind === "secret" || spec.kind === "password";
-  return secret && spec.value !== undefined ? { ...spec, value: undefined } : spec;
+export const isSecret = ({ kind }: AnySpec) => kind === "secret" || kind === "password";
+
+/** The part without what its actions run: for everyone who asks the page about it. */
+export function told(spec: AnySpec): ToldSpec {
+  if (!("actions" in spec)) return spec as ToldSpec;
+  return { ...spec, actions: spec.actions.map(({ run: _run, ...action }) => action) };
 }
 
 /** Whether two versions of an element read the same in the index. */

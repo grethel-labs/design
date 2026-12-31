@@ -73,3 +73,16 @@
     padding: 16px;
   }
 }
+
+.drawing {
+  width: 100%;
+  max-width: 680px;
+  overflow: visible;
+}
+.drawing .drawn {
+  fill: var(--gl-card);
+  stroke: var(--gl-fg);
+}
+.drawing text {
+  fill: var(--gl-fg);
+}

@@ -11,6 +11,9 @@ User-visible changes are listed here. Versions come from pull request labels; se
 - `Design`, an area with its own theme and its own light or dark.
 - `Button`, for React and plain HTML.
 - `Page` and `useElement`: parts of a page say what they are; an index of them, marks and `ready` ([docs/contract.md](docs/contract.md)).
+- Actions: `page.invoke`, rules for what only a person may do, `useQuestion`.
+- `useUnsaved` and `useLeaveQuestion`: asked before something typed is lost. Links to one element with `?el=`.
+- `assistant`, an entry for apps that have one.
 - Field, state, card, table, dialog, title, empty and loading places as classes for plain HTML.
 - Theme `sketch`: drawn by hand, the look of OpsTend.
 - `paint`: draws the frames of a theme, on React and plain HTML pages.

@@ -38,12 +38,23 @@ function Field({ id, kind }: { id: string; kind: MarkKind }) {
   return <input {...props} aria-label={`${kind}, field`} className="marked-field" />;
 }
 
+function Node({ id, kind, at }: { id: string; kind: MarkKind; at: number }) {
+  return (
+    <g {...useElement({ id, kind: "node", name: `${kind}, node` })}>
+      <rect x={20 + at * 110} y="24" width="80" height="44" rx="6" className="drawn" />
+      <text x={60 + at * 110} y="46" textAnchor="middle" dominantBaseline="central">
+        {kind}
+      </text>
+    </g>
+  );
+}
+
 export function Marks({ place }: { place: string }) {
   const page = usePage();
   const idOf = (kind: MarkKind, shape: string) => `${place}/${kind}/${shape}`;
   useEffect(() => {
     for (const kind of KINDS)
-      for (const shape of [...SHAPES, "row", "field"])
+      for (const shape of [...SHAPES, "row", "field", "node"])
         page.mark(`${place}/${kind}/${shape}`, kind, WHY[kind], "form");
     return () => page.clear("form");
   }, [page, place]);
@@ -58,6 +69,11 @@ export function Marks({ place }: { place: string }) {
           <Field id={idOf(kind, "field")} kind={kind} />
         </div>
       ))}
+      <svg viewBox="0 0 680 90" className="drawing" role="img" aria-label="Marks on a drawing">
+        {KINDS.map((kind, at) => (
+          <Node key={kind} id={idOf(kind, "node")} kind={kind} at={at} />
+        ))}
+      </svg>
       <table className="marked-rows">
         <tbody>
           {KINDS.map((kind) => (
