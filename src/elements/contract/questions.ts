@@ -19,11 +19,15 @@ export function useQuestion():
 }
 
 /** Tells the page that something typed here is not sent yet. `stays` says at which addresses it is still
- * there; left out, those of the same page. */
-export function useUnsaved(form: Omit<Unsaved, "stays"> & { stays?: Unsaved["stays"] }) {
+ * there; left out, those of the same page. `values` is what is typed, where the count alone does not tell
+ * that something new was. */
+type Form = Omit<Unsaved, "stays"> & { stays?: Unsaved["stays"]; values?: string };
+
+export function useUnsaved(form: Form) {
   const { forms, routes } = usePage();
   const signed = useRef<Unsaved>(null);
-  const { count, summary, stays, drop } = form;
+  const { count, summary, stays, drop, values } = form;
+  const typed = useRef(values);
   const some = count > 0;
   useLayoutEffect(() => {
     if (!some) return undefined;
@@ -44,13 +48,15 @@ export function useUnsaved(form: Omit<Unsaved, "stays"> & { stays?: Unsaved["sta
   useLayoutEffect(() => {
     const mine = signed.current;
     if (!mine) return;
-    const news = mine.count !== count || mine.summary !== summary;
+    const news = mine.count !== count || mine.summary !== summary || typed.current !== values;
+    typed.current = values;
     Object.assign(mine, { count, summary, drop, ...(stays && { stays }) });
-    if (news) forms.changed();
+    // Leaving has signed it out; what is typed after that counts again.
+    if (news) forms.add(mine);
   });
 }
 
-export interface LeaveQuestion {
+export interface Leaving {
   /** How many values would be lost, and what each form says about its own. */
   count: number;
   summaries: string[];
@@ -60,7 +66,7 @@ export interface LeaveQuestion {
 
 /** A person is leaving while something is typed. Without this hook somewhere in the app nobody is asked,
  * except by the browser on reload and close. */
-export function useLeaveQuestion(): LeaveQuestion | null {
+export function useLeaving(): Leaving | null {
   const { forms } = usePage();
   const [asked, setAsked] = useState<{ to: string; leave: () => void } | null>(null);
   useEffect(() => forms.asks((to, leave) => setAsked({ to, leave })), [forms]);

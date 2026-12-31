@@ -1,0 +1,39 @@
+/* What is not saved yet, at the lower edge of what is seen. `--gl-band-gap` keeps it clear of a bar an app
+   has there. */
+.gl-band-place {
+  position: sticky;
+  bottom: calc(var(--gl-band-gap, 12px) + env(safe-area-inset-bottom, 0px));
+  z-index: 30;
+  container: gl-band / inline-size;
+}
+.gl-band {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border: 2px solid;
+  border-radius: var(--gl-radius-control);
+  animation: gl-rise var(--gl-t-mid) var(--gl-ease-out);
+}
+.gl-band-words {
+  display: grid;
+  flex: 1 1 12em;
+  gap: 4px;
+  min-width: 0;
+  /* A long list of changes scrolls inside the band, which never fills the screen. */
+  max-height: 30vh;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+/* The words take the whole width, the buttons stand below them. */
+@container gl-band (max-width: 560px) {
+  .gl-band-words {
+    flex-basis: 100%;
+  }
+}
+@media print {
+  .gl-band-place {
+    display: none;
+  }
+}

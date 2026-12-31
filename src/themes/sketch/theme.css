@@ -164,6 +164,10 @@
   font-synthesis: none;
 }
 
+.gl-band-words {
+  font: 400 1.0625rem/1.3 var(--gl-font-action);
+}
+
 .gl-dialog {
   --gl-ink: var(--gl-fg);
   --gl-ink-width: 2;

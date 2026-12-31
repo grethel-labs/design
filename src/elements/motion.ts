@@ -2,6 +2,8 @@
 
 /** The longest movement with its delay, in milliseconds. */
 const IN = 600;
+/** `--gl-t-fast`: how long something is seen going out. */
+const OUT = 120;
 
 const still =
   typeof matchMedia === "undefined" ? null : matchMedia("(prefers-reduced-motion: reduce)");
@@ -25,6 +27,13 @@ export function enter(node: HTMLElement): boolean {
     setTimeout(() => delete node.dataset.glEnter, IN),
   );
   return true;
+}
+
+/** Let something go out. When the promise is there it is no longer seen. */
+export function leave(node: HTMLElement): Promise<void> {
+  if (reduced() || document.hidden) return Promise.resolve();
+  node.dataset.glLeave = "";
+  return new Promise((done) => setTimeout(done, OUT));
 }
 
 /** Loops stand still while nobody can see the page. */

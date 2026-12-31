@@ -7,7 +7,7 @@ import { createRoot } from "react-dom/client";
 import {
   Page,
   useElement,
-  useLeaveQuestion,
+  useLeaving,
   useQuestion,
   useUnsaved,
   type ActionSpec,
@@ -143,7 +143,7 @@ function Form() {
 
 function Questions() {
   const question = useQuestion();
-  const leaving = useLeaveQuestion();
+  const leaving = useLeaving();
   return (
     <>
       {question && (

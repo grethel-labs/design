@@ -266,6 +266,6 @@ test("React takes over a page that is already drawn", async ({ page }) => {
   );
   await page.addScriptTag({ url: "/app.js", type: "module" });
   await expect(page.locator("body")).toHaveAttribute("data-same", "true");
-  await expect(drawn(page, "#a")).toHaveCount(1);
+  await expect(drawn(page, '[data-el="a"]')).toHaveCount(1);
   expect(problems).toEqual([]);
 });

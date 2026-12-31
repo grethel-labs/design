@@ -15,6 +15,7 @@ import {
   Loading,
   Meter,
   Note,
+  SaveBand,
   Section,
   State,
   Table,
@@ -203,6 +204,11 @@ const facts: Record<string, ReactElement> = {
 
 const texts: Record<string, ReactElement> = {
   "text/plain": <Text>Updates come in the night.</Text>,
+  "text/link": (
+    <Text>
+      The rules are in <a href="https://photos.example.org/rules">the handbook</a>.
+    </Text>
+  ),
   "text/quiet": <Text quiet>Last looked at 02:10.</Text>,
   "note/info": <Note tone="info">The app restarts once.</Note>,
   "note/ok": <Note tone="ok">The backup can be read.</Note>,
@@ -248,6 +254,36 @@ const dialog = (id: Id): Record<string, ReactElement> => ({
   ),
 });
 
+const nothing = () => undefined;
+const band = (id: Id): Record<string, ReactElement> => ({
+  "band/typed": (
+    <SaveBand
+      id={id("typed")}
+      name={id("Unsaved changes")}
+      changes={2}
+      values={null}
+      unsent={0}
+      save="Save"
+      onSave={async () => ({ ok: true })}
+      onDiscard={nothing}
+    >
+      the app restarts once
+    </SaveBand>
+  ),
+  "band/saved": (
+    <SaveBand
+      id={id("saved")}
+      name={id("Settings")}
+      changes={0}
+      values={null}
+      save="Save"
+      status="Saved."
+      onDiscard={nothing}
+      onClose={nothing}
+    />
+  ),
+});
+
 export const groups = (id: Id): Record<string, Record<string, ReactElement>> => ({
   Button: button,
   Field: field(id),
@@ -258,5 +294,6 @@ export const groups = (id: Id): Record<string, Record<string, ReactElement>> => 
   Facts: facts,
   "Text and notes": texts,
   "Empty and loading": places,
+  "Save band": band(id),
   Dialog: dialog(id),
 });

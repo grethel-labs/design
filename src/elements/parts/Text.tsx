@@ -32,6 +32,9 @@ export type NoteProps = Data & {
   children: ReactNode;
 };
 
+/** What screen readers get for the sign, where a person has to act. */
+const WORDS = { warn: "Warning:", bad: "Error:" } as const;
+
 /** A sentence in a coloured box. */
 export function Note({ id, name, tone = "warn", alert = false, children, ...data }: NoteProps) {
   const say = useSay();
@@ -40,6 +43,9 @@ export function Note({ id, name, tone = "warn", alert = false, children, ...data
   const el = useElement(id ? { id, kind: "text", name: called, value } : null);
   return (
     <div {...data} {...el} className={`gl-note gl-note-${tone}`} role={alert ? "alert" : undefined}>
+      {(tone === "warn" || tone === "bad") && (
+        <span className="gl-unseen">{say(WORDS[tone])} </span>
+      )}
       <Within of={id}>{children}</Within>
     </div>
   );

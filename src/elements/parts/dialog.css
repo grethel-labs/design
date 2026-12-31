@@ -19,6 +19,14 @@
   flex-direction: column;
   animation: gl-rise var(--gl-t-mid) var(--gl-ease-out);
 }
+/* Closed already, and seen for as long as it takes to go out. */
+.gl-dialog[data-gl-leave] {
+  display: flex;
+  flex-direction: column;
+  z-index: 90;
+  pointer-events: none;
+  animation: gl-sink var(--gl-t-fast) var(--gl-ease-in) both;
+}
 .gl-dialog::backdrop {
   background: var(--gl-shade, rgb(8 20 19 / 45%));
 }
@@ -58,6 +66,12 @@
 }
 @keyframes gl-rise {
   from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+@keyframes gl-sink {
+  to {
     opacity: 0;
     transform: translateY(12px);
   }
