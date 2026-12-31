@@ -152,6 +152,14 @@ const did = await act(
 
 Put `data-gl-assistant` on the assistant's own window, so that what is typed there is not taken for a part of the page, and `data-gl-private` on fields that hold something secret without being an element.
 
+## Controls
+
+`Button`, `Field`, `Choice` and `Switch` are in the index with an `id`, and code can use them through `page.invoke`. What they take is strict: a number for a field of type `number`, the `value` of an option, `true` or `false`.
+
+`disabled` is a sentence, never `true`: "Enter a name first." Below a field or a choice it can always be seen. A button, a switch and a single chip stay within reach and say it when they are pressed or reached with the keyboard.
+
+A form tells a control what to say about its value: `edited`, `missing="A name is needed."`, `problem="At most 9."`. The element is marked as long as that is true.
+
 ## The order in which a page appears
 
 Data comes in any order, and a button must not move away under a finger. Give `useTurns` the one box your pages stand in:

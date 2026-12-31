@@ -124,7 +124,7 @@
   border-color: var(--gl-ink);
   box-shadow: none;
 }
-.gl-box:has(:disabled) {
+.gl-box:has(> :disabled) {
   border-style: solid;
   background: var(--gl-card);
   color: var(--gl-fg);
@@ -170,13 +170,20 @@
 .gl-chip[aria-pressed="true"]:not(:has(.gl-ink)) {
   background: var(--gl-soft);
 }
-:is(
-  .gl-chip:is(:disabled, [aria-disabled="true"]),
-  .gl-choice:has(:disabled),
-  .gl-tick:has(> [aria-disabled="true"])
-) {
+:is(.gl-chip:is(:disabled, [aria-disabled="true"]), .gl-choice:has(:disabled)) {
   border-style: solid;
   color: var(--gl-fg);
+}
+.gl-tick > [aria-disabled="true"] + .gl-tick-box {
+  border-style: solid;
+}
+/* Not the sentence that says why. */
+:is(
+  .gl-chip:is(:disabled, [aria-disabled="true"]),
+  .gl-choice > :disabled,
+  .gl-choice:has(:disabled) :is(.gl-frame, .gl-choice-name),
+  .gl-tick:has(> [aria-disabled="true"])
+) {
   opacity: 0.6;
 }
 

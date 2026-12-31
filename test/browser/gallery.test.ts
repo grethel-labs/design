@@ -366,3 +366,31 @@ test("a note says its tone with a sign, and in a word where a person has to act"
   await expect(note("warn")).toHaveText(/^Warning: /);
   await expect(note("bad")).toHaveText(/^Error: /);
 });
+
+test("only what is off looks off, and the reason can be read", async ({ page }) => {
+  for (const theme of ["plain", "sketch", "knot"]) {
+    await choose(page, theme);
+    const looks = await page.evaluate(() => {
+      const one = (selector: string) => document.querySelector(selector)!;
+      const look = (name: string) => {
+        const { opacity, borderStyle, color } = getComputedStyle(
+          one(`[data-example="${name}"] .gl-box`),
+        );
+        return [opacity, borderStyle, color].join();
+      };
+      const faint = (node: Element | null): number =>
+        node ? Number(getComputedStyle(node).opacity) * faint(node.parentElement) : 1;
+      return {
+        menu: look("choice/menu"),
+        field: look("field/plain"),
+        off: look("field/off"),
+        reason: faint(one('[data-example="choice/list"] .gl-choice:last-child .gl-sub')),
+        frame: getComputedStyle(one('[data-example="switch/off"] .gl-tick')).borderTopWidth,
+      };
+    });
+    expect(looks.menu, theme).toBe(looks.field);
+    expect(looks.menu, theme).not.toBe(looks.off);
+    expect(looks.reason, theme).toBe(1);
+    expect(looks.frame, theme).toBe("0px");
+  }
+});
