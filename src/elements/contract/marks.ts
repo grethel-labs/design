@@ -3,6 +3,7 @@
 import type { MarkKind } from "../../contract/theme.ts";
 import { DRAWN } from "../../paint/easel.ts";
 import { enter } from "../motion.ts";
+import { above, badge, behind, copied, drawnBySvg } from "./marks-svg.ts";
 import type { Mark, Shape } from "./types.ts";
 import { sentence } from "./words.ts";
 
@@ -23,7 +24,9 @@ const HOLLOW = /^(INPUT|SELECT|TEXTAREA|IMG|VIDEO|CANVAS|IFRAME)$/;
 interface Shown {
   marks: Mark[];
   text: string;
-  under: HTMLElement | null;
+  under: Element | null;
+  /** Only on a node of a drawing; elsewhere CSS shows it. */
+  badge: Element | null;
   words: HTMLElement | null;
   title: boolean;
 }
@@ -48,9 +51,10 @@ export function show(node: Element, id: string, marks: Mark[], say: (text: strin
     .join(" ");
   if (before && before.marks[0]!.kind === kind) Object.assign(before, { marks, text });
   else {
-    forget(before?.under);
+    if (before) forget(before);
     const { words = null, title = false } = before ?? {};
-    shown.set(node, { marks, text, words, title, under: underlay(node, id, kind) });
+    const under = drawnBySvg(node) ? copied(node, kind) : underlay(node, id, kind);
+    shown.set(node, { marks, text, words, title, under, badge: null });
   }
   node.setAttribute("data-mark", kind);
   if (fresh.add(node).size === 1) requestAnimationFrame(settle);
@@ -69,7 +73,8 @@ function settle() {
     if (!mine) continue;
     mine.words ??= sentence();
     mine.words.textContent = mine.text;
-    if (mine.under) (edges ??= watchEdges()).observe(mine.under);
+    if (drawnBySvg(node)) mine.badge ??= badge(node, mine.marks[0]!.kind);
+    else if (mine.under) (edges ??= watchEdges()).observe(mine.under);
     keep(node);
   }
 }
@@ -78,7 +83,7 @@ function settle() {
 export function keep(node: Element) {
   const mine = shown.get(node);
   if (!mine) return;
-  const { words, under } = mine;
+  const { words, under, badge: sign } = mine;
   const { kind } = mine.marks[0]!;
   if (node.getAttribute("data-mark") !== kind) node.setAttribute("data-mark", kind);
   if (words) {
@@ -93,10 +98,13 @@ export function keep(node: Element) {
   }
   const holder = holderOf(node);
   if (under && holder && under.parentNode !== holder) holder.prepend(under);
+  if (under && drawnBySvg(node) && !under.isConnected) behind(node, under);
+  if (sign && !sign.isConnected) above(node, sign);
 }
 
-function take(node: Element, { under, words, title }: Shown) {
-  forget(under);
+function take(node: Element, mine: Shown) {
+  const { words, title } = mine;
+  forget(mine);
   words?.remove();
   shown.delete(node);
   fresh.delete(node);
@@ -120,7 +128,7 @@ const toldOn = (node: Element) =>
   node;
 
 /** Where the underlay goes: the element, the first cell of a table row, or nowhere (a bare
- * field is outlined by CSS). */
+ * field is outlined by CSS, a node of a drawing by marks-svg.ts). */
 function holderOf(node: Element): Element | null {
   if (!(node instanceof HTMLElement) || HOLLOW.test(node.tagName)) return null;
   return node instanceof HTMLTableRowElement ? (node.cells[0] ?? null) : node;
@@ -142,10 +150,10 @@ function underlay(node: Element, id: string, kind: MarkKind): HTMLElement | null
   return under;
 }
 
-function forget(under: HTMLElement | null | undefined) {
-  if (!under) return;
-  edges?.unobserve(under);
-  under.remove();
+function forget({ under, badge: sign }: Shown) {
+  if (under) edges?.unobserve(under);
+  under?.remove();
+  sign?.remove();
 }
 
 // --- the edge of the screen ----------------------------------------------------------

@@ -1,0 +1,529 @@
+{
+  "look": { "result": { "ok": true }, "ran": [["press", null]], "question": null },
+  "no such element, no such action": {
+    "result": [
+      { "ok": false, "reason": "There is no such element on this page." },
+      { "ok": false, "reason": "This element does not offer that." }
+    ],
+    "ran": [],
+    "question": null
+  },
+  "a draft": { "result": [{ "ok": true }, "new"], "ran": [], "question": null },
+  "switched off, failed, broken": {
+    "result": [
+      { "ok": false, "reason": "Choose something first." },
+      { "ok": false, "reason": "It is too late." },
+      { "ok": false, "reason": "The line is dead." }
+    ],
+    "ran": [],
+    "question": null
+  },
+  "a change ends in a preview or a confirmation": {
+    "result": [
+      { "ok": true, "job": "job-7" },
+      { "ok": true, "waits": "confirmation" },
+      { "ok": false, "reason": "This change showed neither a preview nor a confirmation." }
+    ],
+    "ran": [["press", null]],
+    "question": null
+  },
+  "for a person only": {
+    "result": [
+      { "ok": false, "reason": "Only you can approve or reject this." },
+      { "ok": false, "reason": "Only you can approve or reject this." },
+      { "ok": false, "reason": "Only you can do this." },
+      {
+        "ok": false,
+        "reason": "Only you can unseal the secret store, replace its key or switch the emergency mode."
+      },
+      { "ok": false, "reason": "Only you can see, type or hand out a secret." }
+    ],
+    "ran": [],
+    "question": null
+  },
+  "a question opens, and nothing else changes meanwhile": {
+    "result": [
+      { "ok": true, "waits": "confirmation" },
+      { "ok": false, "reason": "Another question is open. Answer it first." },
+      { "ok": true },
+      { "ok": false, "reason": "Another question is open. Answer it first." }
+    ],
+    "ran": [["press", null]],
+    "question": {
+      "id": "ask/updates",
+      "name": "Look for updates",
+      "action": "press",
+      "sentence": "OpsTend asks for new versions of OpsTend."
+    }
+  },
+  "no": {
+    "result": [{ "ok": true }, { "ok": false, "reason": "There is no such element on this page." }],
+    "ran": [],
+    "question": null
+  },
+  "yes": { "result": [{ "ok": true }, { "ok": true }], "ran": [["press", null]], "question": null },
+  "yes, but it asks for something else now": {
+    "result": [
+      { "ok": false, "reason": "The page changed. Nothing was sent." },
+      { "ok": false, "reason": "The page changed. Nothing was sent." }
+    ],
+    "ran": [],
+    "question": null
+  },
+  "its own sentence": {
+    "result": { "ok": true, "waits": "confirmation" },
+    "ran": [],
+    "question": {
+      "id": "ask/updates",
+      "name": "Look for updates",
+      "action": "press",
+      "sentence": "It asks host-b."
+    }
+  },
+  "the element leaves": {
+    "result": { "ok": false, "reason": "The page changed. Nothing was sent." },
+    "ran": [],
+    "question": null
+  },
+  "the page is left": {
+    "result": { "ok": false, "reason": "The page changed. Nothing was sent." },
+    "ran": [],
+    "question": null
+  },
+  "an assistant points": {
+    "result": [
+      { "did": "showed", "thing": "Look" },
+      { "did": "refused", "thing": "no", "reason": "There is no such element on this page." },
+      {
+        "did": "refused",
+        "thing": "zorec/say",
+        "reason": "There is no such element on this page."
+      },
+      { "did": "showed", "thing": "Restart" },
+      null
+    ],
+    "ran": [],
+    "question": null
+  },
+  "an assistant fills in": {
+    "result": [
+      { "did": "filled", "thing": "Text" },
+      { "did": "filled", "thing": "Ports" },
+      {
+        "did": "refused",
+        "thing": "Token",
+        "reason": "Only you can see, type or hand out a secret."
+      },
+      { "did": "filled", "thing": "Size" },
+      "Edited: Zorec filled this in. Check it before you send it."
+    ],
+    "ran": [
+      ["set", ["80", "443"]],
+      ["set", "large"]
+    ],
+    "question": null
+  },
+  "an assistant changes something": {
+    "result": [
+      { "did": "refused", "thing": "Restart", "reason": "Not allowed." },
+      { "did": "prepared", "thing": "Restart", "job": "job-7" },
+      { "did": "refused", "thing": "Approve", "reason": "Only you can approve or reject this." },
+      { "did": "waits", "thing": "Look for updates", "later": "later" }
+    ],
+    "ran": [],
+    "question": {
+      "id": "ask/updates",
+      "name": "Look for updates",
+      "action": "press",
+      "sentence": "It asks host-b."
+    }
+  },
+  "what it reads": {
+    "result": {
+      "route": "#/here",
+      "params": { "tab": "1" },
+      "title": "Settings of my-secret-app",
+      "index": [
+        {
+          "id": "form/text",
+          "parent": "page",
+          "kind": "field",
+          "marks": ["edited"],
+          "name": "Text",
+          "filled": 11,
+          "actions": [{ "name": "set", "effect": "draft" }]
+        },
+        {
+          "id": "form/open",
+          "parent": "page",
+          "kind": "field",
+          "marks": [],
+          "share": "value",
+          "name": "Open",
+          "value": "shown"
+        },
+        {
+          "id": "form/size",
+          "parent": "page",
+          "kind": "choice",
+          "marks": ["edited"],
+          "name": "Size",
+          "value": "small",
+          "actions": [{ "name": "set", "effect": "draft", "choices": ["small", "large"] }]
+        },
+        {
+          "id": "form/ports",
+          "parent": "page",
+          "kind": "field",
+          "marks": ["edited"],
+          "name": "Ports",
+          "actions": [{ "name": "set", "effect": "draft" }]
+        },
+        {
+          "id": "form/token",
+          "parent": "page",
+          "kind": "secret",
+          "marks": [],
+          "name": "Token",
+          "actions": [{ "name": "type-secret", "effect": "draft", "by": "person" }]
+        },
+        {
+          "id": "note",
+          "parent": "page",
+          "kind": "text",
+          "marks": [],
+          "share": "none",
+          "name": "May read my secret app"
+        },
+        {
+          "id": "do/look",
+          "parent": "page",
+          "kind": "button",
+          "marks": ["problem"],
+          "name": "Look",
+          "actions": [{ "name": "press", "effect": "look" }]
+        },
+        {
+          "id": "do/off",
+          "parent": "page",
+          "kind": "button",
+          "marks": [],
+          "name": "Off",
+          "actions": [{ "name": "press", "effect": "look" }],
+          "disabled": "Choose something first."
+        },
+        {
+          "id": "do/fail",
+          "parent": "page",
+          "kind": "button",
+          "marks": [],
+          "name": "Fail",
+          "actions": [{ "name": "press", "effect": "look" }]
+        },
+        {
+          "id": "do/break",
+          "parent": "page",
+          "kind": "button",
+          "marks": [],
+          "name": "Break",
+          "actions": [{ "name": "press", "effect": "look" }]
+        },
+        {
+          "id": "do/job",
+          "parent": "page",
+          "kind": "button",
+          "marks": ["important"],
+          "name": "Restart",
+          "actions": [{ "name": "press", "effect": "change" }]
+        },
+        {
+          "id": "do/confirm",
+          "parent": "page",
+          "kind": "button",
+          "marks": [],
+          "name": "Remove",
+          "actions": [{ "name": "press", "effect": "change" }]
+        },
+        {
+          "id": "do/silent",
+          "parent": "page",
+          "kind": "button",
+          "marks": [],
+          "name": "Silent",
+          "actions": [{ "name": "press", "effect": "change" }]
+        },
+        {
+          "id": "job/approve",
+          "parent": "page",
+          "kind": "button",
+          "marks": [],
+          "name": "Approve",
+          "actions": [{ "name": "approve", "effect": "change", "by": "person" }]
+        },
+        {
+          "id": "job/yes",
+          "parent": "page",
+          "kind": "button",
+          "marks": [],
+          "name": "Yes",
+          "actions": [{ "name": "press", "effect": "change", "by": "person" }]
+        },
+        {
+          "id": "job/mine",
+          "parent": "page",
+          "kind": "button",
+          "marks": [],
+          "name": "Mine",
+          "actions": [{ "name": "press", "effect": "look", "by": "person" }]
+        },
+        {
+          "id": "store/unseal",
+          "parent": "page",
+          "kind": "button",
+          "marks": [],
+          "name": "Unseal",
+          "actions": [{ "name": "press", "effect": "change", "by": "person" }]
+        },
+        {
+          "id": "ask/updates",
+          "parent": "page",
+          "kind": "button",
+          "marks": [],
+          "name": "Look for updates",
+          "actions": [{ "name": "press", "effect": "change" }]
+        }
+      ]
+    },
+    "ran": [],
+    "question": null
+  },
+  "what it reads after something was typed": {
+    "result": [
+      {
+        "route": "#/here",
+        "params": { "tab": "1" },
+        "title": "Settings of …",
+        "index": [
+          {
+            "id": "form/text",
+            "parent": "page",
+            "kind": "field",
+            "marks": ["edited"],
+            "name": "Text",
+            "filled": 11,
+            "actions": [{ "name": "set", "effect": "draft" }]
+          },
+          {
+            "id": "form/open",
+            "parent": "page",
+            "kind": "field",
+            "marks": [],
+            "share": "value",
+            "name": "Open",
+            "value": "shown"
+          },
+          {
+            "id": "form/size",
+            "parent": "page",
+            "kind": "choice",
+            "marks": ["edited"],
+            "name": "Size",
+            "value": "small",
+            "actions": [{ "name": "set", "effect": "draft", "choices": ["small", "large"] }]
+          },
+          {
+            "id": "form/ports",
+            "parent": "page",
+            "kind": "field",
+            "marks": ["edited"],
+            "name": "Ports",
+            "actions": [{ "name": "set", "effect": "draft" }]
+          },
+          {
+            "id": "form/token",
+            "parent": "page",
+            "kind": "secret",
+            "marks": [],
+            "name": "Token",
+            "actions": [{ "name": "type-secret", "effect": "draft", "by": "person" }]
+          },
+          {
+            "id": "note",
+            "parent": "page",
+            "kind": "text",
+            "marks": [],
+            "share": "none",
+            "name": "May read …"
+          },
+          {
+            "id": "do/look",
+            "parent": "page",
+            "kind": "button",
+            "marks": ["problem"],
+            "name": "Look",
+            "actions": [{ "name": "press", "effect": "look" }]
+          },
+          {
+            "id": "do/off",
+            "parent": "page",
+            "kind": "button",
+            "marks": [],
+            "name": "Off",
+            "actions": [{ "name": "press", "effect": "look" }],
+            "disabled": "Choose something first."
+          },
+          {
+            "id": "do/fail",
+            "parent": "page",
+            "kind": "button",
+            "marks": [],
+            "name": "Fail",
+            "actions": [{ "name": "press", "effect": "look" }]
+          },
+          {
+            "id": "do/break",
+            "parent": "page",
+            "kind": "button",
+            "marks": [],
+            "name": "Break",
+            "actions": [{ "name": "press", "effect": "look" }]
+          },
+          {
+            "id": "do/job",
+            "parent": "page",
+            "kind": "button",
+            "marks": ["important"],
+            "name": "Restart",
+            "actions": [{ "name": "press", "effect": "change" }]
+          },
+          {
+            "id": "do/confirm",
+            "parent": "page",
+            "kind": "button",
+            "marks": [],
+            "name": "Remove",
+            "actions": [{ "name": "press", "effect": "change" }]
+          },
+          {
+            "id": "do/silent",
+            "parent": "page",
+            "kind": "button",
+            "marks": [],
+            "name": "Silent",
+            "actions": [{ "name": "press", "effect": "change" }]
+          },
+          {
+            "id": "job/approve",
+            "parent": "page",
+            "kind": "button",
+            "marks": [],
+            "name": "Approve",
+            "actions": [{ "name": "approve", "effect": "change", "by": "person" }]
+          },
+          {
+            "id": "job/yes",
+            "parent": "page",
+            "kind": "button",
+            "marks": [],
+            "name": "Yes",
+            "actions": [{ "name": "press", "effect": "change", "by": "person" }]
+          },
+          {
+            "id": "job/mine",
+            "parent": "page",
+            "kind": "button",
+            "marks": [],
+            "name": "Mine",
+            "actions": [{ "name": "press", "effect": "look", "by": "person" }]
+          },
+          {
+            "id": "store/unseal",
+            "parent": "page",
+            "kind": "button",
+            "marks": [],
+            "name": "Unseal",
+            "actions": [{ "name": "press", "effect": "change", "by": "person" }]
+          },
+          {
+            "id": "ask/updates",
+            "parent": "page",
+            "kind": "button",
+            "marks": [],
+            "name": "Look for updates",
+            "actions": [{ "name": "press", "effect": "change" }]
+          }
+        ]
+      },
+      "Settings of my-secret-app"
+    ],
+    "ran": [],
+    "question": null
+  },
+  "marks on a drawing": {
+    "result": [
+      "draw/group · first · <g class=\"mark-svg mark-important map-mark\" data-kind=\"important\" data-mark-part=\"\" aria-hidden=\"true\"><g><rect x=\"20\" y=\"30\" width=\"80\" height=\"40\"></rect></g></g>",
+      "draw/group · text · <g class=\"mark-badge mark-important map-badge\" data-mark-part=\"\" aria-hidden=\"true\" transform=\"translate(100, 30)\"><circle r=\"12\"></circle><text text-anchor=\"middle\" dominant-baseline=\"central\">→</text></g>",
+      "beside · g · <g class=\"mark-svg mark-important\" data-kind=\"important\" data-mark-part=\"\" aria-hidden=\"true\"><g><rect x=\"130\" y=\"30\" width=\"40\" height=\"40\" transform=\"translate(5 0)\"></rect></g></g>",
+      "beside · rect · <g class=\"mark-badge mark-important\" data-mark-part=\"\" aria-hidden=\"true\" transform=\"translate(5 0) translate(170, 30)\"><circle r=\"12\"></circle><text text-anchor=\"middle\" dominant-baseline=\"central\">→</text></g>",
+      "draw/parts · first · <g class=\"mark-svg mark-important\" data-kind=\"important\" data-mark-part=\"\" aria-hidden=\"true\"><g><g class=\"base\"><circle cx=\"220\" cy=\"50\" r=\"20\"></circle></g><g class=\"base\"><rect x=\"250\" y=\"40\" width=\"20\" height=\"20\"></rect></g></g></g>",
+      "draw/parts · g · <g class=\"mark-badge mark-important\" data-mark-part=\"\" aria-hidden=\"true\" transform=\"translate(270, 30)\"><circle r=\"12\"></circle><text text-anchor=\"middle\" dominant-baseline=\"central\">→</text></g>"
+    ],
+    "ran": [],
+    "question": null
+  },
+  "another kind takes their place": {
+    "result": [
+      "draw/group · first · <g class=\"mark-svg mark-problem map-mark\" data-kind=\"problem\" data-mark-part=\"\" aria-hidden=\"true\"><g><rect x=\"20\" y=\"30\" width=\"80\" height=\"40\"></rect></g><g class=\"mark-gap map-gap\"><rect x=\"20\" y=\"30\" width=\"80\" height=\"40\"></rect></g><g><rect x=\"20\" y=\"30\" width=\"80\" height=\"40\"></rect></g></g>",
+      "draw/group · text · <g class=\"mark-badge mark-problem map-badge\" data-mark-part=\"\" aria-hidden=\"true\" transform=\"translate(100, 30)\"><circle r=\"12\"></circle><text text-anchor=\"middle\" dominant-baseline=\"central\">!</text></g>",
+      "beside · g · <g class=\"mark-svg mark-problem\" data-kind=\"problem\" data-mark-part=\"\" aria-hidden=\"true\"><g><rect x=\"130\" y=\"30\" width=\"40\" height=\"40\" transform=\"translate(5 0)\" title=\"Important: Why.\"></rect></g><g class=\"mark-gap\"><rect x=\"130\" y=\"30\" width=\"40\" height=\"40\" transform=\"translate(5 0)\" title=\"Important: Why.\"></rect></g><g><rect x=\"130\" y=\"30\" width=\"40\" height=\"40\" transform=\"translate(5 0)\" title=\"Important: Why.\"></rect></g></g>",
+      "beside · rect · <g class=\"mark-badge mark-problem\" data-mark-part=\"\" aria-hidden=\"true\" transform=\"translate(5 0) translate(170, 30)\"><circle r=\"12\"></circle><text text-anchor=\"middle\" dominant-baseline=\"central\">!</text></g>",
+      "draw/parts · first · <g class=\"mark-svg mark-problem\" data-kind=\"problem\" data-mark-part=\"\" aria-hidden=\"true\"><g><g class=\"base\"><circle cx=\"220\" cy=\"50\" r=\"20\"></circle></g><g class=\"base\"><rect x=\"250\" y=\"40\" width=\"20\" height=\"20\"></rect></g></g><g class=\"mark-gap\"><g class=\"base\"><circle cx=\"220\" cy=\"50\" r=\"20\"></circle></g><g class=\"base\"><rect x=\"250\" y=\"40\" width=\"20\" height=\"20\"></rect></g></g><g><g class=\"base\"><circle cx=\"220\" cy=\"50\" r=\"20\"></circle></g><g class=\"base\"><rect x=\"250\" y=\"40\" width=\"20\" height=\"20\"></rect></g></g></g>",
+      "draw/parts · g · <g class=\"mark-badge mark-problem\" data-mark-part=\"\" aria-hidden=\"true\" transform=\"translate(270, 30)\"><circle r=\"12\"></circle><text text-anchor=\"middle\" dominant-baseline=\"central\">!</text></g>"
+    ],
+    "ran": [],
+    "question": null
+  },
+  "another tab of the same page": {
+    "result": { "at": "#/here?tab=2", "asks": false, "to": "", "dropped": 0 },
+    "ran": [],
+    "question": null
+  },
+  "a link away": {
+    "result": { "at": "#/here?tab=2", "asks": true, "to": "#/away", "dropped": 0 },
+    "ran": [],
+    "question": null
+  },
+  "back": {
+    "result": { "at": "#/here?tab=1", "asks": false, "to": "", "dropped": 0 },
+    "ran": [],
+    "question": null
+  },
+  "back further": {
+    "result": { "at": "#/here?tab=1", "asks": false, "to": "", "dropped": 0 },
+    "ran": [],
+    "question": null
+  },
+  "an address that is replaced": {
+    "result": { "at": "#/here?tab=1", "asks": true, "to": "#/swapped", "dropped": 0 },
+    "ran": [],
+    "question": null
+  },
+  "away once more, and leave": {
+    "result": [
+      { "at": "#/here?tab=1", "asks": true, "to": "#/away", "dropped": 0 },
+      { "at": "#/away", "asks": false, "to": "", "dropped": 1 }
+    ],
+    "ran": [],
+    "question": null
+  },
+  "nothing is typed any more": {
+    "result": { "at": "#/third", "asks": false, "to": "", "dropped": 1 },
+    "ran": [],
+    "question": null
+  },
+  "nobody can ask": {
+    "result": { "at": "#/fourth", "asks": false, "to": "", "dropped": 1 },
+    "ran": [],
+    "question": null
+  }
+}

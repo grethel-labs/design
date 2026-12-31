@@ -4,8 +4,6 @@ Every visible part of a page can say what it is: an id, a kind, a name, a state.
 
 It is optional. An element without an `id` needs no `Page` and enters nothing.
 
-> **In progress.** The index, the marks and `ready` are here. Running actions, rules for what only a person may do, questions before leaving, and marks on drawings follow.
-
 ## Set up
 
 ```jsx
@@ -16,12 +14,13 @@ import { Page } from "@grethel-labs/design/elements";
 
 `Page` stands once, around the whole app. What it does not know it asks through ports; each has a default:
 
-| Property  | Default                 | What it is for                                                                             |
-| --------- | ----------------------- | ------------------------------------------------------------------------------------------ |
-| `name`    | "Page"                  | what the app is called when the document has no title                                      |
-| `texts`   | English                 | `{ say(text) }` translates the few words of this package                                   |
-| `routes`  | `hashRoutes`            | `{ current(), watch(tell) }`: the address, and when it changes. Read once                  |
-| `exposed` | only under a test robot | whether code outside finds the page as `window.page`; the default is `navigator.webdriver` |
+| Property  | Default                 | What it is for                                                                                                |
+| --------- | ----------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `name`    | "Page"                  | what the app is called when the document has no title                                                         |
+| `texts`   | English                 | `{ say(text) }` translates the few words of this package                                                      |
+| `routes`  | `hashRoutes`            | `{ current(), watch(tell), hold?(guard) }`: the address, when it changes, and how to hold a person. Read once |
+| `rules`   | built in                | what only a person may do, and what is asked first; see [Rules](#rules)                                       |
+| `exposed` | only under a test robot | whether code outside finds the page as `window.page`; the default is `navigator.webdriver`                    |
 
 `window.page` shows what is on the page to every script in it. Leave it off when you do not need it.
 
@@ -48,7 +47,7 @@ function Disk({ disk }) {
 - While its first data is on the way, a part calls `useHold(true)`, or shows something with the class `gl-loading`.
 - What stands in `data-later` is not finished; the index leaves it out.
 
-**Secrets.** The value of a `secret` or a `password` is dropped before it enters the register, whatever the spec says. It is not in the index, a mark, an error or an event. Do not put it into the name or the `why` of a mark: those are shown.
+**Secrets.** The value of a `secret` or a `password` is dropped before it enters the register, whatever the spec says, and stays out when a button shows the field as text. It is not in the index, a mark, an error or an event. Do not put it into the name or the `why` of a mark: those are shown.
 
 ## Ask the page
 
@@ -65,6 +64,83 @@ function Disk({ disk }) {
 | `clear(owner, id, kind)`       | takes marks of this owner away, all of them or only some                                             |
 | `reveal(id)`                   | brings an element into view and marks it                                                             |
 
+## Actions
+
+What does something lists its actions:
+
+```jsx
+useElement({
+  id: "disk/erase",
+  kind: "button",
+  name: "Erase",
+  actions: [
+    { name: "press", effect: "change", call: "POST /api/disks/7/erase", run: askForConfirmation },
+  ],
+});
+```
+
+`effect` is `look` (changes what is shown), `draft` (what is typed, not saved) or `change` (something that lasts). `input` is a small JSON Schema. `disabled` on the element says why it cannot be used now.
+
+`await page.invoke(id, action, input)` does it for everyone who is not the person at the screen. In this order it refuses
+
+1. what is not there,
+2. what is only for a person, and every action that takes the value of a secret,
+3. what is `disabled`,
+4. an input that is not what the schema says,
+5. everything but `look` while a question is open.
+
+The answer is `{ ok: true }`, with `job` for a change that ended in a preview or `waits` for an open confirmation, or `{ ok: false, reason }`. A `change` that ended in neither is reported as refused, but by then its `run` has run: a `run` with that effect must never carry the change out itself. A reason leaves out secrets that were typed on the page and the input it was given.
+
+### Rules
+
+```jsx
+<Page
+  rules={{
+    person: [{ calls: /^POST \/api\/vault\/unseal$/, reason: "Only you can unseal the vault." }],
+    asks: { "POST /api/updates/check": "The app asks for new versions." },
+  }}
+>
+```
+
+- `person`: found by the `names` of the action or by its `call`. An action can also say `by: "person"` itself. Approving, revealing and typing secrets, signing in and changing roles are always for a person.
+- `asks`: calls that only ask or test. A person's press sends them; for everyone else a question opens first. `asks` on the action gives its own sentence.
+
+Rules are only ever added. An empty list, another render or an action without `by` takes none away.
+
+### No security boundary
+
+**The index is a help for operating a page, not a border.** `page.spec(id)` does not tell what an action runs, so `invoke` is the only way the page offers. But a script inside the page can press every button, call the functions of the app and send requests on its own, past all of these rules. Whether something is allowed has to be decided by your server, every time. Never give a language model a way to run code in the page.
+
+## Questions
+
+Two questions are for a person. The package has no window for them yet; hooks give what to show, and `null` while there is nothing:
+
+- `useQuestion()`: `{ sentence, name, answer(yes) }`, before something that only asks or tests. An app that never uses it refuses such actions; nothing else changes.
+- `useLeaveQuestion()`: `{ count, summaries, stay(), leave() }`, when a person goes while something typed is not sent. Forms say so with `useUnsaved({ count, summary, drop, stays })`. Without the question nobody is held. Reload and close are asked by the browser.
+
+Holding a person needs `hold` of the routes. `hashRoutes` has it; a router behind `#` reads `hashRoutes.current()` so that it does not draw a page the person has not left for. With real paths, use the blocker of your router and `page.forms.lostAt(address)`.
+
+A link with `?el=<id>`, `#/disks?el=disk/erase`, opens the page, scrolls to the element and marks it.
+
+## An assistant
+
+An app with an assistant takes two functions from an entry of their own; no other part of the package loads it.
+
+```js
+import { act, pageData } from "@grethel-labs/design/assistant";
+
+const data = pageData(page, { shareTyped: false });
+const did = await act(
+  page,
+  { kind: "invoke", target: "disk/erase", action: "press" },
+  { name: "Ada" },
+);
+```
+
+`pageData` is the page as data. What a person typed is told as its length unless the element says `share: "value"` or the person shares it, and it is taken out wherever the page repeats it, also from the address. Secrets always are. `act` marks, points, fills in or invokes, and says what became of it; changes only with `changes: true`.
+
+Put `data-gl-assistant` on the assistant's own window, so that what is typed there is not taken for a part of the page, and `data-gl-private` on fields that hold something secret without being an element.
+
 ## Marks
 
 | Kind        | Badge | Outline              |
@@ -77,5 +153,7 @@ function Disk({ disk }) {
 | `done`      | ✓     | thin, lightly filled |
 
 Colour only repeats what outline and badge say. The sentence `why` is a tip and is read to screen readers. A mark has an owner, `assistant`, `form` or `guide`, and each only takes away its own. Marks of `assistant` and `guide` go when the person opens another page.
+
+A node of a drawing gets its outline once more behind it, and the badge. `data-outline` names the parts when it has several.
 
 Marks are drawn inside an area, `data-gl-theme`. A theme with a `mark` painter draws them, at most 50 at a time; the rest, and every other theme, has CSS borders.

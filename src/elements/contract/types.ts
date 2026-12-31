@@ -93,6 +93,14 @@ export interface Rows {
 
 export type AnySpec = ElementSpec | ControlSpec | ListSpec;
 
+/** What an element says about itself, to everyone else: what its actions run is not told, because
+ * `page.invoke` is the way to them. */
+export type ToldSpec = ElementSpec & {
+  actions?: Omit<ActionSpec, "run">[];
+  disabled?: string;
+  rows?: { count: number; at: (place: number) => ToldSpec };
+};
+
 export type MarkOwner = "assistant" | "form" | "guide";
 
 export interface Mark {

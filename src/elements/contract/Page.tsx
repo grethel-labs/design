@@ -11,6 +11,8 @@ import {
 import { hashRoutes, type Routes } from "../../ports/routes.ts";
 import { english, type Texts } from "../../ports/texts.ts";
 import { pauseWhileHidden } from "../motion.ts";
+import { followLinks } from "./links.ts";
+import type { Rules } from "./rules.ts";
 import { PageView, ROOT } from "./view.ts";
 
 declare global {
@@ -66,6 +68,9 @@ export interface PageProps {
   texts?: Texts;
   /** How the app knows which page is shown. It is read once. */
   routes?: Routes;
+  /** What only a person may do here, and what is asked first. They add to the rules that always hold;
+   * leaving one out later does not take it away. */
+  rules?: Rules;
   /** Whether code outside finds the page as `window.page`; left out, only under test. */
   exposed?: boolean;
 }
@@ -75,9 +80,12 @@ export function Page({
   name = "Page",
   texts = english,
   routes = hashRoutes,
+  rules,
   exposed,
 }: PageProps) {
   const [page] = useState(() => new PageView(routes));
+  useState(() => rules && page.restrict(rules)); // before anything can be invoked
+  useLayoutEffect(() => rules && page.restrict(rules), [page, rules]);
   useLayoutEffect(() => page.speak(texts.say), [page, texts]);
   useLayoutEffect(
     () =>
@@ -89,12 +97,15 @@ export function Page({
     [page, name],
   );
   useEffect(() => {
-    const stop = page.routes.watch(() => page.moved());
-    const visible = pauseWhileHidden();
-    return () => {
-      stop();
-      visible();
-    };
+    const stops = [
+      page.forms.start(page.routes),
+      page.typed.start(),
+      page.routes.watch(() => page.moved()),
+      // After the one above, which takes away the marks of the page a person left.
+      followLinks(page),
+      pauseWhileHidden(),
+    ];
+    return () => stops.forEach((stop) => stop());
   }, [page]);
   useLayoutEffect(
     () => ((exposed ?? navigator.webdriver) ? expose(page) : undefined),

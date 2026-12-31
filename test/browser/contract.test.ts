@@ -116,6 +116,7 @@ test("every mark differs without colour, drawn or not", async ({ page }) => {
   await gallery(page, "sketch");
   await expect(under(page, "problem").locator(".gl-ink")).toBeVisible();
   await expect(under(page, "problem")).toHaveCSS("border-top-width", "0px");
+  await page.locator('[data-el="page/missing/box"]').scrollIntoViewIfNeeded();
   await expect(under(page, "missing").locator("path").first()).toHaveCSS(
     "stroke-dasharray",
     /^9(px)?, 7(px)?$/,
@@ -142,6 +143,28 @@ test("a mark is drawn stroke by stroke, or at once with reduced motion", async (
   await expect(under(page, "edited")).not.toHaveAttribute("data-gl-enter");
   await page.emulateMedia({ reducedMotion: "reduce" });
   expect((await mark())[0]).toBe("none");
+});
+
+test("a mark on a drawing keeps its look, whatever the drawing says about its classes", async ({
+  page,
+}) => {
+  await gallery(page, "sketch");
+  const looks = await page.evaluate(() =>
+    ["problem", "missing"].map((kind) => {
+      const node = document.querySelector(`[data-el="page/${kind}/node"]`)!;
+      const lines = [...node.querySelectorAll(".gl-mark-svg rect")].map((line) => {
+        const { fill, stroke, strokeWidth, strokeDasharray } = getComputedStyle(line);
+        return [fill, stroke, strokeWidth, strokeDasharray].join(" ");
+      });
+      const { fill } = getComputedStyle(node.querySelector(".gl-mark-badge circle")!);
+      return { lines: lines.map((line) => line.replace(fill, "mark")) };
+    }),
+  );
+  expect(looks[0]!.lines).toHaveLength(3); // double: line, gap, line
+  expect(looks[0]!.lines[0]).toBe("none mark 20px none");
+  expect(looks[0]!.lines[1]).not.toContain("mark");
+  expect(looks[0]!.lines[2]).toBe("none mark 6px none");
+  expect(looks[1]!.lines).toEqual(["none mark 12px 18px, 14px"]);
 });
 
 test("marks at the edge never make the page scroll sideways", async ({ page }) => {

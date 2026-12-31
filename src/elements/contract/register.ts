@@ -1,7 +1,7 @@
 // The register of one page: every element enters when it appears and leaves when it
 // disappears; the index is read from here, never searched in the document. It knows nothing
 // of React or of the document, so it runs in Node.
-import { entryOf, rowsOf, sameEntry, treeOf, withoutSecret } from "./entries.ts";
+import { entryOf, isSecret, rowsOf, sameEntry, treeOf } from "./entries.ts";
 import { Marking } from "./marking.ts";
 import { Siblings, type Before } from "./siblings.ts";
 import type {
@@ -36,6 +36,8 @@ export class Register<Place = unknown> {
   private twins = new Map<string, Item<Place>[]>();
   private families = new Map<string | null, Siblings<Item<Place>, Place>>();
   private marking = new Marking();
+  /** Ids whose value is secret. Once it is, it stays so: a button may show the field as text. */
+  private secrets = new Set<string>();
   private rowPlaces = new WeakMap<Rows, Map<string, number>>();
   private flat: IndexEntry[] | null = null;
   private grown: TreeEntry | null = null;
@@ -56,7 +58,7 @@ export class Register<Place = unknown> {
     const item: Item<Place> = {
       id: spec.id,
       parent: parent === spec.id ? null : parent,
-      spec: withoutSecret(spec),
+      spec: this.safe(spec),
       place,
       entry: null,
     };
@@ -74,10 +76,21 @@ export class Register<Place = unknown> {
         ? first
         : this.twins.get(spec.id)?.find((twin) => twin.place === place);
     if (!item) return;
-    const now = withoutSecret(spec);
+    const now = this.safe(spec);
     const same = sameEntry(item.spec, now);
     item.spec = now;
     if (!same) this.touch(item.id);
+  }
+
+  secret(id: string): boolean {
+    return this.secrets.has(id);
+  }
+
+  /** The value of a secret never enters the register, whatever the author wrote. */
+  safe(spec: AnySpec): AnySpec {
+    if (isSecret(spec)) this.secrets.add(spec.id);
+    if (!this.secrets.has(spec.id) || spec.value === undefined) return spec;
+    return { ...spec, value: undefined };
   }
 
   place(id: string): Place | undefined {
@@ -155,7 +168,7 @@ export class Register<Place = unknown> {
       for (let i = from; i < to; i++) {
         const row = rows ? this.items.get(rows.at(i).id) : drawn[i];
         if (row) this.visit(row, 0, out, seen);
-        else out.push(entryOf(withoutSecret(rows!.at(i)), item.id, this.marksOn(rows!.at(i).id)));
+        else out.push(entryOf(this.safe(rows!.at(i)), item.id, this.marksOn(rows!.at(i).id)));
       }
       children = from === 0 ? children.filter((child) => child.spec.kind !== "row") : [];
     } else out.push(this.entry(item));
@@ -177,7 +190,7 @@ export class Register<Place = unknown> {
         this.rowPlaces.set(rows, places);
       }
       const at = places.get(id);
-      if (at !== undefined) return { list, spec: withoutSecret(rows.at(at)) };
+      if (at !== undefined) return { list, spec: this.safe(rows.at(at)) };
     }
     return undefined;
   }

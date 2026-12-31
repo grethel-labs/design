@@ -31,6 +31,10 @@
       "types": "./dist/elements/index.d.ts",
       "default": "./dist/elements/index.js"
     },
+    "./assistant": {
+      "types": "./dist/elements/contract/assistant.d.ts",
+      "default": "./dist/elements/contract/assistant.js"
+    },
     "./elements.css": "./dist/elements.css",
     "./contract": {
       "types": "./dist/contract/index.d.ts",

@@ -68,3 +68,17 @@ test("the test notices a wrong import", () => {
   expect(wrong("elements/a.ts", 'import type { X } from "../contract/theme.ts";')).toBe(0);
   expect(wrong("themes/sketch/a.ts", 'import rough from "roughjs/bin/generator";')).toBe(0);
 });
+
+test("an app without an assistant gets nothing of one", () => {
+  const files = readdirSync(src, { recursive: true, encoding: "utf8" }).filter((path) =>
+    /\.tsx?$/.test(path),
+  );
+  const code = (path: string) => readFileSync(join(src, path), "utf8");
+  // Only its own entry in package.json leads there, and only there are words about it.
+  expect(files.filter((path) => /["'].*\/assistant\.ts["']/.test(code(path)))).toEqual([]);
+  const texts = (path: string) =>
+    code(path)
+      .replace(/^\s*(\/\/|\*|\/\*).*$/gm, "")
+      .match(/"[^"\n]*\bassistant\b[^"\n]* [^"\n]*"/gi) ?? [];
+  expect(files.flatMap(texts)).toEqual([]);
+});
