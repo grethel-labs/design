@@ -6,7 +6,7 @@
   min-width: 0;
 }
 .gl-label {
-  font-weight: 600;
+  font-weight: var(--gl-weight-action);
 }
 .gl-help,
 .gl-why {

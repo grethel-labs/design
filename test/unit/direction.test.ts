@@ -47,7 +47,7 @@ export function wrongImports(path: string, code: string): string[] {
 
 test("no import points the wrong way", () => {
   const files = readdirSync(src, { recursive: true, encoding: "utf8" }).filter((path) =>
-    /\.(tsx?|css)$/.test(path),
+    /\.(tsx?|mjs|css)$/.test(path),
   );
   expect(files.length).toBeGreaterThan(8);
   expect(

@@ -1,13 +1,14 @@
 // Builds dist/: modules and types with tsc, then the style sheets and the schema from the sources.
 import { execFileSync } from "node:child_process";
-import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const src = join(root, "src");
 const dist = join(root, "dist");
 const read = (...path) => readFileSync(join(src, ...path), "utf8");
+const has = (...path) => existsSync(join(src, ...path));
 
 rmSync(dist, { recursive: true, force: true });
 execFileSync(
@@ -30,7 +31,8 @@ const themes = readdirSync(join(src, "themes")).map((name) => {
     throw new Error(
       `${name}:\n${problems.map(({ at, message }) => `  ${at}: ${message}`).join("\n")}`,
     );
-  return { file, rules: read("themes", name, "theme.css") };
+  const fonts = has("themes", name, "fonts.css") ? read("themes", name, "fonts.css") : "";
+  return { file, fonts, rules: read("themes", name, "theme.css") };
 });
 const plain = themes.find(({ file }) => file.name === "plain");
 
@@ -58,12 +60,15 @@ ${plain.rules.trim()}
 `,
 );
 
-for (const { file, rules } of themes) {
+for (const { file, fonts, rules } of themes) {
   if (file === plain.file) continue;
-  writeFileSync(join(dist, "themes", `${file.name}.css`), themeCss(file, rules));
-  // A theme with pictures has a script that draws them in its colours.
-  if (!existsSync(join(root, "scripts/themes", `${file.name}.mjs`))) continue;
-  const { pictures } = await import(`./themes/${file.name}.mjs`);
+  writeFileSync(join(dist, "themes", `${file.name}.css`), themeCss(file, rules, fonts));
+  const folder = join(src, "themes", file.name);
+  if (existsSync(join(folder, "assets")))
+    cpSync(join(folder, "assets"), join(dist, "themes", file.name), { recursive: true });
+  // A theme with pictures has a script that draws them in its colours. It is not in the package.
+  if (!existsSync(join(folder, "pictures.mjs"))) continue;
+  const { pictures } = await import(pathToFileURL(join(folder, "pictures.mjs")).href);
   for (const [name, content] of Object.entries(pictures(file)))
     writeFileSync(join(dist, "themes", file.name, `${name}.svg`), content);
 }

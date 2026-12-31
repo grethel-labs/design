@@ -191,27 +191,29 @@ The most important one. Use `gl-card-main` **at most once on a page**; a theme m
 
 On a phone each row becomes a card, and every cell shows the name of its column from `data-label`. The first cell of a row is its heading.
 
+**Keep the roles.** They look needless on a `<table>`, but some browsers stop telling screen readers that it is one once its rows are laid out as cards.
+
 <!-- example: table/plain -->
 
 ```html
-<table class="gl-table">
-  <thead>
-    <tr>
-      <th scope="col">App</th>
-      <th scope="col">State</th>
-      <th scope="col" class="gl-number">Memory</th>
+<table class="gl-table" role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th role="columnheader" scope="col">App</th>
+      <th role="columnheader" scope="col">State</th>
+      <th role="columnheader" scope="col" class="gl-number">Memory</th>
     </tr>
   </thead>
-  <tbody>
-    <tr>
-      <th scope="row">Photos</th>
-      <td data-label="State"><span class="gl-state gl-state-ok">running</span></td>
-      <td data-label="Memory" class="gl-number">1,240 MB</td>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th role="rowheader" scope="row">Photos</th>
+      <td role="cell" data-label="State"><span class="gl-state gl-state-ok">running</span></td>
+      <td role="cell" data-label="Memory" class="gl-number">1,240 MB</td>
     </tr>
-    <tr>
-      <th scope="row">Wiki</th>
-      <td data-label="State"><span class="gl-state gl-state-bad">stopped</span></td>
-      <td data-label="Memory" class="gl-number">0 MB</td>
+    <tr role="row">
+      <th role="rowheader" scope="row">Wiki</th>
+      <td role="cell" data-label="State"><span class="gl-state gl-state-bad">stopped</span></td>
+      <td role="cell" data-label="Memory" class="gl-number">0 MB</td>
     </tr>
   </tbody>
 </table>

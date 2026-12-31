@@ -107,32 +107,40 @@ const card: Record<string, ReactElement> = {
 
 const table: Record<string, ReactElement> = {
   "table/plain": (
-    <table className="gl-table">
-      <thead>
-        <tr>
-          <th scope="col">App</th>
-          <th scope="col">State</th>
-          <th scope="col" className="gl-number">
+    <table className="gl-table" role="table">
+      <thead role="rowgroup">
+        <tr role="row">
+          <th role="columnheader" scope="col">
+            App
+          </th>
+          <th role="columnheader" scope="col">
+            State
+          </th>
+          <th role="columnheader" scope="col" className="gl-number">
             Memory
           </th>
         </tr>
       </thead>
-      <tbody>
-        <tr>
-          <th scope="row">Photos</th>
-          <td data-label="State">
+      <tbody role="rowgroup">
+        <tr role="row">
+          <th role="rowheader" scope="row">
+            Photos
+          </th>
+          <td role="cell" data-label="State">
             <span className="gl-state gl-state-ok">running</span>
           </td>
-          <td data-label="Memory" className="gl-number">
+          <td role="cell" data-label="Memory" className="gl-number">
             1,240 MB
           </td>
         </tr>
-        <tr>
-          <th scope="row">Wiki</th>
-          <td data-label="State">
+        <tr role="row">
+          <th role="rowheader" scope="row">
+            Wiki
+          </th>
+          <td role="cell" data-label="State">
             <span className="gl-state gl-state-bad">stopped</span>
           </td>
-          <td data-label="Memory" className="gl-number">
+          <td role="cell" data-label="Memory" className="gl-number">
             0 MB
           </td>
         </tr>
