@@ -121,10 +121,7 @@ test("a change that only asks opens a question, or is refused where nobody shows
   expect(await asked).toEqual({ ok: true });
   expect(await page.evaluate(() => app.ran)).toEqual([["press", null]]);
   await expect(page.locator("#question")).toHaveCount(0);
-  await page.evaluate(() => {
-    app.set({ asking: false });
-    return window.page!.ready();
-  });
+  await page.evaluate(() => app.set({ asking: false }));
   expect(await invoke(page, "test", "press")).toBe("Nobody can be asked here.");
 });
 

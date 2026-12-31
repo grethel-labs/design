@@ -2,6 +2,7 @@
 // An app for actions.test.ts: what its elements offer, also by mistake.
 import "@grethel-labs/design/elements.css";
 import { useState } from "react";
+import { flushSync } from "react-dom";
 import { createRoot } from "react-dom/client";
 import {
   Page,
@@ -158,7 +159,9 @@ const erase = { calls: /^DELETE /g, reason: "Only you can erase a disk." };
 const strict: Rules = { person: [erase] };
 function App() {
   const [{ rules, asking }, set] = useState({ rules: strict as Rules | undefined, asking: true });
-  Object.assign(window, { app: { set, approve, ran, erase, act, pageData } });
+  const change = (state: { rules?: Rules; asking: boolean }) =>
+    flushSync(() => set({ rules: undefined, ...state }));
+  Object.assign(window, { app: { set: change, approve, ran, erase, act, pageData } });
   return (
     <Page exposed name="App" rules={rules}>
       <main>
