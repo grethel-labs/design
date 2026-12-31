@@ -34,6 +34,11 @@
     transition: none !important;
   }
 }
+[data-gl-paused] :is([class^="gl-"], [class*=" gl-"]),
+[data-gl-paused] :is([class^="gl-"], [class*=" gl-"])::before,
+[data-gl-paused] :is([class^="gl-"], [class*=" gl-"])::after {
+  animation-play-state: paused !important;
+}
 @media print {
   :is([data-gl-theme], [data-gl-theme] [data-gl-scheme]) {
     --gl-light: initial !important;

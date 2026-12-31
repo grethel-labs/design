@@ -4,12 +4,13 @@ import "@grethel-labs/design/themes/knot.css";
 import "@grethel-labs/design/themes/sketch.css";
 import { StrictMode, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { Button, Design, type Scheme } from "@grethel-labs/design/elements";
+import { Button, Design, Page, type Scheme } from "@grethel-labs/design/elements";
 import { knot } from "@grethel-labs/design/themes/knot";
 import { paint } from "@grethel-labs/design/paint";
 import { plain } from "@grethel-labs/design/themes/plain";
 import { sketch } from "@grethel-labs/design/themes/sketch";
 import { groups } from "./examples.tsx";
+import { Marks } from "./Marks.tsx";
 
 const THEMES = [plain, sketch, knot];
 const SCHEMES: readonly Scheme[] = ["auto", "light", "dark"];
@@ -17,7 +18,7 @@ const SCHEMES: readonly Scheme[] = ["auto", "light", "dark"];
 function All({ place }: { place: string }) {
   const id = (name: string) => `${place}-${name}`;
   const open = () => (document.getElementById(id("sure")) as HTMLDialogElement).showModal();
-  return Object.entries(groups(id)).map(([title, examples]) => (
+  const examples = Object.entries(groups(id)).map(([title, examples]) => (
     <section key={title} className={title === "Button" || title === "State" ? "row" : "stack"}>
       <h2>{title}</h2>
       {title === "Dialog" && <Button onPress={open}>Open the dialog</Button>}
@@ -28,6 +29,7 @@ function All({ place }: { place: string }) {
       ))}
     </section>
   ));
+  return [...examples, <Marks key="marks" place={place} />];
 }
 
 function Choice<T extends string>(props: {
@@ -85,6 +87,8 @@ function Gallery() {
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <Gallery />
+    <Page name="Gallery">
+      <Gallery />
+    </Page>
   </StrictMode>,
 );

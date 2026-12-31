@@ -1,18 +1,24 @@
 // Finds the places elements leave for a theme, and lets the theme of their area fill them. React
-// and plain HTML leave the same places: <span class="gl-frame" data-gl-frame="box">.
+// and plain HTML leave the same places: <span class="gl-frame" data-gl-frame="box">, and for a mark
+// <span class="gl-mark" data-gl-mark="problem" data-gl-shape="box">.
 import {
   CONTRACT,
   type FrameShape,
+  type MarkKind,
+  type MarkShape,
+  type Painters,
   type Size,
   type Stroke,
   type Theme,
 } from "../contract/theme.ts";
-import { drop, hang, places, redraw } from "./easel.ts";
+import { drop, hang, places, redraw, type Budget } from "./easel.ts";
 import { checked } from "./strokes.ts";
 
 export type Root = Document | ShadowRoot;
 
-const PLACE = "[data-gl-frame]";
+const PLACE = "[data-gl-frame], [data-gl-mark]";
+const FRAMES: Budget = { limit: 400, used: 0 };
+const MARKS: Budget = { limit: 50, used: 0 };
 const AREA = "data-gl-theme";
 /** Themes that draw, by name, with how many asked for each. */
 const themes = new Map<string, { theme: Theme; asked: number }>();
@@ -69,10 +75,10 @@ function watch(root: Root) {
     subtree: true,
     childList: true,
     attributes: true,
-    attributeFilter: [AREA, "data-gl-frame"],
+    attributeFilter: [AREA, "data-gl-frame", "data-gl-mark"],
   });
   roots.set(root, { asked: 1, watcher });
-  for (const place of root.querySelectorAll<HTMLElement>(PLACE)) hang(place, strokesOf(place));
+  for (const place of root.querySelectorAll<HTMLElement>(PLACE)) begin(place);
 }
 
 function unwatch(root: Root) {
@@ -96,7 +102,7 @@ function changed(records: MutationRecord[]) {
     for (const node of addedNodes)
       for (const place of within(node)) {
         if (!place.isConnected) continue;
-        hang(place, strokesOf(place));
+        begin(place);
         redraw(place);
       }
   }
@@ -117,19 +123,27 @@ function seedOf(text: string): number {
   return hash >>> 0;
 }
 
-const strokesOf =
-  (place: HTMLElement) =>
-  (size: Size): readonly Stroke[] => {
+/** What `painters` draw in a place; nothing when they have no painter for it. */
+function ask(painters: Painters, place: HTMLElement, size: Size): unknown {
+  const { glFrame, glMark, glShape, glSeed } = place.dataset;
+  const host = place.parentElement;
+  const shape = glFrame ?? glShape ?? "box";
+  // The id decides the hand, so two neighbours do not look like copies.
+  const seed = seedOf(glSeed || host?.dataset.el || host?.id || shape);
+  if (glMark) return painters.mark?.(glMark as MarkKind, shape as MarkShape, size, seed) ?? [];
+  return painters.frame?.(shape as FrameShape, size, seed) ?? [];
+}
+
+function begin(place: HTMLElement) {
+  hang(place, place.dataset.glMark ? MARKS : FRAMES, (size): readonly Stroke[] => {
     const theme = themes.get(themeOf(place))?.theme;
-    if (!theme?.painters?.frame) return [];
-    const shape = place.dataset.glFrame as FrameShape;
+    if (!theme?.painters) return [];
     try {
-      // The id decides the hand, so two neighbours do not look like copies.
-      const seed = seedOf(place.parentElement?.id || shape);
-      return checked(theme.painters.frame(shape, size, seed));
+      return checked(ask(theme.painters, place, size));
     } catch (error) {
       if (!failed.has(theme)) console.error(`The theme "${theme.name}" could not draw.`, error);
       failed.add(theme);
       return [];
     }
-  };
+  });
+}

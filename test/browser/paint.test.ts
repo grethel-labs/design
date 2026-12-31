@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { extname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { expect, test, type Page } from "@playwright/test";
-import { build, type Rollup } from "vite";
+import { bundled } from "../bundle.mjs";
 
 const root = new URL("../../", import.meta.url);
 const TYPES: Record<string, string> = {
@@ -259,16 +259,10 @@ test("it draws in a shadow root", async ({ page }) => {
 test("React takes over a page that is already drawn", async ({ page }) => {
   const input = fileURLToPath(new URL("test/fixtures/hydrate.js", root));
   // The development build of React, because only that one complains.
-  const { output } = (await build({
-    configFile: false,
-    mode: "development",
-    logLevel: "silent",
-    define: { "process.env.NODE_ENV": '"development"' },
-    build: { write: false, minify: false, rollupOptions: { input } },
-  })) as Rollup.RollupOutput;
+  const { code } = await bundled(input, { mode: "development" });
   await open(page, "");
   await page.route("**/app.js", (route) =>
-    route.fulfill({ contentType: "text/javascript", body: output[0].code }),
+    route.fulfill({ contentType: "text/javascript", body: code }),
   );
   await page.addScriptTag({ url: "/app.js", type: "module" });
   await expect(page.locator("body")).toHaveAttribute("data-same", "true");

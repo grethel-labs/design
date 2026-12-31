@@ -1,0 +1,622 @@
+{
+  "start": {
+    "result": null,
+    "twice": [],
+    "voice": "",
+    "order": "page form form/label form/bare form/around form/titled form/save form/on form/token form/pass guests more/deep",
+    "gone": [],
+    "come": [
+      "{\"id\":\"page\",\"parent\":null,\"kind\":\"page\",\"name\":\"Parity\",\"marks\":[],\"actions\":[]}",
+      "{\"id\":\"form\",\"parent\":\"page\",\"kind\":\"section\",\"name\":\"Form\",\"marks\":[],\"actions\":[],\"state\":\"ok\"}",
+      "{\"id\":\"form/label\",\"parent\":\"form\",\"kind\":\"text\",\"name\":\"Label\",\"marks\":[],\"actions\":[],\"value\":\"one\"}",
+      "{\"id\":\"form/bare\",\"parent\":\"form\",\"kind\":\"field\",\"name\":\"Bare\",\"marks\":[],\"actions\":[],\"value\":\"x\"}",
+      "{\"id\":\"form/around\",\"parent\":\"form\",\"kind\":\"field\",\"name\":\"Around\",\"marks\":[],\"actions\":[]}",
+      "{\"id\":\"form/titled\",\"parent\":\"form\",\"kind\":\"text\",\"name\":\"Titled\",\"marks\":[],\"actions\":[],\"value\":\"one\"}",
+      "{\"id\":\"form/save\",\"parent\":\"form\",\"kind\":\"button\",\"name\":\"Save\",\"marks\":[],\"actions\":[{\"name\":\"press\",\"effect\":\"change\"},{\"name\":\"look\",\"effect\":\"look\"}]}",
+      "{\"id\":\"form/on\",\"parent\":\"form\",\"kind\":\"switch\",\"name\":\"On\",\"marks\":[],\"actions\":[],\"value\":\"on\"}",
+      "{\"id\":\"form/token\",\"parent\":\"form\",\"kind\":\"secret\",\"name\":\"Token\",\"marks\":[],\"actions\":[]}",
+      "{\"id\":\"form/pass\",\"parent\":\"form\",\"kind\":\"password\",\"name\":\"Pass\",\"marks\":[],\"actions\":[]}",
+      "{\"id\":\"guests\",\"parent\":\"page\",\"kind\":\"list\",\"name\":\"Guests\",\"marks\":[],\"actions\":[],\"more\":70}",
+      "{\"id\":\"guests/0\",\"parent\":\"guests\",\"kind\":\"row\",\"name\":\"Guest 0\",\"marks\":[],\"actions\":[]}",
+      "{\"id\":\"guests/1\",\"parent\":\"guests\",\"kind\":\"row\",\"name\":\"Guest 1\",\"marks\":[],\"actions\":[],\"value\":\"drawn\"}",
+      "{\"id\":\"guests/2\",\"parent\":\"guests\",\"kind\":\"row\",\"name\":\"Guest 2\",\"marks\":[],\"actions\":[]}",
+      "{\"id\":\"guests/3\",\"parent\":\"guests\",\"kind\":\"row\",\"name\":\"Guest 3\",\"marks\":[],\"actions\":[]}",
+      "{\"id\":\"guests/4\",\"parent\":\"guests\",\"kind\":\"row\",\"name\":\"Guest 4\",\"marks\":[],\"actions\":[]}",
+      "{\"id\":\"guests/5\",\"parent\":\"guests\",\"kind\":\"row\",\"name\":\"Guest 5\",\"marks\":[],\"actions\":[]}",
+      "{\"id\":\"guests/6\",\"parent\":\"guests\",\"kind\":\"row\",\"name\":\"Guest 6\",\"marks\":[],\"actions\":[]}",
+      "{\"id\":\"guests/7\",\"parent\":\"guests\",\"kind\":\"row\",\"name\":\"Guest 7\",\"marks\":[],\"actions\":[]}",
+      "{\"id\":\"guests/8\",\"parent\":\"guests\",\"kind\":\"row\",\"name\":\"Guest 8\",\"marks\":[],\"actions\":[]}",
+      "{\"id\":\"guests/9\",\"parent\":\"guests\",\"kind\":\"row\",\"name\":\"Guest 9\",\"marks\":[],\"actions\":[]}",
+      "{\"id\":\"guests/10\",\"parent\":\"guests\",\"kind\":\"row\",\"name\":\"Guest 10\",\"marks\":[],\"actions\":[]}",
+      "{\"id\":\"guests/11\",\"parent\":\"guests\",\"kind\":\"row\",\"name\":\"Guest 11\",\"marks\":[],\"actions\":[]}",
+      "{\"id\":\"guests/12\",\"parent\":\"guests\",\"kind\":\"row\",\"name\":\"Guest 12\",\"marks\":[],\"actions\":[]}",
+      "{\"id\":\"guests/13\",\"parent\":\"guests\",\"kind\":\"row\",\"name\":\"Guest 13\",\"marks\":[],\"actions\":[]}",
+      "{\"id\":\"guests/14\",\"parent\":\"guests\",\"kind\":\"row\",\"name\":\"Guest 14\",\"marks\":[],\"actions\":[]}",
+      "{\"id\":\"guests/15\",\"parent\":\"guests\",\"kind\":\"row\",\"name\":\"Guest 15\",\"marks\":[],\"actions\":[]}",
+      "{\"id\":\"guests/16\",\"parent\":\"guests\",\"kind\":\"row\",\"name\":\"Guest 16\",\"marks\":[],\"actions\":[]}",
+      "{\"id\":\"guests/17\",\"parent\":\"guests\",\"kind\":\"row\",\"name\":\"Guest 17\",\"marks\":[],\"actions\":[]}",
+      "{\"id\":\"guests/18\",\"parent\":\"guests\",\"kind\":\"row\",\"name\":\"Guest 18\",\"marks\":[],\"actions\":[]}",
+      "{\"id\":\"guests/19\",\"parent\":\"guests\",\"kind\":\"row\",\"name\":\"Guest 19\",\"marks\":[],\"actions\":[]}",
+      "{\"id\":\"guests/20\",\"parent\":\"guests\",\"kind\":\"row\",\"name\":\"Guest 20\",\"marks\":[],\"actions\":[]}",
+      "{\"id\":\"guests/21\",\"parent\":\"guests\",\"kind\":\"row\",\"name\":\"Guest 21\",\"marks\":[],\"actions\":[]}",
+      "{\"id\":\"guests/22\",\"parent\":\"guests\",\"kind\":\"row\",\"name\":\"Guest 22\",\"marks\":[],\"actions\":[]}",
+      "{\"id\":\"guests/23\",\"parent\":\"guests\",\"kind\":\"row\",\"name\":\"Guest 23\",\"marks\":[],\"actions\":[]}",
+      "{\"id\":\"guests/24\",\"parent\":\"guests\",\"kind\":\"row\",\"name\":\"Guest 24\",\"marks\":[],\"actions\":[]}",
+      "{\"id\":\"guests/25\",\"parent\":\"guests\",\"kind\":\"row\",\"name\":\"Guest 25\",\"marks\":[],\"actions\":[]}",
+      "{\"id\":\"guests/26\",\"parent\":\"guests\",\"kind\":\"row\",\"name\":\"Guest 26\",\"marks\":[],\"actions\":[]}",
+      "{\"id\":\"guests/27\",\"parent\":\"guests\",\"kind\":\"row\",\"name\":\"Guest 27\",\"marks\":[],\"actions\":[]}",
+      "{\"id\":\"guests/28\",\"parent\":\"guests\",\"kind\":\"row\",\"name\":\"Guest 28\",\"marks\":[],\"actions\":[]}",
+      "{\"id\":\"guests/29\",\"parent\":\"guests\",\"kind\":\"row\",\"name\":\"Guest 29\",\"marks\":[],\"actions\":[]}",
+      "{\"id\":\"guests/30\",\"parent\":\"guests\",\"kind\":\"row\",\"name\":\"Guest 30\",\"marks\":[],\"actions\":[]}",
+      "{\"id\":\"guests/31\",\"parent\":\"guests\",\"kind\":\"row\",\"name\":\"Guest 31\",\"marks\":[],\"actions\":[]}",
+      "{\"id\":\"guests/32\",\"parent\":\"guests\",\"kind\":\"row\",\"name\":\"Guest 32\",\"marks\":[],\"actions\":[]}",
+      "{\"id\":\"guests/33\",\"parent\":\"guests\",\"kind\":\"row\",\"name\":\"Guest 33\",\"marks\":[],\"actions\":[]}",
+      "{\"id\":\"guests/34\",\"parent\":\"guests\",\"kind\":\"row\",\"name\":\"Guest 34\",\"marks\":[],\"actions\":[]}",
+      "{\"id\":\"guests/35\",\"parent\":\"guests\",\"kind\":\"row\",\"name\":\"Guest 35\",\"marks\":[],\"actions\":[]}",
+      "{\"id\":\"guests/36\",\"parent\":\"guests\",\"kind\":\"row\",\"name\":\"Guest 36\",\"marks\":[],\"actions\":[]}",
+      "{\"id\":\"guests/37\",\"parent\":\"guests\",\"kind\":\"row\",\"name\":\"Guest 37\",\"marks\":[],\"actions\":[]}",
+      "{\"id\":\"guests/38\",\"parent\":\"guests\",\"kind\":\"row\",\"name\":\"Guest 38\",\"marks\":[],\"actions\":[]}",
+      "{\"id\":\"guests/39\",\"parent\":\"guests\",\"kind\":\"row\",\"name\":\"Guest 39\",\"marks\":[],\"actions\":[]}",
+      "{\"id\":\"guests/40\",\"parent\":\"guests\",\"kind\":\"row\",\"name\":\"Guest 40\",\"marks\":[],\"actions\":[]}",
+      "{\"id\":\"guests/41\",\"parent\":\"guests\",\"kind\":\"row\",\"name\":\"Guest 41\",\"marks\":[],\"actions\":[]}",
+      "{\"id\":\"guests/42\",\"parent\":\"guests\",\"kind\":\"row\",\"name\":\"Guest 42\",\"marks\":[],\"actions\":[]}",
+      "{\"id\":\"guests/43\",\"parent\":\"guests\",\"kind\":\"row\",\"name\":\"Guest 43\",\"marks\":[],\"actions\":[]}",
+      "{\"id\":\"guests/44\",\"parent\":\"guests\",\"kind\":\"row\",\"name\":\"Guest 44\",\"marks\":[],\"actions\":[]}",
+      "{\"id\":\"guests/45\",\"parent\":\"guests\",\"kind\":\"row\",\"name\":\"Guest 45\",\"marks\":[],\"actions\":[]}",
+      "{\"id\":\"guests/46\",\"parent\":\"guests\",\"kind\":\"row\",\"name\":\"Guest 46\",\"marks\":[],\"actions\":[]}",
+      "{\"id\":\"guests/47\",\"parent\":\"guests\",\"kind\":\"row\",\"name\":\"Guest 47\",\"marks\":[],\"actions\":[]}",
+      "{\"id\":\"guests/48\",\"parent\":\"guests\",\"kind\":\"row\",\"name\":\"Guest 48\",\"marks\":[],\"actions\":[]}",
+      "{\"id\":\"guests/49\",\"parent\":\"guests\",\"kind\":\"row\",\"name\":\"Guest 49\",\"marks\":[],\"actions\":[]}",
+      "{\"id\":\"more/deep\",\"parent\":\"page\",\"kind\":\"node\",\"name\":\"Deep\",\"marks\":[],\"actions\":[]}",
+      "form · section · box ·  ·  ·  · ",
+      "form/label · text · box ·  ·  ·  · ",
+      "form/bare · field · box ·  ·  ·  · ",
+      "form/around · field · box ·  ·  · help · ",
+      "form/titled · text · box ·  · Its own ·  · ",
+      "form/save · button · box ·  ·  ·  · ",
+      "form/on · switch · pill ·  ·  ·  · ",
+      "form/token · secret · box ·  ·  ·  · ",
+      "form/pass · password · box ·  ·  ·  · ",
+      "guests · list · box ·  ·  ·  · ",
+      "guests/1 · row · row ·  ·  ·  · ",
+      "guests/70 · row · row ·  ·  ·  · ",
+      "more/deep · node · circle ·  ·  ·  · "
+    ]
+  },
+  "under a list, from row 100": {
+    "result": [
+      {
+        "id": "guests",
+        "parent": "page",
+        "kind": "list",
+        "name": "Guests",
+        "marks": [],
+        "actions": []
+      },
+      {
+        "id": "guests/100",
+        "parent": "guests",
+        "kind": "row",
+        "name": "Guest 100",
+        "marks": [],
+        "actions": []
+      },
+      {
+        "id": "guests/101",
+        "parent": "guests",
+        "kind": "row",
+        "name": "Guest 101",
+        "marks": [],
+        "actions": []
+      },
+      {
+        "id": "guests/102",
+        "parent": "guests",
+        "kind": "row",
+        "name": "Guest 102",
+        "marks": [],
+        "actions": []
+      },
+      {
+        "id": "guests/103",
+        "parent": "guests",
+        "kind": "row",
+        "name": "Guest 103",
+        "marks": [],
+        "actions": []
+      },
+      {
+        "id": "guests/104",
+        "parent": "guests",
+        "kind": "row",
+        "name": "Guest 104",
+        "marks": [],
+        "actions": []
+      },
+      {
+        "id": "guests/105",
+        "parent": "guests",
+        "kind": "row",
+        "name": "Guest 105",
+        "marks": [],
+        "actions": []
+      },
+      {
+        "id": "guests/106",
+        "parent": "guests",
+        "kind": "row",
+        "name": "Guest 106",
+        "marks": [],
+        "actions": []
+      },
+      {
+        "id": "guests/107",
+        "parent": "guests",
+        "kind": "row",
+        "name": "Guest 107",
+        "marks": [],
+        "actions": []
+      },
+      {
+        "id": "guests/108",
+        "parent": "guests",
+        "kind": "row",
+        "name": "Guest 108",
+        "marks": [],
+        "actions": []
+      },
+      {
+        "id": "guests/109",
+        "parent": "guests",
+        "kind": "row",
+        "name": "Guest 109",
+        "marks": [],
+        "actions": []
+      },
+      {
+        "id": "guests/110",
+        "parent": "guests",
+        "kind": "row",
+        "name": "Guest 110",
+        "marks": [],
+        "actions": []
+      },
+      {
+        "id": "guests/111",
+        "parent": "guests",
+        "kind": "row",
+        "name": "Guest 111",
+        "marks": [],
+        "actions": []
+      },
+      {
+        "id": "guests/112",
+        "parent": "guests",
+        "kind": "row",
+        "name": "Guest 112",
+        "marks": [],
+        "actions": []
+      },
+      {
+        "id": "guests/113",
+        "parent": "guests",
+        "kind": "row",
+        "name": "Guest 113",
+        "marks": [],
+        "actions": []
+      },
+      {
+        "id": "guests/114",
+        "parent": "guests",
+        "kind": "row",
+        "name": "Guest 114",
+        "marks": [],
+        "actions": []
+      },
+      {
+        "id": "guests/115",
+        "parent": "guests",
+        "kind": "row",
+        "name": "Guest 115",
+        "marks": [],
+        "actions": []
+      },
+      {
+        "id": "guests/116",
+        "parent": "guests",
+        "kind": "row",
+        "name": "Guest 116",
+        "marks": [],
+        "actions": []
+      },
+      {
+        "id": "guests/117",
+        "parent": "guests",
+        "kind": "row",
+        "name": "Guest 117",
+        "marks": [],
+        "actions": []
+      },
+      {
+        "id": "guests/118",
+        "parent": "guests",
+        "kind": "row",
+        "name": "Guest 118",
+        "marks": [],
+        "actions": []
+      },
+      {
+        "id": "guests/119",
+        "parent": "guests",
+        "kind": "row",
+        "name": "Guest 119",
+        "marks": [],
+        "actions": []
+      }
+    ],
+    "twice": [],
+    "voice": "",
+    "order": "page form form/label form/bare form/around form/titled form/save form/on form/token form/pass guests more/deep",
+    "gone": [],
+    "come": []
+  },
+  "tree": {
+    "result": [
+      {
+        "id": "page",
+        "children": [
+          {
+            "id": "form",
+            "children": [
+              { "id": "form/label", "children": [] },
+              { "id": "form/bare", "children": [] },
+              { "id": "form/around", "children": [] },
+              { "id": "form/titled", "children": [] },
+              { "id": "form/save", "children": [] },
+              { "id": "form/on", "children": [] },
+              { "id": "form/token", "children": [] },
+              { "id": "form/pass", "children": [] }
+            ]
+          },
+          {
+            "id": "guests",
+            "children": [
+              { "id": "guests/0", "children": [] },
+              { "id": "guests/1", "children": [] },
+              { "id": "guests/2", "children": [] },
+              { "id": "guests/3", "children": [] },
+              { "id": "guests/4", "children": [] },
+              { "id": "guests/5", "children": [] },
+              { "id": "guests/6", "children": [] },
+              { "id": "guests/7", "children": [] },
+              { "id": "guests/8", "children": [] },
+              { "id": "guests/9", "children": [] },
+              { "id": "guests/10", "children": [] },
+              { "id": "guests/11", "children": [] },
+              { "id": "guests/12", "children": [] },
+              { "id": "guests/13", "children": [] },
+              { "id": "guests/14", "children": [] },
+              { "id": "guests/15", "children": [] },
+              { "id": "guests/16", "children": [] },
+              { "id": "guests/17", "children": [] },
+              { "id": "guests/18", "children": [] },
+              { "id": "guests/19", "children": [] },
+              { "id": "guests/20", "children": [] },
+              { "id": "guests/21", "children": [] },
+              { "id": "guests/22", "children": [] },
+              { "id": "guests/23", "children": [] },
+              { "id": "guests/24", "children": [] },
+              { "id": "guests/25", "children": [] },
+              { "id": "guests/26", "children": [] },
+              { "id": "guests/27", "children": [] },
+              { "id": "guests/28", "children": [] },
+              { "id": "guests/29", "children": [] },
+              { "id": "guests/30", "children": [] },
+              { "id": "guests/31", "children": [] },
+              { "id": "guests/32", "children": [] },
+              { "id": "guests/33", "children": [] },
+              { "id": "guests/34", "children": [] },
+              { "id": "guests/35", "children": [] },
+              { "id": "guests/36", "children": [] },
+              { "id": "guests/37", "children": [] },
+              { "id": "guests/38", "children": [] },
+              { "id": "guests/39", "children": [] },
+              { "id": "guests/40", "children": [] },
+              { "id": "guests/41", "children": [] },
+              { "id": "guests/42", "children": [] },
+              { "id": "guests/43", "children": [] },
+              { "id": "guests/44", "children": [] },
+              { "id": "guests/45", "children": [] },
+              { "id": "guests/46", "children": [] },
+              { "id": "guests/47", "children": [] },
+              { "id": "guests/48", "children": [] },
+              { "id": "guests/49", "children": [] }
+            ]
+          },
+          { "id": "more/deep", "children": [] }
+        ]
+      },
+      {
+        "id": "form",
+        "children": [
+          { "id": "form/label", "children": [] },
+          { "id": "form/bare", "children": [] },
+          { "id": "form/around", "children": [] },
+          { "id": "form/titled", "children": [] },
+          { "id": "form/save", "children": [] },
+          { "id": "form/on", "children": [] },
+          { "id": "form/token", "children": [] },
+          { "id": "form/pass", "children": [] }
+        ]
+      },
+      null
+    ],
+    "twice": [],
+    "voice": "",
+    "order": "page form form/label form/bare form/around form/titled form/save form/on form/token form/pass guests more/deep",
+    "gone": [],
+    "come": []
+  },
+  "find": {
+    "result": [
+      {
+        "id": "form/label",
+        "parent": "form",
+        "kind": "text",
+        "name": "Label",
+        "marks": [],
+        "actions": [],
+        "value": "one"
+      },
+      {
+        "id": "guests/99",
+        "parent": "guests",
+        "kind": "row",
+        "name": "Guest 99",
+        "marks": [],
+        "actions": []
+      },
+      null,
+      {
+        "id": "form/token",
+        "parent": "form",
+        "kind": "secret",
+        "name": "Token",
+        "marks": [],
+        "actions": []
+      },
+      null
+    ],
+    "twice": [],
+    "voice": "",
+    "order": "page form form/label form/bare form/around form/titled form/save form/on form/token form/pass guests more/deep",
+    "gone": [],
+    "come": []
+  },
+  "something enters between and the text changes": {
+    "result": null,
+    "twice": [],
+    "voice": "",
+    "order": "page form form/label form/extra form/bare form/around form/titled form/save form/on form/token form/pass guests more/deep",
+    "gone": [
+      "{\"id\":\"form/label\",\"parent\":\"form\",\"kind\":\"text\",\"name\":\"Label\",\"marks\":[],\"actions\":[],\"value\":\"one\"}",
+      "{\"id\":\"form/titled\",\"parent\":\"form\",\"kind\":\"text\",\"name\":\"Titled\",\"marks\":[],\"actions\":[],\"value\":\"one\"}",
+      "{\"id\":\"form/save\",\"parent\":\"form\",\"kind\":\"button\",\"name\":\"Save\",\"marks\":[],\"actions\":[{\"name\":\"press\",\"effect\":\"change\"},{\"name\":\"look\",\"effect\":\"look\"}]}"
+    ],
+    "come": [
+      "{\"id\":\"form/label\",\"parent\":\"form\",\"kind\":\"text\",\"name\":\"Label\",\"marks\":[],\"actions\":[],\"value\":\"two\"}",
+      "{\"id\":\"form/extra\",\"parent\":\"form\",\"kind\":\"fact\",\"name\":\"Extra\",\"marks\":[],\"actions\":[]}",
+      "{\"id\":\"form/titled\",\"parent\":\"form\",\"kind\":\"text\",\"name\":\"Titled\",\"marks\":[],\"actions\":[],\"value\":\"two\"}",
+      "{\"id\":\"form/save\",\"parent\":\"form\",\"kind\":\"button\",\"name\":\"Save\",\"marks\":[],\"actions\":[{\"name\":\"press\",\"effect\":\"change\"},{\"name\":\"look\",\"effect\":\"look\"}],\"state\":\"busy\"}",
+      "form/extra · fact · pill ·  ·  ·  · "
+    ]
+  },
+  "marks of every kind": {
+    "result": [true, true, true, true, true, true, true, true, false, false, false],
+    "twice": [],
+    "voice": "Label: Look here. Bare: Missing On: New Guest 1: Backed up. Guest 99: Important",
+    "order": "page form form/label form/extra form/bare form/around form/titled form/save form/on form/token form/pass guests more/deep",
+    "gone": [
+      "{\"id\":\"form/label\",\"parent\":\"form\",\"kind\":\"text\",\"name\":\"Label\",\"marks\":[],\"actions\":[],\"value\":\"two\"}",
+      "{\"id\":\"form/bare\",\"parent\":\"form\",\"kind\":\"field\",\"name\":\"Bare\",\"marks\":[],\"actions\":[],\"value\":\"x\"}",
+      "{\"id\":\"form/around\",\"parent\":\"form\",\"kind\":\"field\",\"name\":\"Around\",\"marks\":[],\"actions\":[]}",
+      "{\"id\":\"form/titled\",\"parent\":\"form\",\"kind\":\"text\",\"name\":\"Titled\",\"marks\":[],\"actions\":[],\"value\":\"two\"}",
+      "{\"id\":\"form/on\",\"parent\":\"form\",\"kind\":\"switch\",\"name\":\"On\",\"marks\":[],\"actions\":[],\"value\":\"on\"}",
+      "{\"id\":\"form/token\",\"parent\":\"form\",\"kind\":\"secret\",\"name\":\"Token\",\"marks\":[],\"actions\":[]}",
+      "{\"id\":\"guests/1\",\"parent\":\"guests\",\"kind\":\"row\",\"name\":\"Guest 1\",\"marks\":[],\"actions\":[],\"value\":\"drawn\"}",
+      "form/label · text · box ·  ·  ·  · ",
+      "form/bare · field · box ·  ·  ·  · ",
+      "form/around · field · box ·  ·  · help · ",
+      "form/titled · text · box ·  · Its own ·  · ",
+      "form/on · switch · pill ·  ·  ·  · ",
+      "form/token · secret · box ·  ·  ·  · ",
+      "guests/1 · row · row ·  ·  ·  · "
+    ],
+    "come": [
+      "{\"id\":\"form/label\",\"parent\":\"form\",\"kind\":\"text\",\"name\":\"Label\",\"marks\":[\"important\"],\"actions\":[],\"value\":\"two\"}",
+      "{\"id\":\"form/bare\",\"parent\":\"form\",\"kind\":\"field\",\"name\":\"Bare\",\"marks\":[\"missing\"],\"actions\":[],\"value\":\"x\"}",
+      "{\"id\":\"form/around\",\"parent\":\"form\",\"kind\":\"field\",\"name\":\"Around\",\"marks\":[\"problem\"],\"actions\":[]}",
+      "{\"id\":\"form/titled\",\"parent\":\"form\",\"kind\":\"text\",\"name\":\"Titled\",\"marks\":[\"edited\"],\"actions\":[],\"value\":\"two\"}",
+      "{\"id\":\"form/on\",\"parent\":\"form\",\"kind\":\"switch\",\"name\":\"On\",\"marks\":[\"new\"],\"actions\":[],\"value\":\"on\"}",
+      "{\"id\":\"form/token\",\"parent\":\"form\",\"kind\":\"secret\",\"name\":\"Token\",\"marks\":[\"missing\"],\"actions\":[]}",
+      "{\"id\":\"guests/1\",\"parent\":\"guests\",\"kind\":\"row\",\"name\":\"Guest 1\",\"marks\":[\"done\"],\"actions\":[],\"value\":\"drawn\"}",
+      "form/label · text · box · important · Important: Look here. · Important: Look here. · DIV first:true",
+      "form/bare · field · box · missing · Missing · Missing · ",
+      "form/around · field · box · problem · Problem: Too long. · help|Problem: Too long. · SPAN first:true",
+      "form/titled · text · box · edited · Its own · Edited · P first:true",
+      "form/on · switch · pill · new · New · New · DIV first:true",
+      "form/token · secret · box · missing · Missing: Type it. · Missing: Type it. · DIV first:true",
+      "guests/1 · row · row · done · Done: Backed up. · Done: Backed up. · TD first:true"
+    ]
+  },
+  "a stronger mark covers a weaker one": {
+    "result": true,
+    "twice": [],
+    "voice": "Label: Look here. Bare: Missing On: New Guest 1: Backed up. Guest 99: Important",
+    "order": "page form form/label form/extra form/bare form/around form/titled form/save form/on form/token form/pass guests more/deep",
+    "gone": [
+      "{\"id\":\"form/label\",\"parent\":\"form\",\"kind\":\"text\",\"name\":\"Label\",\"marks\":[\"important\"],\"actions\":[],\"value\":\"two\"}",
+      "form/label · text · box · important · Important: Look here. · Important: Look here. · DIV first:true"
+    ],
+    "come": [
+      "{\"id\":\"form/label\",\"parent\":\"form\",\"kind\":\"text\",\"name\":\"Label\",\"marks\":[\"problem\",\"important\"],\"actions\":[],\"value\":\"two\"}",
+      "form/label · text · box · problem · Problem: Wrong. Important: Look here. · Problem: Wrong. Important: Look here. · DIV first:true"
+    ]
+  },
+  "React writes over them": {
+    "result": null,
+    "twice": [],
+    "voice": "Label: Look here. Bare: Missing On: New Guest 1: Backed up. Guest 99: Important",
+    "order": "page form form/label form/extra form/bare form/around form/titled form/save form/on form/token form/pass guests more/deep",
+    "gone": [
+      "{\"id\":\"form/label\",\"parent\":\"form\",\"kind\":\"text\",\"name\":\"Label\",\"marks\":[\"problem\",\"important\"],\"actions\":[],\"value\":\"two\"}",
+      "{\"id\":\"form/titled\",\"parent\":\"form\",\"kind\":\"text\",\"name\":\"Titled\",\"marks\":[\"edited\"],\"actions\":[],\"value\":\"two\"}"
+    ],
+    "come": [
+      "{\"id\":\"form/label\",\"parent\":\"form\",\"kind\":\"text\",\"name\":\"Label\",\"marks\":[\"problem\",\"important\"],\"actions\":[],\"value\":\"three\"}",
+      "{\"id\":\"form/titled\",\"parent\":\"form\",\"kind\":\"text\",\"name\":\"Titled\",\"marks\":[\"edited\"],\"actions\":[],\"value\":\"three\"}"
+    ]
+  },
+  "a mark opens a closed group": {
+    "result": true,
+    "twice": [],
+    "voice": "Label: Look here. Bare: Missing On: New Guest 1: Backed up. Guest 99: Important",
+    "order": "page form form/label form/extra form/bare form/around form/titled form/save form/on form/token form/pass guests more/deep",
+    "gone": [
+      "{\"id\":\"more/deep\",\"parent\":\"page\",\"kind\":\"node\",\"name\":\"Deep\",\"marks\":[],\"actions\":[]}",
+      "more/deep · node · circle ·  ·  ·  · "
+    ],
+    "come": [
+      "{\"id\":\"more/deep\",\"parent\":\"page\",\"kind\":\"node\",\"name\":\"Deep\",\"marks\":[\"important\"],\"actions\":[]}",
+      "more/deep · node · circle · important · Important: In here. · Important: In here. · DIV first:true"
+    ]
+  },
+  "a twin enters": {
+    "result": null,
+    "twice": ["form/label"],
+    "voice": "Label: Look here. Bare: Missing On: New Guest 1: Backed up. Guest 99: Important",
+    "order": "page form form/label form/extra form/bare form/around form/titled form/save form/on form/token form/pass guests more/deep",
+    "gone": [],
+    "come": ["form/label · text · box ·  ·  ·  · "]
+  },
+  "the first leaves, its twin takes its place": {
+    "result": null,
+    "twice": [],
+    "voice": "Label: Look here. Bare: Missing On: New Guest 1: Backed up. Guest 99: Important",
+    "order": "page form form/extra form/label form/bare form/around form/titled form/save form/on form/token form/pass guests more/deep",
+    "gone": [
+      "{\"id\":\"form/label\",\"parent\":\"form\",\"kind\":\"text\",\"name\":\"Label\",\"marks\":[\"problem\",\"important\"],\"actions\":[],\"value\":\"three\"}",
+      "form/label · text · box ·  ·  ·  · "
+    ],
+    "come": [
+      "{\"id\":\"form/label\",\"parent\":\"form\",\"kind\":\"text\",\"name\":\"Twin\",\"marks\":[\"problem\",\"important\"],\"actions\":[],\"value\":\"second\"}"
+    ]
+  },
+  "one owner clears": {
+    "result": null,
+    "twice": [],
+    "voice": "Label: Look here. Bare: Missing On: New Guest 1: Backed up. Guest 99: Important",
+    "order": "page form form/extra form/label form/bare form/around form/titled form/save form/on form/token form/pass guests more/deep",
+    "gone": [
+      "{\"id\":\"form/label\",\"parent\":\"form\",\"kind\":\"text\",\"name\":\"Twin\",\"marks\":[\"problem\",\"important\"],\"actions\":[],\"value\":\"second\"}",
+      "{\"id\":\"form/around\",\"parent\":\"form\",\"kind\":\"field\",\"name\":\"Around\",\"marks\":[\"problem\"],\"actions\":[]}",
+      "{\"id\":\"form/titled\",\"parent\":\"form\",\"kind\":\"text\",\"name\":\"Titled\",\"marks\":[\"edited\"],\"actions\":[],\"value\":\"three\"}",
+      "{\"id\":\"form/token\",\"parent\":\"form\",\"kind\":\"secret\",\"name\":\"Token\",\"marks\":[\"missing\"],\"actions\":[]}",
+      "form/label · text · box · problem · Problem: Wrong. Important: Look here. · Problem: Wrong. Important: Look here. · DIV first:true",
+      "form/around · field · box · problem · Problem: Too long. · help|Problem: Too long. · SPAN first:true",
+      "form/titled · text · box · edited · Its own · Edited · P first:true",
+      "form/token · secret · box · missing · Missing: Type it. · Missing: Type it. · DIV first:true"
+    ],
+    "come": [
+      "{\"id\":\"form/label\",\"parent\":\"form\",\"kind\":\"text\",\"name\":\"Twin\",\"marks\":[\"important\"],\"actions\":[],\"value\":\"second\"}",
+      "{\"id\":\"form/around\",\"parent\":\"form\",\"kind\":\"field\",\"name\":\"Around\",\"marks\":[],\"actions\":[]}",
+      "{\"id\":\"form/titled\",\"parent\":\"form\",\"kind\":\"text\",\"name\":\"Titled\",\"marks\":[],\"actions\":[],\"value\":\"three\"}",
+      "{\"id\":\"form/token\",\"parent\":\"form\",\"kind\":\"secret\",\"name\":\"Token\",\"marks\":[],\"actions\":[]}",
+      "form/label · text · box · important · Important: Look here. · Important: Look here. · DIV first:true",
+      "form/around · field · box ·  ·  · help · ",
+      "form/titled · text · box ·  · Its own ·  · ",
+      "form/token · secret · box ·  ·  ·  · "
+    ]
+  },
+  "one mark is cleared": {
+    "result": null,
+    "twice": [],
+    "voice": "Label: Look here. Bare: Missing On: New Guest 1: Backed up. Guest 99: Important",
+    "order": "page form form/extra form/label form/bare form/around form/titled form/save form/on form/token form/pass guests more/deep",
+    "gone": [
+      "{\"id\":\"form/on\",\"parent\":\"form\",\"kind\":\"switch\",\"name\":\"On\",\"marks\":[\"new\"],\"actions\":[],\"value\":\"on\"}",
+      "form/on · switch · pill · new · New · New · DIV first:true"
+    ],
+    "come": [
+      "{\"id\":\"form/on\",\"parent\":\"form\",\"kind\":\"switch\",\"name\":\"On\",\"marks\":[],\"actions\":[],\"value\":\"on\"}",
+      "form/on · switch · pill ·  ·  ·  · "
+    ]
+  },
+  "another part of the same page": {
+    "result": null,
+    "twice": [],
+    "voice": "Label: Look here. Bare: Missing On: New Guest 1: Backed up. Guest 99: Important",
+    "order": "page form form/extra form/label form/bare form/around form/titled form/save form/on form/token form/pass guests more/deep",
+    "gone": [],
+    "come": []
+  },
+  "another page": {
+    "result": null,
+    "twice": [],
+    "voice": "Label: Look here. Bare: Missing On: New Guest 1: Backed up. Guest 99: Important",
+    "order": "page form form/extra form/label form/bare form/around form/titled form/save form/on form/token form/pass guests more/deep",
+    "gone": [
+      "{\"id\":\"form/label\",\"parent\":\"form\",\"kind\":\"text\",\"name\":\"Twin\",\"marks\":[\"important\"],\"actions\":[],\"value\":\"second\"}",
+      "{\"id\":\"form/bare\",\"parent\":\"form\",\"kind\":\"field\",\"name\":\"Bare\",\"marks\":[\"missing\"],\"actions\":[],\"value\":\"x\"}",
+      "{\"id\":\"guests/1\",\"parent\":\"guests\",\"kind\":\"row\",\"name\":\"Guest 1\",\"marks\":[\"done\"],\"actions\":[],\"value\":\"drawn\"}",
+      "{\"id\":\"more/deep\",\"parent\":\"page\",\"kind\":\"node\",\"name\":\"Deep\",\"marks\":[\"important\"],\"actions\":[]}",
+      "form/label · text · box · important · Important: Look here. · Important: Look here. · DIV first:true",
+      "form/bare · field · box · missing · Missing · Missing · ",
+      "guests/1 · row · row · done · Done: Backed up. · Done: Backed up. · TD first:true",
+      "more/deep · node · circle · important · Important: In here. · Important: In here. · DIV first:true"
+    ],
+    "come": [
+      "{\"id\":\"form/label\",\"parent\":\"form\",\"kind\":\"text\",\"name\":\"Twin\",\"marks\":[],\"actions\":[],\"value\":\"second\"}",
+      "{\"id\":\"form/bare\",\"parent\":\"form\",\"kind\":\"field\",\"name\":\"Bare\",\"marks\":[],\"actions\":[],\"value\":\"x\"}",
+      "{\"id\":\"guests/1\",\"parent\":\"guests\",\"kind\":\"row\",\"name\":\"Guest 1\",\"marks\":[],\"actions\":[],\"value\":\"drawn\"}",
+      "{\"id\":\"more/deep\",\"parent\":\"page\",\"kind\":\"node\",\"name\":\"Deep\",\"marks\":[],\"actions\":[]}",
+      "form/label · text · box ·  ·  ·  · ",
+      "form/bare · field · box ·  ·  ·  · ",
+      "guests/1 · row · row ·  ·  ·  · ",
+      "more/deep · node · circle ·  ·  ·  · "
+    ]
+  },
+  "a link points at an element": {
+    "result": true,
+    "twice": [],
+    "voice": "Label: Look here. Bare: Missing On: New Guest 1: Backed up. Guest 99: Important",
+    "order": "page form form/extra form/label form/bare form/around form/titled form/save form/on form/token form/pass guests more/deep",
+    "gone": [
+      "{\"id\":\"form/on\",\"parent\":\"form\",\"kind\":\"switch\",\"name\":\"On\",\"marks\":[],\"actions\":[],\"value\":\"on\"}",
+      "form/on · switch · pill ·  ·  ·  · "
+    ],
+    "come": [
+      "{\"id\":\"form/on\",\"parent\":\"form\",\"kind\":\"switch\",\"name\":\"On\",\"marks\":[\"important\"],\"actions\":[],\"value\":\"on\"}",
+      "form/on · switch · pill · important · Important · Important · DIV first:true"
+    ]
+  },
+  "while the page waits": {
+    "result": [
+      false,
+      "The page is still loading: 1 part(s) still hold the page; 0 change(s) of elements in N frame(s) at #/other."
+    ],
+    "twice": [],
+    "voice": "Label: Look here. Bare: Missing On: New Guest 1: Backed up. Guest 99: Important",
+    "order": "page form form/extra form/label form/bare form/around form/titled form/save form/on form/token form/pass guests more/deep",
+    "gone": [],
+    "come": []
+  },
+  "ready again": {
+    "result": true,
+    "twice": [],
+    "voice": "Label: Look here. Bare: Missing On: New Guest 1: Backed up. Guest 99: Important",
+    "order": "page form form/extra form/label form/bare form/around form/titled form/save form/on form/token form/pass guests more/deep",
+    "gone": [],
+    "come": []
+  }
+}

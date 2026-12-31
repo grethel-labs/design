@@ -12,20 +12,25 @@ A state always has a sign and a word from the element. A theme only colours it.
 
 ## Folders
 
-| Folder         | Holds                                             | May import                 |
-| -------------- | ------------------------------------------------- | -------------------------- |
-| `src/contract` | token names, theme types, checks, the CSS builder | nothing                    |
-| `src/paint`    | draws what a theme with painters returns          | `contract`                 |
-| `src/elements` | the elements with their sizes                     | `contract`, `paint`, React |
-| `src/themes/*` | one folder per theme                              | `contract`                 |
+| Folder         | Holds                                             | May import                          |
+| -------------- | ------------------------------------------------- | ----------------------------------- |
+| `src/contract` | token names, theme types, checks, the CSS builder | nothing                             |
+| `src/paint`    | draws what a theme with painters returns          | `contract`                          |
+| `src/ports`    | what an app hands in: texts, addresses            | nothing                             |
+| `src/elements` | the elements, and what they say about themselves  | `contract`, `paint`, `ports`, React |
+| `src/themes/*` | one folder per theme                              | `contract`                          |
 
 `test/unit/direction.test.ts` reads every import and fails when one points elsewhere. Themes do not import each other. `src/paint` knows no theme either: it gets them handed over. Folders for drawings and panels follow.
 
 ## Drawing
 
-Elements leave an empty place, `gl-frame`, and draw nothing. The painter finds these places, asks the theme of their area for strokes and puts them there as SVG. All places share one observer for sizes and one for what is near the screen; drawing takes at most 6 ms of a frame, and at most 400 places are drawn at a time. The rest keeps its CSS border.
+Elements leave an empty place, `gl-frame`, or `gl-mark` for a mark, and draw nothing. The painter finds these places, asks the theme of their area for strokes and puts them there as SVG. All places share one observer for sizes and one for what is near the screen; drawing takes at most 6 ms of a frame, and at most 400 frames and 50 marks are drawn at a time. The rest keeps its CSS border.
 
 Whether a place is shown at all is decided in `src/elements/frame.css`, not by themes: not on paper and not with forced colours.
+
+## The page
+
+Elements with an id enter a register, `Page`, which gives an index and carries marks: [contract.md](contract.md). A mark is a node the register puts into the element by itself, outside of React, so marking one of 500 rows renders nothing anew.
 
 ## Cascade layers
 
