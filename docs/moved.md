@@ -95,13 +95,13 @@ The elements and the hand-drawn look began in [OpsTend](https://github.com/greth
 
 ## Also moving in, from `web/src/components`
 
-| Before                   | Now                          | Note                                                                                    |
-| ------------------------ | ---------------------------- | --------------------------------------------------------------------------------------- |
-| `components/Loading.tsx` | `elements/parts/Loading.tsx` | moved; `Empty` stands there too                                                         |
-| `components/Note.tsx`    | `elements/parts/Text.tsx`    | moved; `info` unless a tone is given (before: `warn`). Its plain form is `<Text quiet>` |
-| `components/Copy.tsx`    | `elements/controls/Copy.tsx` |                                                                                         |
-| `components/Icon.tsx`    | `elements/parts/Icon.tsx`    | moved; a small set, consumers add their own                                             |
-| `components/Diagram.tsx` | `drawings/Diagram.tsx`       |                                                                                         |
-| `components/mapTheme.ts` | `drawings/mapTheme.ts`       |                                                                                         |
-| `components/Panel.tsx`   | `panel/Panel.tsx`            |                                                                                         |
-| `components/panel/`      | `panel/`                     |                                                                                         |
+| Before                   | Now                          | Note                                        |
+| ------------------------ | ---------------------------- | ------------------------------------------- |
+| `components/Loading.tsx` | `elements/parts/Loading.tsx` | moved; `Empty` stands there too             |
+| `components/Note.tsx`    | `elements/parts/Text.tsx`    | moved. Its plain form is `<Text quiet>`     |
+| `components/Copy.tsx`    | `elements/controls/Copy.tsx` |                                             |
+| `components/Icon.tsx`    | `elements/parts/Icon.tsx`    | moved; a small set, consumers add their own |
+| `components/Diagram.tsx` | `drawings/Diagram.tsx`       |                                             |
+| `components/mapTheme.ts` | `drawings/mapTheme.ts`       |                                             |
+| `components/Panel.tsx`   | `panel/Panel.tsx`            |                                             |
+| `components/panel/`      | `panel/`                     |                                             |

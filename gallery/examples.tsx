@@ -204,9 +204,9 @@ const facts: Record<string, ReactElement> = {
 const texts: Record<string, ReactElement> = {
   "text/plain": <Text>Updates come in the night.</Text>,
   "text/quiet": <Text quiet>Last looked at 02:10.</Text>,
-  "note/info": <Note>The app restarts once.</Note>,
+  "note/info": <Note tone="info">The app restarts once.</Note>,
   "note/ok": <Note tone="ok">The backup can be read.</Note>,
-  "note/warn": <Note tone="warn">This backup is 3 days old.</Note>,
+  "note/warn": <Note>This backup is 3 days old.</Note>,
   "note/bad": (
     <Note tone="bad" alert>
       The disk is full.

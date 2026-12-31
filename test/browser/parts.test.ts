@@ -78,3 +78,7 @@ test("a table keeps its roles as cards", async ({ page }) => {
     await expect(table.getByRole("cell", { name: "Stopped" })).toBeVisible();
   }
 });
+
+test("a note without a tone is a warning", async ({ page }) => {
+  await expect(page.locator('[data-el="note"]')).toHaveClass(/gl-note-warn/);
+});

@@ -25,6 +25,7 @@ export type NoteProps = Data & {
   id?: string | null;
   /** "Notice" unless given. */
   name?: string;
+  /** `warn` unless given: whoever forgets it says too much, not too little. */
   tone?: "warn" | "bad" | "ok" | "info";
   /** Read out at once, also when a person is somewhere else. */
   alert?: boolean;
@@ -32,7 +33,7 @@ export type NoteProps = Data & {
 };
 
 /** A sentence in a coloured box. */
-export function Note({ id, name, tone = "info", alert = false, children, ...data }: NoteProps) {
+export function Note({ id, name, tone = "warn", alert = false, children, ...data }: NoteProps) {
   const say = useSay();
   const called = name ?? say("Notice");
   const value = typeof children === "string" ? children : undefined;
