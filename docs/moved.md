@@ -15,7 +15,7 @@ The elements and the hand-drawn look began in [OpsTend](https://github.com/greth
 | `elements/typed.ts`                   | `elements/contract/typed.ts`                                               | moved; starts with `Page`, not on import                                         |
 | `elements/useElement.ts`              | `elements/contract/useElement.ts`                                          | moved                                                                            |
 | `elements/Page.tsx`                   | `elements/contract/Page.tsx`                                               | moved; addresses and texts come from ports                                       |
-| `elements/turns.tsx`                  | `elements/contract/turns.tsx`                                              | follows with the loading place                                                   |
+| `elements/turns.tsx`                  | `elements/contract/turns.ts`                                               | moved; `Waits` stands in `elements/parts/Loading.tsx`                            |
 | `elements/leave.ts`                   | `elements/contract/leave.ts`                                               | moved; starts with `Page`. The history is in `ports/routes.ts`                   |
 | `elements/links.ts`                   | `elements/contract/links.ts`                                               | moved; addresses come from a port                                                |
 | `elements/zorec.ts`                   | `elements/contract/assistant.ts`                                           | moved; an entry of its own. The assistant gets its name from the consumer        |
@@ -65,15 +65,15 @@ The elements and the hand-drawn look began in [OpsTend](https://github.com/greth
 | `look/pen.ts`                         | `themes/sketch/pen.ts`                                                     | moved                                                                            |
 | `look/shapes.ts`                      | `themes/sketch/shapes.ts`                                                  | moved                                                                            |
 | `look/underlay.ts`                    | `themes/sketch/painters.ts`                                                | moved                                                                            |
-| `look/typing.ts`                      | `themes/sketch/typing.ts`                                                  |                                                                                  |
+| `look/typing.ts`                      | `elements/typing.ts`                                                       | moved; `type` is called `typeOut`                                                |
 | `look/motion.ts`                      | `elements/motion.ts`                                                       | started; dialogs come and go, pages and tabs follow                              |
 | `look/motion.css`                     | `themes/sketch/motion.css`                                                 |                                                                                  |
 | `look/marks.css`                      | `elements/marks.css`                                                       | moved; themes only bring strokes                                                 |
-| `look/typed.css`                      | `themes/sketch/typed.css`                                                  |                                                                                  |
+| `look/typed.css`                      | `elements/parts/typed.css`                                                 | moved                                                                            |
 | `look/tokens.css`                     | `themes/sketch/theme.json`, `theme.css`, `fonts.css`, `elements/frame.css` | moved                                                                            |
 | `look/easel.ts`                       | `paint/easel.ts`                                                           | moved; `inking` and `askAgain` follow with `Page`                                |
 | `look/Sketch.tsx`                     | `elements/Frame.tsx`, `paint/paint.ts`                                     | moved; elements leave a place, the theme of the area fills it                    |
-| `look/Typed.tsx`                      | `elements/parts/Typed.tsx`                                                 | types only in themes with `typing`                                               |
+| `look/Typed.tsx`                      | `elements/parts/Typed.tsx`                                                 | moved; types only in themes with `typing`                                        |
 | `look/fonts/Excalifont-Regular.woff2` | `themes/sketch/assets/`                                                    | moved                                                                            |
 | `look/fonts/LICENSE.txt`              | `themes/sketch/assets/Excalifont-LICENSE.txt`                              | moved                                                                            |
 | `look/nav.ts`                         | `elements/navigation.ts`                                                   | the list of areas stays in OpsTend                                               |
@@ -117,3 +117,8 @@ Found by reading its code and its tests at `47facd7d`; not yet tried on a copy.
 - **Notes with `tone="plain"`** are `<Text quiet>`.
 - **`location.replace` while a person is held.** OpsTend goes one step too far back in the history then. `hashRoutes` tells a replaced entry from a new one.
 - **Room for the figure.** Its save band leaves room for Zorec at the lower right. That stays in OpsTend, as a margin of `.gl-band-place`.
+- **An `id` on a button** puts it into the index and needs `<Page>`. OpsTend has no button with an `id` only for its HTML; the one with `id={null}` works as before.
+- **"Discard" of the save band is for a person only.** In OpsTend an assistant may press it. What a person typed cannot be brought back.
+- **The page says it is ready before the questions listen.** Here an assistant was refused in that moment, which is fixed. OpsTend signs its windows in just as late, but does not refuse: the question waits and is shown a moment later. Only "Leave this page?" could be missed there, by leaving in the first moment with something typed.
+- **What waits** is found by `.gl-loading` and no longer by `data-waits-load`. `data-together`, `data-announces` and `data-later` stay. `useTurns(box)` reads the page from the address; give it a name as the second argument where the path does not name the page.
+- **A box with `data-announces` in it holds back only once.** In OpsTend `hold` in `elements/turns.tsx` asks whether the box was drawn before it looks at its parts. After the first change on the page everything in that box is shown, though something above it still waits. Fixed here, with a test.

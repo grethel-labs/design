@@ -1,0 +1,31 @@
+/* Letters keep their width and lines their breaks while the border between typed and not yet typed runs
+   through a word. */
+.gl-typed {
+  position: relative;
+  hyphens: manual;
+  font-kerning: none;
+  font-variant-ligatures: none;
+  white-space: pre-wrap;
+}
+.gl-typed-later {
+  visibility: hidden;
+}
+/* The same inside an element that holds more than plain text, only while it is typed: a highlight rule that
+   names no element makes the browser work out a style for it on every element of every page. */
+[data-gl-typing]::highlight(gl-untyped),
+[data-gl-typing] ::highlight(gl-untyped) {
+  color: transparent;
+  text-decoration-color: transparent;
+}
+[data-gl-untyped] {
+  opacity: 0;
+}
+@media print {
+  .gl-typed-later {
+    visibility: visible;
+  }
+}
+/* What is still to come (contract/turns.ts). A dialog only says so of itself while it goes out. */
+[data-later]:not(dialog) {
+  display: none !important;
+}

@@ -18,3 +18,6 @@ export function Loading({ children }: { children?: ReactNode }) {
     </div>
   );
 }
+
+/** Stands where something comes later: what follows is drawn once it is there (contract/turns.ts). */
+export const Waits = ({ on }: { on: boolean }) => (on ? <Loading /> : null);

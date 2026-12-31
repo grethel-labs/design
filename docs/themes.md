@@ -77,6 +77,8 @@ Ornament can be pictures of your own, light and dark: `background-image: var(--g
 
 A table is a table or, where its place is narrow, a card for each row. Two more switches say which, so a theme that changes its spacing or lines says both: `padding: var(--gl-wide, 10px 14px) var(--gl-cards, 0)`. The first value is for the table, the second for the cards.
 
+With `typing` at `1`, `Typed` and `typeOut(element)` let words appear as if typed; at `0` they are there at once.
+
 ## Drawing
 
 `painters.frame(shape, size, seed)` returns path data for the outline of an element: `[{ part: "line", d: "M2 2 L98 2" }]`, with `line` for the outline, `hatch` for the strokes of a filling and `fill` for an area. The colours come from CSS on the element: `--gl-ink`, `--gl-ink-fill` and `--gl-ink-width`. Give the element a `border-color` of `--gl-ink` too; that border stands wherever nothing is drawn.

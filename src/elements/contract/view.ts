@@ -26,7 +26,7 @@ export const ROOT = "page";
 /** Marks what of a page is not drawn yet. */
 export const LATER = "data-later";
 /** What shows that something still loads. */
-const LOADING = ".gl-loading";
+export const LOADING = ".gl-loading";
 /** How long `ready` waits at most, in milliseconds. */
 const PATIENCE = 3000;
 

@@ -136,6 +136,10 @@ test("the save band is seen while something is typed, and holds it until a save 
   await page.evaluate(() => next.fail(new Error("turned down")));
   await expect.poll(lost).toBe(1);
 
+  // What a person typed is gone for good then, so an assistant may not.
+  const own = await page.evaluate(() => window.page!.invoke("band/discard", "press"));
+  expect(own).toEqual({ ok: false, reason: "Only you can do this." });
+  await expect(note).toHaveValue("two");
   await band.getByRole("button", { name: "Discard" }).click();
   await expect(band).toHaveCount(0);
   expect(await lost()).toBe(0);
