@@ -48,7 +48,8 @@
   border-bottom: var(--gl-wide, 0) var(--gl-cards, 1px) solid;
 }
 .gl-table :is(th, td) {
-  padding: var(--gl-wide, 11px 12px 11px 0) var(--gl-cards, 0);
+  padding-block: var(--gl-wide, 11px) var(--gl-cards, 0);
+  padding-inline: var(--gl-wide, 0 12px) var(--gl-cards, 0);
   border-bottom: var(--gl-wide, 1px) var(--gl-cards, 0) solid;
   overflow-wrap: anywhere;
   text-align: start;

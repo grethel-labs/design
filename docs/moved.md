@@ -27,23 +27,23 @@ The elements and the hand-drawn look began in [OpsTend](https://github.com/greth
 | `elements/index.ts`                   | `elements/index.ts`                                                        |                                                                                  |
 | `elements/parts/Dialog.tsx`           | `elements/parts/Dialog.tsx`                                                |                                                                                  |
 | `elements/parts/dialog.css`           | `elements/parts/dialog.css`                                                |                                                                                  |
-| `elements/parts/Fact.tsx`             | `elements/parts/Fact.tsx`                                                  |                                                                                  |
-| `elements/parts/fact.css`             | `elements/parts/fact.css`                                                  |                                                                                  |
-| `elements/parts/Groups.tsx`           | `elements/parts/Groups.tsx`                                                |                                                                                  |
-| `elements/parts/groups.css`           | `elements/parts/groups.css`                                                |                                                                                  |
+| `elements/parts/Fact.tsx`             | `elements/parts/Fact.tsx`                                                  | moved; `Facts` holds them, a list of terms. A big one is `BigFact`               |
+| `elements/parts/fact.css`             | `elements/parts/fact.css`                                                  | moved                                                                            |
+| `elements/parts/Groups.tsx`           | `elements/parts/Groups.tsx`                                                | moved                                                                            |
+| `elements/parts/groups.css`           | `elements/parts/list.css`                                                  | moved                                                                            |
 | `elements/parts/LeaveQuestion.tsx`    | `elements/parts/LeaveQuestion.tsx`                                         | started: `useLeaveQuestion`; the window follows with the dialog                  |
-| `elements/parts/List.tsx`             | `elements/parts/List.tsx`                                                  |                                                                                  |
-| `elements/parts/list.css`             | `elements/parts/list.css`                                                  |                                                                                  |
-| `elements/parts/named.tsx`            | `elements/parts/named.tsx`                                                 |                                                                                  |
-| `elements/parts/Row.tsx`              | `elements/parts/Row.tsx`                                                   |                                                                                  |
+| `elements/parts/List.tsx`             | `elements/parts/List.tsx`                                                  | moved                                                                            |
+| `elements/parts/list.css`             | `elements/parts/list.css`                                                  | moved                                                                            |
+| `elements/parts/named.tsx`            | `elements/parts/named.tsx`                                                 | moved; without an id a part only looks right and needs no `<Page>`               |
+| `elements/parts/Row.tsx`              | `elements/parts/Row.tsx`                                                   | moved                                                                            |
 | `elements/parts/SaveBand.tsx`         | `elements/parts/SaveBand.tsx`                                              | job progress comes from a port                                                   |
 | `elements/parts/saveband.css`         | `elements/parts/saveband.css`                                              |                                                                                  |
-| `elements/parts/Section.tsx`          | `elements/parts/Section.tsx`                                               |                                                                                  |
-| `elements/parts/section.css`          | `elements/parts/section.css`                                               |                                                                                  |
-| `elements/parts/State.tsx`            | `elements/parts/State.tsx`                                                 |                                                                                  |
-| `elements/parts/state.css`            | `elements/parts/state.css`                                                 |                                                                                  |
-| `elements/parts/Table.tsx`            | `elements/parts/Table.tsx`                                                 |                                                                                  |
-| `elements/parts/Text.tsx`             | `elements/parts/Text.tsx`                                                  |                                                                                  |
+| `elements/parts/Section.tsx`          | `elements/parts/Section.tsx`                                               | moved; the level of its heading can be chosen                                    |
+| `elements/parts/section.css`          | `elements/parts/card.css`                                                  | moved                                                                            |
+| `elements/parts/State.tsx`            | `elements/parts/State.tsx`                                                 | moved                                                                            |
+| `elements/parts/state.css`            | `elements/parts/state.css`                                                 | moved                                                                            |
+| `elements/parts/Table.tsx`            | `elements/parts/Table.tsx`                                                 | moved; becomes cards by the width of its place, not of the screen                |
+| `elements/parts/Text.tsx`             | `elements/parts/Text.tsx`                                                  | moved                                                                            |
 | `elements/controls/Button.tsx`        | `elements/controls/Button.tsx`                                             | started; index, icon and marks follow                                            |
 | `elements/controls/button.css`        | `elements/controls/button.css`                                             | started; index, icon and marks follow                                            |
 | `elements/controls/Choice.tsx`        | `elements/controls/Choice.tsx`                                             |                                                                                  |
@@ -95,13 +95,13 @@ The elements and the hand-drawn look began in [OpsTend](https://github.com/greth
 
 ## Also moving in, from `web/src/components`
 
-| Before                   | Now                          | Note                                 |
-| ------------------------ | ---------------------------- | ------------------------------------ |
-| `components/Loading.tsx` | `elements/parts/Loading.tsx` |                                      |
-| `components/Note.tsx`    | `elements/parts/Note.tsx`    |                                      |
-| `components/Copy.tsx`    | `elements/controls/Copy.tsx` |                                      |
-| `components/Icon.tsx`    | `elements/parts/Icon.tsx`    | a small set; consumers add their own |
-| `components/Diagram.tsx` | `drawings/Diagram.tsx`       |                                      |
-| `components/mapTheme.ts` | `drawings/mapTheme.ts`       |                                      |
-| `components/Panel.tsx`   | `panel/Panel.tsx`            |                                      |
-| `components/panel/`      | `panel/`                     |                                      |
+| Before                   | Now                          | Note                                                                                    |
+| ------------------------ | ---------------------------- | --------------------------------------------------------------------------------------- |
+| `components/Loading.tsx` | `elements/parts/Loading.tsx` | moved; `Empty` stands there too                                                         |
+| `components/Note.tsx`    | `elements/parts/Text.tsx`    | moved; `info` unless a tone is given (before: `warn`). Its plain form is `<Text quiet>` |
+| `components/Copy.tsx`    | `elements/controls/Copy.tsx` |                                                                                         |
+| `components/Icon.tsx`    | `elements/parts/Icon.tsx`    | moved; a small set, consumers add their own                                             |
+| `components/Diagram.tsx` | `drawings/Diagram.tsx`       |                                                                                         |
+| `components/mapTheme.ts` | `drawings/mapTheme.ts`       |                                                                                         |
+| `components/Panel.tsx`   | `panel/Panel.tsx`            |                                                                                         |
+| `components/panel/`      | `panel/`                     |                                                                                         |

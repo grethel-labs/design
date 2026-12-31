@@ -75,6 +75,8 @@ Style input fields through tokens and the element around them, never through `in
 
 Ornament can be pictures of your own, light and dark: `background-image: var(--gl-light, url("light.svg")) var(--gl-dark, url("dark.svg"))`. The browser only loads the one it shows. Show a picture that moves only inside `@media (prefers-reduced-motion: no-preference)`; the elements stop CSS animations, but they cannot stop a picture.
 
+A table is a table or, where its place is narrow, a card for each row. Two more switches say which, so a theme that changes its spacing or lines says both: `padding: var(--gl-wide, 10px 14px) var(--gl-cards, 0)`. The first value is for the table, the second for the cards.
+
 ## Drawing
 
 `painters.frame(shape, size, seed)` returns path data for the outline of an element: `[{ part: "line", d: "M2 2 L98 2" }]`, with `line` for the outline, `hatch` for the strokes of a filling and `fill` for an area. The colours come from CSS on the element: `--gl-ink`, `--gl-ink-fill` and `--gl-ink-width`. Give the element a `border-color` of `--gl-ink` too; that border stands wherever nothing is drawn.
