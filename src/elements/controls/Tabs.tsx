@@ -30,7 +30,8 @@ export type TabsProps = Data & {
   items: readonly TabItem[];
   /** The key of the one that is open. */
   current: string;
-  /** They switch in place, and this is told which. */
+  /** They switch in place, and this is told which. Nobody is asked about something typed below them:
+   * keep such a form drawn, or give the tabs a `path`. */
   onSelect?: (key: string) => void;
   /** They go onto a second line on a narrow screen instead of scrolling out of sight. */
   wrap?: boolean;

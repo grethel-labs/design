@@ -156,6 +156,40 @@ test("a button that works keeps the focus and answers no one", async ({ page }) 
   expect(await page.evaluate(() => ran)).toEqual([]);
 });
 
+test("another tab asks too: by mouse, by arrow keys, by going back and by code", async ({
+  page,
+}) => {
+  const asked = page.getByRole("dialog", { name: "Leave this page?" });
+  const note = page.getByLabel("Note");
+  const links = page.getByRole("navigation", { name: "Links" });
+  const keys = page.getByRole("tablist", { name: "Keys" });
+  await go(page, "#/settings?tab=mail");
+  await links.getByRole("link", { name: "Side log" }).click();
+  await expect(page).toHaveURL(/tab=log$/); // nothing is typed yet
+  await note.fill("host-b");
+  const ways: Record<string, () => Promise<unknown>> = {
+    mouse: () => links.getByRole("link", { name: "Side time" }).click(),
+    enter: () => links.getByRole("link", { name: "Side time" }).press("Enter"),
+    arrow: () => keys.getByRole("tab", { name: "Side log" }).press("ArrowRight"),
+    back: () => page.evaluate(() => history.back()),
+    "code, a link": () => page.evaluate(() => window.page!.invoke("links/time", "open")),
+    "code, a tab": () => page.evaluate(() => window.page!.invoke("keys/time", "open")),
+  };
+  for (const [way, take] of Object.entries(ways)) {
+    await take();
+    await expect(asked, way).toContainText("1 change, not saved");
+    await expect(page, way).toHaveURL(/tab=log$/);
+    await expect(keys.getByRole("tab", { selected: true }), way).toHaveText("Side log");
+    await asked.getByRole("button", { name: "Stay" }).click();
+    await expect(asked).toBeHidden();
+    await expect(note, way).toHaveValue("host-b");
+  }
+  await ways.arrow!();
+  await asked.getByRole("button", { name: "Leave and drop them" }).click();
+  await expect(page).toHaveURL(/tab=time$/);
+  await expect(note).toHaveValue("");
+});
+
 test("what is typed after leaving counts again, also when the number stays the same", async ({
   page,
 }) => {

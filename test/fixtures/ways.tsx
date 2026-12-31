@@ -48,7 +48,21 @@ function App() {
       <Link id="disks" name="Disks" to="/disks" onOpen={() => told.push("closed")} />
       <Link id="help" name="Help" href="https://example.org/help" />
       {/* oxlint-disable-next-line no-script-url */}
-      <Link id="code" name="Code" href="javascript:told.push('ran')" />
+      <Link
+        id="code"
+        name="Code"
+        href="javascript:told.push('ran')"
+        onOpen={() => told.push("closed")}
+      />
+      {["//other.example", "/\\other.example", "/\t/other.example", "other", ""].map((to, i) => (
+        <Link
+          key={to}
+          id={`far/${i}`}
+          name={`Far ${i}`}
+          to={to}
+          onOpen={() => told.push("closed")}
+        />
+      ))}
       <NavLink
         id="nav/jobs"
         name="Jobs and log"

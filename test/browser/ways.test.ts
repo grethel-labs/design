@@ -71,6 +71,21 @@ test("a link to the outside opens beside the app, and code is no address", async
   expect(await page.evaluate(() => told)).toEqual([]);
 });
 
+test("a path that a browser reads as another server leads nowhere", async ({ page }) => {
+  await start(page);
+  await page.goto("/app/?paths");
+  await page.addScriptTag({ url: "/app/app.js", type: "module" });
+  await page.evaluate(() => window.page!.ready());
+  for (const id of ["far/0", "far/1", "far/2", "far/3", "far/4"]) {
+    const link = page.locator(`[data-el="${id}"]`);
+    await expect(link).not.toHaveAttribute("href");
+    await link.click();
+    expect(await invoke(page, id)).toBe("This is not an address to open.");
+  }
+  await expect(page).toHaveURL(/\/app\/\?paths$/);
+  expect(await page.evaluate(() => told)).toEqual([]);
+});
+
 test("tabs with paths are links", async ({ page }) => {
   await start(page);
   const pages = page.getByRole("navigation", { name: "Pages" });
