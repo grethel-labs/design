@@ -164,7 +164,7 @@ function Control({ p, common }: { p: SettingProps; common: Common }) {
       const { options, value, onChange } = p;
       if (!options) return <Lines {...common} value={value} onChange={onChange} disabled={off} />;
       return (
-        <div {...group} className="gl-chips" role="group">
+        <div {...group} className="gl-ticks" role="group">
           {options.map((one) => (
             <TickBox
               key={one.value}

@@ -392,6 +392,285 @@ A box that cannot be changed stays within reach, so that everyone gets the reaso
 </label>
 ```
 
+## Setting
+
+The name on the left and the value on the right, below each other where the place is narrow. The parts are those of a field, a choice and a switch.
+
+<!-- example: setting/text -->
+
+```html
+<div class="gl-setting">
+  <div class="gl-setting-name">
+    <label class="gl-label" id="host-label" for="host">Host name</label>
+    <span class="gl-help" id="host-help">Others find it by this name.</span>
+  </div>
+  <div class="gl-setting-value">
+    <span class="gl-box">
+      <span class="gl-frame" data-gl-frame="box" aria-hidden="true"></span>
+      <input id="host" aria-describedby="host-help" class="gl-input" type="text" value="attic" />
+    </span>
+    <div class="gl-help">Set by you.</div>
+  </div>
+</div>
+```
+
+<!-- example: setting/yes-no -->
+
+```html
+<div class="gl-setting">
+  <div class="gl-setting-name">
+    <label class="gl-label" id="start-label" for="start">Start with the machine</label>
+  </div>
+  <div class="gl-setting-value">
+    <label class="gl-tick">
+      <input type="checkbox" id="start" checked />
+      <span class="gl-tick-box">
+        <span class="gl-frame" data-gl-frame="box" aria-hidden="true"></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l5 5L20 6"></path></svg>
+      </span>
+      <span class="gl-tick-words">on</span>
+    </label>
+  </div>
+</div>
+```
+
+<!-- example: setting/choice -->
+
+```html
+<div class="gl-setting">
+  <div class="gl-setting-name">
+    <label class="gl-label" id="backup-label" for="backup">Backup</label>
+    <span class="gl-why gl-why-off" id="backup-off">Only an administrator can change this.</span>
+  </div>
+  <div class="gl-setting-value">
+    <span class="gl-box">
+      <span class="gl-frame" data-gl-frame="box" aria-hidden="true"></span>
+      <select id="backup" aria-describedby="backup-off" disabled class="gl-input">
+        <option value="daily" selected>Daily</option>
+        <option value="weekly">Weekly</option>
+        <option value="live" disabled>Live (The disk is too slow for it.)</option>
+      </select>
+    </span>
+  </div>
+</div>
+```
+
+<!-- example: setting/several -->
+
+```html
+<div class="gl-setting">
+  <div class="gl-setting-name"><span class="gl-label" id="days-label">Days</span></div>
+  <div class="gl-setting-value">
+    <div aria-labelledby="days-label" class="gl-ticks" role="group">
+      <label class="gl-tick">
+        <input type="checkbox" />
+        <span class="gl-tick-box">
+          <span class="gl-frame" data-gl-frame="box" aria-hidden="true"></span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l5 5L20 6"></path></svg>
+        </span>
+        <span class="gl-tick-words">Saturday</span>
+      </label>
+      <label class="gl-tick">
+        <input type="checkbox" checked />
+        <span class="gl-tick-box">
+          <span class="gl-frame" data-gl-frame="box" aria-hidden="true"></span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l5 5L20 6"></path></svg>
+        </span>
+        <span class="gl-tick-words">Sunday</span>
+      </label>
+    </div>
+  </div>
+</div>
+```
+
+<!-- example: setting/secret -->
+
+```html
+<div class="gl-setting">
+  <div class="gl-setting-name"><span class="gl-label" id="key-label">Key</span></div>
+  <div class="gl-setting-value">
+    <span>
+      <span class="gl-dots" role="img" aria-label="hidden">••••••••</span>
+      <span class="gl-sub">· changed 3 days ago</span>
+    </span>
+    <div class="gl-setting-more">
+      <button type="button" class="gl-button gl-button-small">
+        <span class="gl-frame" data-gl-frame="box" aria-hidden="true"></span>
+        Change
+      </button>
+    </div>
+  </div>
+</div>
+```
+
+<!-- example: setting/read -->
+
+```html
+<div class="gl-setting">
+  <div class="gl-setting-name"><span class="gl-label" id="version-label">Version</span></div>
+  <div class="gl-setting-value"><span class="gl-setting-read">4.2</span></div>
+</div>
+```
+
+## Link
+
+Inside a sentence, on a line of its own, and with the look of a button. What leads out of your app opens in a new tab.
+
+<!-- example: link/text -->
+
+```html
+<div class="gl-text">
+  The disk is full:
+  <a href="#/disks" class="gl-link">look at the disks</a>
+  or read
+  <a href="https://example.org/help" target="_blank" rel="noopener noreferrer" class="gl-link">
+    what helps
+  </a>
+</div>
+```
+
+<!-- example: link/alone -->
+
+```html
+<a href="#/log" class="gl-link gl-link-alone">
+  <svg class="gl-icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"></path>
+  </svg>
+  The whole log
+</a>
+```
+
+<!-- example: link/button -->
+
+```html
+<a href="#/disks/new" class="gl-button gl-button-primary">
+  <span class="gl-frame" data-gl-frame="box" aria-hidden="true"></span>
+  Add a disk
+</a>
+```
+
+## Navigation link
+
+One area of your app. `aria-current` and the place for a drawing belong to the area of the open page.
+
+<!-- example: nav/areas -->
+
+```html
+<a href="#/" class="gl-nav" aria-current="page">
+  <span class="gl-frame" data-gl-frame="marker" aria-hidden="true"></span>
+  <svg class="gl-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"></path>
+  </svg>
+  <span class="gl-nav-name">Overview</span>
+</a>
+<a href="#/jobs" class="gl-nav">
+  <svg class="gl-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"></path>
+  </svg>
+  <span class="gl-nav-name">Jobs and log</span>
+  <span class="gl-count" aria-hidden="true">3</span>
+  <span class="gl-unseen">, 3 jobs wait for you</span>
+</a>
+```
+
+<!-- example: nav/short -->
+
+```html
+<a href="#/jobs" class="gl-nav gl-nav-short" aria-current="page">
+  <span class="gl-frame" data-gl-frame="marker" aria-hidden="true"></span>
+  <svg class="gl-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"></path>
+  </svg>
+  <span class="gl-nav-name">Jobs</span>
+  <span class="gl-count" aria-hidden="true">3</span>
+  <span class="gl-unseen">, 3 jobs wait for you</span>
+</a>
+```
+
+## Tabs
+
+With addresses they are links. On a narrow screen the row scrolls sideways; with `gl-tabs-wrap` it goes onto a second line. Many tabs as a list that opens on a phone are only in React, `narrow="choose"`.
+
+<!-- example: tabs/paths -->
+
+```html
+<nav class="gl-tabs" aria-label="Jobs">
+  <a href="#/jobs/all" class="gl-tab">All</a>
+  <a href="#/jobs/open" class="gl-tab" aria-current="page">
+    <span class="gl-frame" data-gl-frame="underline" aria-hidden="true"></span>
+    Open
+    <span class="gl-sub">· 3</span>
+  </a>
+  <a href="#/jobs/done" class="gl-tab">Done</a>
+</nav>
+```
+
+Without addresses your script switches them. It sets `aria-selected`, `tabindex` and the place for a drawing, and moves with the arrow keys:
+
+<!-- example: tabs/in-place -->
+
+```html
+<div class="gl-tabs" role="tablist" aria-label="Jobs" tabindex="-1">
+  <button type="button" class="gl-tab" role="tab" aria-selected="false" tabindex="-1">All</button>
+  <button type="button" class="gl-tab" role="tab" aria-selected="true" tabindex="0">
+    <span class="gl-frame" data-gl-frame="underline" aria-hidden="true"></span>
+    Open
+    <span class="gl-sub">· 3</span>
+  </button>
+  <button type="button" class="gl-tab" role="tab" aria-selected="false" tabindex="-1">Done</button>
+</div>
+```
+
+## Copy
+
+Your script copies the value and changes the word on the button.
+
+<!-- example: copy/line -->
+
+```html
+<div class="gl-copy" role="group" aria-label="Command">
+  <code class="gl-code" tabindex="0">disks check --all</code>
+  <button type="button" class="gl-button gl-button-small">
+    <span class="gl-frame" data-gl-frame="box" aria-hidden="true"></span>
+    <svg class="gl-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M9 9h11v11H9zM5 15H4V4h11v1"></path>
+    </svg>
+    Copy
+  </button>
+</div>
+```
+
+<!-- example: copy/block -->
+
+```html
+<div class="gl-copy" role="group" aria-label="Settings">
+  <pre class="gl-code gl-code-block" tabindex="0">
+mode: daily
+keep: 14</pre>
+  <button type="button" class="gl-button gl-button-small">
+    <span class="gl-frame" data-gl-frame="box" aria-hidden="true"></span>
+    <svg class="gl-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M9 9h11v11H9zM5 15H4V4h11v1"></path>
+    </svg>
+    Copy
+  </button>
+</div>
+```
+
+## File from this device
+
+Your script passes a press on the button to the field.
+
+<!-- example: file/plain -->
+
+```html
+<button type="button" class="gl-button">
+  <span class="gl-frame" data-gl-frame="box" aria-hidden="true"></span>
+  Choose a file
+</button>
+<input type="file" hidden aria-label="Choose a file" accept=".json" />
+```
+
 ## State
 
 A sign and a word. The sign comes from the class and is silent for screen readers, so the word has to say it all.

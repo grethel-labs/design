@@ -25,6 +25,16 @@
 .gl-setting-value > .gl-tick {
   justify-self: start;
 }
+/* Far enough apart to see which word belongs to which box. */
+.gl-ticks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+}
+/* The first word stands level with the name. */
+.gl-setting-value > :is(.gl-tick, .gl-ticks) {
+  margin-block-start: -8px;
+}
 .gl-dots {
   font-weight: 700;
   letter-spacing: 3px;

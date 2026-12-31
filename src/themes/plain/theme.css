@@ -158,8 +158,8 @@
   color: var(--gl-muted);
 }
 .gl-code {
-  border-color: var(--gl-line);
-  background: var(--gl-soft);
+  border-color: var(--gl-line2);
+  background: var(--gl-card);
   color: var(--gl-fg);
 }
 

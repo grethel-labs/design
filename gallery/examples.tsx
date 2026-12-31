@@ -1,7 +1,7 @@
 /** @jsxImportSource react */
 // Every element in every state. The gallery shows them; test/unit/html.test.ts compares them with
-// the HTML in docs/html.md. Fields and the dialog have no React
-// element yet and are written with their classes.
+// the HTML in docs/html.md. The dialog is written with its classes: the one of React is closed until it
+// is opened, and then renders nothing.
 import type { ReactElement } from "react";
 import {
   BigFact,
@@ -124,8 +124,8 @@ const switches: Record<string, ReactElement> = {
 const links: Record<string, ReactElement> = {
   "link/text": (
     <Text>
-      The disk is full. <Link to="/disks">Look at the disks</Link> or read{" "}
-      <Link href="https://example.org/help">what helps</Link>.
+      The disk is full: <Link to="/disks">look at the disks</Link> or read{" "}
+      <Link href="https://example.org/help">what helps</Link>
     </Text>
   ),
   "link/alone": (
@@ -168,10 +168,10 @@ const SIDES = [
   { key: "open", name: "Open", count: 3 },
   { key: "done", name: "Done" },
 ];
-const tabs: Record<string, ReactElement> = {
+const tabs = (id: Id): Record<string, ReactElement> => ({
   "tabs/paths": (
     <Tabs
-      name="Jobs"
+      name={id("Jobs")}
       current="open"
       items={SIDES.map((side) => ({ ...side, path: `/jobs/${side.key}` }))}
     />
@@ -180,7 +180,7 @@ const tabs: Record<string, ReactElement> = {
   "tabs/choose": (
     <Tabs name="Jobs" current="open" items={SIDES} onSelect={nothing} narrow="choose" />
   ),
-};
+});
 const copies: Record<string, ReactElement> = {
   "copy/line": <Copy name="Command" value="disks check --all" />,
   "copy/block": <Copy name="Settings" value={"mode: daily\nkeep: 14"} block />,
@@ -438,7 +438,7 @@ export const groups = (id: Id): Record<string, Record<string, ReactElement>> => 
   Setting: settings(id),
   Link: links,
   "Navigation link": navigation,
-  Tabs: tabs,
+  Tabs: tabs(id),
   Copy: copies,
   "File from this device": files,
   State: state,

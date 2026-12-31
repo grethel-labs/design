@@ -14,9 +14,10 @@ export type CopyProps = Data & {
 
 export function Copy({ value, name, block = false, ...data }: CopyProps) {
   const say = useSay();
-  const words = useRef<HTMLElement>(null);
+  const words = useRef<HTMLPreElement>(null);
   const [copied, setCopied] = useState<string | null>(null);
   const done = copied === value;
+  const Words = block ? "pre" : "code";
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(value);
@@ -32,9 +33,9 @@ export function Copy({ value, name, block = false, ...data }: CopyProps) {
     <div {...data} className="gl-copy" role="group" aria-label={name}>
       {/* It scrolls when it is long, and the keyboard has to reach it for that. */}
       {/* oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex */}
-      <code ref={words} className={classes("gl-code", block && "gl-code-block")} tabIndex={0}>
+      <Words ref={words} className={classes("gl-code", block && "gl-code-block")} tabIndex={0}>
         {value}
-      </code>
+      </Words>
       <Button small icon={done ? "check" : "copy"} effect="look" onPress={copy}>
         {say(done ? "Copied" : "Copy")}
       </Button>
