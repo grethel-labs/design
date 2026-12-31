@@ -19,33 +19,33 @@ The elements and the hand-drawn look began in [OpsTend](https://github.com/greth
 | `elements/leave.ts`                   | `elements/contract/leave.ts`                                               | moved; starts with `Page`. The history is in `ports/routes.ts`                   |
 | `elements/links.ts`                   | `elements/contract/links.ts`                                               | moved; addresses come from a port                                                |
 | `elements/zorec.ts`                   | `elements/contract/assistant.ts`                                           | moved; an entry of its own. The assistant gets its name from the consumer        |
-| `elements/AskZorec.tsx`               | `elements/parts/AskFirst.tsx`                                              | started: `useQuestion`; the window follows with the dialog                       |
+| `elements/AskZorec.tsx`               | `elements/parts/AskFirst.tsx`                                              | moved; who asks is said by the consumer: `<AskFirst name="Zorec asks" />`        |
 | `elements/person-only.ts`             | `elements/contract/rules.ts`                                               | moved; the rules with paths of its API stay in OpsTend, also those for unsealing |
 | `elements/asking.ts`                  | `elements/contract/rules.ts`                                               | moved; the list of calls stays in OpsTend                                        |
 | `elements/why.ts`                     | `elements/controls/why.ts`                                                 |                                                                                  |
 | `elements/why.css`                    | `elements/controls/why.css`                                                |                                                                                  |
 | `elements/index.ts`                   | `elements/index.ts`                                                        |                                                                                  |
-| `elements/parts/Dialog.tsx`           | `elements/parts/Dialog.tsx`                                                |                                                                                  |
-| `elements/parts/dialog.css`           | `elements/parts/dialog.css`                                                |                                                                                  |
+| `elements/parts/Dialog.tsx`           | `elements/parts/Dialog.tsx`                                                | moved; what has the focus first is marked with `FIRST`                           |
+| `elements/parts/dialog.css`           | `elements/parts/dialog.css`                                                | moved                                                                            |
 | `elements/parts/Fact.tsx`             | `elements/parts/Fact.tsx`                                                  | moved; `Facts` holds them, a list of terms. A big one is `BigFact`               |
 | `elements/parts/fact.css`             | `elements/parts/fact.css`                                                  | moved                                                                            |
 | `elements/parts/Groups.tsx`           | `elements/parts/Groups.tsx`                                                | moved                                                                            |
 | `elements/parts/groups.css`           | `elements/parts/list.css`                                                  | moved                                                                            |
-| `elements/parts/LeaveQuestion.tsx`    | `elements/parts/LeaveQuestion.tsx`                                         | started: `useLeaveQuestion`; the window follows with the dialog                  |
+| `elements/parts/LeaveQuestion.tsx`    | `elements/parts/LeaveQuestion.tsx`                                         | moved                                                                            |
 | `elements/parts/List.tsx`             | `elements/parts/List.tsx`                                                  | moved                                                                            |
 | `elements/parts/list.css`             | `elements/parts/list.css`                                                  | moved                                                                            |
 | `elements/parts/named.tsx`            | `elements/parts/named.tsx`                                                 | moved; without an id a part only looks right and needs no `<Page>`               |
 | `elements/parts/Row.tsx`              | `elements/parts/Row.tsx`                                                   | moved                                                                            |
-| `elements/parts/SaveBand.tsx`         | `elements/parts/SaveBand.tsx`                                              | job progress comes from a port                                                   |
-| `elements/parts/saveband.css`         | `elements/parts/saveband.css`                                              |                                                                                  |
+| `elements/parts/SaveBand.tsx`         | `elements/parts/SaveBand.tsx`                                              | moved; it does not know jobs, see below                                          |
+| `elements/parts/saveband.css`         | `elements/parts/band.css`                                                  | moved; `--gl-band-gap` keeps it clear of the bar of the app                      |
 | `elements/parts/Section.tsx`          | `elements/parts/Section.tsx`                                               | moved; the level of its heading can be chosen                                    |
 | `elements/parts/section.css`          | `elements/parts/card.css`                                                  | moved                                                                            |
 | `elements/parts/State.tsx`            | `elements/parts/State.tsx`                                                 | moved                                                                            |
 | `elements/parts/state.css`            | `elements/parts/state.css`                                                 | moved                                                                            |
 | `elements/parts/Table.tsx`            | `elements/parts/Table.tsx`                                                 | moved; becomes cards by the width of its place, not of the screen                |
 | `elements/parts/Text.tsx`             | `elements/parts/Text.tsx`                                                  | moved                                                                            |
-| `elements/controls/Button.tsx`        | `elements/controls/Button.tsx`                                             | started; index, icon and marks follow                                            |
-| `elements/controls/button.css`        | `elements/controls/button.css`                                             | started; index, icon and marks follow                                            |
+| `elements/controls/Button.tsx`        | `elements/controls/Button.tsx`                                             | started; it is in the index, icon and marks follow                               |
+| `elements/controls/button.css`        | `elements/controls/button.css`                                             | started; small ones and icons follow                                             |
 | `elements/controls/Choice.tsx`        | `elements/controls/Choice.tsx`                                             |                                                                                  |
 | `elements/controls/choice.css`        | `elements/controls/choice.css`                                             |                                                                                  |
 | `elements/controls/Field.tsx`         | `elements/controls/Field.tsx`                                              |                                                                                  |
@@ -66,7 +66,7 @@ The elements and the hand-drawn look began in [OpsTend](https://github.com/greth
 | `look/shapes.ts`                      | `themes/sketch/shapes.ts`                                                  | moved                                                                            |
 | `look/underlay.ts`                    | `themes/sketch/painters.ts`                                                | moved                                                                            |
 | `look/typing.ts`                      | `themes/sketch/typing.ts`                                                  |                                                                                  |
-| `look/motion.ts`                      | `elements/motion.ts`                                                       | started; dialogs and lists follow                                                |
+| `look/motion.ts`                      | `elements/motion.ts`                                                       | started; dialogs come and go, pages and tabs follow                              |
 | `look/motion.css`                     | `themes/sketch/motion.css`                                                 |                                                                                  |
 | `look/marks.css`                      | `elements/marks.css`                                                       | moved; themes only bring strokes                                                 |
 | `look/typed.css`                      | `themes/sketch/typed.css`                                                  |                                                                                  |
@@ -105,3 +105,15 @@ The elements and the hand-drawn look began in [OpsTend](https://github.com/greth
 | `components/mapTheme.ts` | `drawings/mapTheme.ts`       |                                             |
 | `components/Panel.tsx`   | `panel/Panel.tsx`            |                                             |
 | `components/panel/`      | `panel/`                     |                                             |
+
+## What OpsTend has to look at when it moves over
+
+Found by reading its code and its tests at `47facd7d`; not yet tried on a copy.
+
+- **Notes without a tone.** 59 of its 78 `<Note>` give none and are warnings by that. The default is still `warn`. Notes now have a sign, and `warn` and `bad` a word for screen readers: tests that compare the whole text of a note see "Warning:" in front.
+- **Tables become cards earlier.** They follow the width of their place and not of the window: below 480 px, or 800 px from five columns on. 21 files use `<Table>`.
+- **The save band does not know jobs.** `onSave` gets a function `held`. Call it with the outcome of the job as soon as there is one, from `watchJobs`: the values are then held, and no longer once the outcome fails. "Still waiting" is not a failure, so catch `StillWaiting` before.
+- **Class names.** Its browser tests look for `.saveband`, `.row`, `.card`, `.fact`, `.btn` and `.banner`. Here they are `.gl-band`, `.gl-row`, `.gl-card`, `.gl-fact`, `.gl-button` and `.gl-note`; `data-el` stays and is the better way to find something.
+- **Notes with `tone="plain"`** are `<Text quiet>`.
+- **`location.replace` while a person is held.** OpsTend goes one step too far back in the history then. `hashRoutes` tells a replaced entry from a new one.
+- **Room for the figure.** Its save band leaves room for Zorec at the lower right. That stays in OpsTend, as a margin of `.gl-band-place`.

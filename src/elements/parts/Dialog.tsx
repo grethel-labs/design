@@ -21,6 +21,9 @@ export type DialogProps = Named &
 /** What has the focus when a dialog opens: `<Button {...FIRST}>`. The first control unless given. */
 export const FIRST = { "data-gl-first": "" };
 
+const CONTROLS =
+  "a[href], button:enabled, input:enabled, select:enabled, textarea:enabled, [tabindex='0']";
+
 export function Dialog(props: DialogProps) {
   const { id, name, open, onClose, title = name, children, footer, ...data } = props;
   const dialog = useRef<HTMLDialogElement>(null);
@@ -51,8 +54,11 @@ export function Dialog(props: DialogProps) {
       delete node.dataset.glLeave;
       if (node.open) return undefined;
       node.showModal();
-      // By hand: WebKit does not do it when a dialog opens a second time.
-      node.querySelector<HTMLElement>("[data-gl-first]")?.focus();
+      // By hand: WebKit does not always do it.
+      const first = node.querySelector<HTMLElement>("[data-gl-first]");
+      if (first) first.focus();
+      else if (!node.contains(document.activeElement) || document.activeElement === node)
+        node.querySelector<HTMLElement>(CONTROLS)?.focus();
       return undefined;
     }
     if (!node.open) return undefined;

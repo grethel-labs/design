@@ -115,10 +115,19 @@ Rules are only ever added. An empty list, another render or an action without `b
 
 ## Questions
 
-Two questions are for a person. The package has no window for them yet; hooks give what to show, and `null` while there is nothing:
+Two questions are for a person. Put both windows into the app once, inside `<Page>`:
 
-- `useQuestion()`: `{ sentence, name, answer(yes) }`, before something that only asks or tests. An app that never uses it refuses such actions; nothing else changes.
-- `useLeaveQuestion()`: `{ count, summaries, stay(), leave() }`, when a person goes while something typed is not sent. Forms say so with `useUnsaved({ count, summary, drop, stays })`. Without the question nobody is held. Reload and close are asked by the browser.
+```jsx
+<AskFirst name="Robo asks" />
+<LeaveQuestion />
+```
+
+- `AskFirst` stands before something that an assistant only asks or tests. An app without it refuses such actions; nothing else changes.
+- `LeaveQuestion` stands before a person goes while something typed is not sent. Forms say so with their `SaveBand`, or with `useUnsaved({ count, summary, drop, stays, values })`. Without the question nobody is held. Reload and close are asked by the browser.
+
+Both start at the button that does nothing, and code cannot press the other one. For windows of your own, `useQuestion()` gives `{ sentence, name, answer(yes) }` and `useLeaving()` gives `{ count, summaries, stay(), leave() }`, or `null` while there is nothing to ask.
+
+`SaveBand` asks nothing once a save took what is typed: when `onSave` answers `ok`, or earlier with `onSave={async (held) => …}`: `held(outcome)` says that something else, such as a job, holds the values until that promise fails.
 
 Holding a person needs `hold` of the routes. `hashRoutes` has it; a router behind `#` reads `hashRoutes.current()` so that it does not draw a page the person has not left for. With real paths, use the blocker of your router and `page.forms.lostAt(address)`.
 
