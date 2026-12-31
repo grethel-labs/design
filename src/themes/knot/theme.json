@@ -1,0 +1,116 @@
+{
+  "name": "knot",
+  "contract": 1,
+  "origin": "Knotwork and labyrinth after the patterns of grethel-labs/tabletop.",
+  "license": "Apache-2.0",
+  "preview": true,
+  "colours": {
+    "bg": {
+      "light": "#eef4f2",
+      "dark": "#0b1413"
+    },
+    "card": {
+      "light": "#ffffff",
+      "dark": "#121e1c"
+    },
+    "note": {
+      "light": "#e3eeea",
+      "dark": "#1a2926"
+    },
+    "shade": {
+      "light": "#04100e80",
+      "dark": "#04100ea6"
+    },
+    "fg": {
+      "light": "#10201f",
+      "dark": "#e7efed"
+    },
+    "muted": {
+      "light": "#50605c",
+      "dark": "#9fb0ac"
+    },
+    "line": {
+      "light": "#cfdcd8",
+      "dark": "#2a3d3a"
+    },
+    "line2": {
+      "light": "#647a74",
+      "dark": "#6f8c86"
+    },
+    "focus": {
+      "light": "#1d4f8f",
+      "dark": "#8fc1ff"
+    },
+    "accent": {
+      "light": "#0b7168",
+      "dark": "#2db8a8"
+    },
+    "on-accent": {
+      "light": "#ffffff",
+      "dark": "#06201d"
+    },
+    "soft": {
+      "light": "#dff1ec",
+      "dark": "#17332f"
+    },
+    "ok": {
+      "light": "#0b6b3a",
+      "dark": "#6ce9a6"
+    },
+    "ok-soft": {
+      "light": "#def2e6",
+      "dark": "#12301f"
+    },
+    "warn": {
+      "light": "#8a4b00",
+      "dark": "#fdb022"
+    },
+    "warn-soft": {
+      "light": "#fdf0dc",
+      "dark": "#38270c"
+    },
+    "bad": {
+      "light": "#b42318",
+      "dark": "#ff8a80"
+    },
+    "bad-soft": {
+      "light": "#fdeae8",
+      "dark": "#401b18"
+    },
+    "info": {
+      "light": "#1d4f8f",
+      "dark": "#8fc1ff"
+    },
+    "info-soft": {
+      "light": "#e3ecfa",
+      "dark": "#1b2d44"
+    },
+    "idle": {
+      "light": "#50605c",
+      "dark": "#9fb0ac"
+    },
+    "idle-soft": {
+      "light": "#e3eeea",
+      "dark": "#1a2926"
+    }
+  },
+  "values": {
+    "font-read": "system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+    "font-head": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, \"Book Antiqua\", Georgia, serif",
+    "font-action": "system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+    "font-mono": "ui-monospace, \"SF Mono\", Menlo, Consolas, monospace",
+    "weight-head": "600",
+    "weight-action": "600",
+    "radius-card": "0",
+    "radius-control": "4px",
+    "radius-dialog": "0",
+    "border": "1px",
+    "t-fast": "120ms",
+    "t-mid": "180ms",
+    "t-slow": "240ms",
+    "ease-out": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+    "ease-in": "cubic-bezier(0.4, 0, 1, 1)",
+    "ease-pop": "cubic-bezier(0.2, 1.2, 0.4, 1)",
+    "typing": "0"
+  }
+}

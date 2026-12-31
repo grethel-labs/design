@@ -13,7 +13,12 @@ const flag = process.argv.indexOf("--work");
 const work = mkdtempSync(join(flag > 0 ? process.argv[flag + 1] : tmpdir(), "design-examples-"));
 const PORT = 8772;
 const URL_ = `http://localhost:${PORT}/`;
-const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css" };
+const TYPES = {
+  ".html": "text/html",
+  ".js": "text/javascript",
+  ".css": "text/css",
+  ".svg": "image/svg+xml",
+};
 const env = { ...process.env, NEXT_TELEMETRY_DISABLED: "1" };
 const npm = (cwd, ...args) => execFileSync("npm", args, { cwd, env, stdio: "inherit" });
 
@@ -37,7 +42,14 @@ function files(folder) {
 }
 
 async function next(folder) {
-  const args = [join(folder, "node_modules/next/dist/bin/next"), "start", "-p", String(PORT)];
+  const args = [
+    join(folder, "node_modules/next/dist/bin/next"),
+    "start",
+    "-H",
+    "localhost",
+    "-p",
+    String(PORT),
+  ];
   const child = spawn(process.execPath, args, { cwd: folder, env, stdio: "inherit" });
   const ended = new Promise((done) => child.once("exit", done));
   for (let i = 0; i < 100; i++) {
@@ -69,6 +81,11 @@ try {
     try {
       const page = await browser.newPage();
       const problems = [];
+      const drawn = [];
+      page.on("response", (r) => {
+        if (r.status() >= 400) problems.push(`${r.status()} ${r.url()}`);
+        else drawn.push(r.url());
+      });
       page.on("console", (m) => ["error", "warning"].includes(m.type()) && problems.push(m.text()));
       page.on("pageerror", (error) => problems.push(error.message));
       const first = await (await fetch(URL_)).text();
@@ -79,7 +96,10 @@ try {
       await button.click();
       await page.getByText("Pressed 1").waitFor({ timeout: 5000 });
       const fill = await button.evaluate((node) => getComputedStyle(node).backgroundColor);
-      if (fill !== "rgb(36, 86, 166)") problems.push(`The style sheet is missing: ${fill}`);
+      const expected = name === "next" ? "rgb(36, 86, 166)" : "rgb(11, 113, 104)";
+      if (fill !== expected) problems.push(`The style sheet is missing: ${fill}`);
+      if (!drawn.some((url) => /triquetra-(light|dark)/.test(url)))
+        problems.push("The picture of the theme was not loaded.");
       if (problems.length > 0) throw new Error(`${name}: ${problems.join("\n")}`);
       console.log(`${name}: built, opened, works`);
       await page.close();

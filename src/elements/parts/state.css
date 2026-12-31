@@ -1,0 +1,32 @@
+/* A state is a sign and a word. The colour only repeats it. */
+.gl-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  font: var(--gl-weight-action) 1rem/1.3 var(--gl-font-action);
+  overflow-wrap: anywhere;
+}
+/* The second value is what screen readers get: nothing, the word says it. */
+.gl-state::before {
+  flex: none;
+  font: 700 0.875rem/1 var(--gl-font-read);
+  content: "•";
+  content: "•" / "";
+}
+.gl-state-ok::before {
+  content: "✓";
+  content: "✓" / "";
+}
+.gl-state-warn::before {
+  content: "!";
+  content: "!" / "";
+}
+.gl-state-bad::before {
+  content: "✕";
+  content: "✕" / "";
+}
+.gl-state-info::before {
+  content: "→";
+  content: "→" / "";
+}

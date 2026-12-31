@@ -57,11 +57,12 @@ At work:
 
 ```html
 <button type="button" class="gl-button" aria-disabled="true" aria-busy="true">
-  <span class="gl-spinner" aria-hidden="true"></span>Saving
+  <span class="gl-spinner" aria-hidden="true"></span>
+  Saving
 </button>
 ```
 
-Not possible now, with the reason. `aria-disabled` keeps the button reachable, but it does not stop a press: your script has to ignore it. Use `disabled` instead when you have no script.
+Not possible now, with the reason. **Known gap:** the reason is a `title` for now, which neither keyboard nor touch can reach. Say it in the text beside the button too, until the element shows it itself. `aria-disabled` keeps the button reachable, but it does not stop a press: your script has to ignore it. Use `disabled` instead when you have no script.
 
 <!-- example: button/off -->
 
@@ -78,3 +79,187 @@ It sends the form it stands in:
 ```html
 <button type="submit" class="gl-button gl-button-primary">Send</button>
 ```
+
+## Field
+
+A label, help, the box with the native field in it, and what is wrong with it. The same `gl-box` and `gl-input` hold an `input`, a `select` or a `textarea`.
+
+<!-- example: field/plain -->
+
+```html
+<div class="gl-field">
+  <label class="gl-label" for="name">Name</label>
+  <span class="gl-help" id="name-help">This is how others see it.</span>
+  <span class="gl-box"><input class="gl-input" id="name" aria-describedby="name-help" /></span>
+</div>
+```
+
+With a problem. `aria-invalid` colours the box, the sentence says what to do:
+
+<!-- example: field/problem -->
+
+```html
+<div class="gl-field">
+  <label class="gl-label" for="port">Port</label>
+  <span class="gl-box">
+    <input
+      class="gl-input"
+      id="port"
+      inputmode="numeric"
+      aria-invalid="true"
+      aria-describedby="port-why"
+      value="99999"
+    />
+  </span>
+  <span class="gl-why" id="port-why">Enter a number from 1 to 65535.</span>
+</div>
+```
+
+Not possible now:
+
+<!-- example: field/off -->
+
+```html
+<div class="gl-field">
+  <label class="gl-label" for="region">Region</label>
+  <span class="gl-box"><input class="gl-input" id="region" disabled value="Europe" /></span>
+</div>
+```
+
+## State
+
+A sign and a word. The sign comes from the class and is silent for screen readers, so the word has to say it all.
+
+<!-- example: state/ok -->
+
+```html
+<span class="gl-state gl-state-ok">running</span>
+```
+
+<!-- example: state/warn -->
+
+```html
+<span class="gl-state gl-state-warn">3 days old</span>
+```
+
+<!-- example: state/bad -->
+
+```html
+<span class="gl-state gl-state-bad">not reachable</span>
+```
+
+<!-- example: state/info -->
+
+```html
+<span class="gl-state gl-state-info">waiting</span>
+```
+
+<!-- example: state/idle -->
+
+```html
+<span class="gl-state">off</span>
+```
+
+## Card
+
+Choose the level of the heading that fits your page.
+
+<!-- example: card/plain -->
+
+```html
+<section class="gl-card">
+  <header class="gl-card-head"><h3>Storage</h3></header>
+  <div class="gl-card-body"><p>120 GB of 400 GB are in use.</p></div>
+</section>
+```
+
+The most important one. Use `gl-card-main` **at most once on a page**; a theme may decorate it:
+
+<!-- example: card/main -->
+
+```html
+<section class="gl-card gl-card-main">
+  <header class="gl-card-head">
+    <h3>Photos</h3>
+    <span class="gl-state gl-state-ok">running</span>
+  </header>
+  <div class="gl-card-body"><p>The last backup is from today, 02:10.</p></div>
+</section>
+```
+
+## Table
+
+On a phone each row becomes a card, and every cell shows the name of its column from `data-label`. The first cell of a row is its heading.
+
+<!-- example: table/plain -->
+
+```html
+<table class="gl-table">
+  <thead>
+    <tr>
+      <th scope="col">App</th>
+      <th scope="col">State</th>
+      <th scope="col" class="gl-number">Memory</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Photos</th>
+      <td data-label="State"><span class="gl-state gl-state-ok">running</span></td>
+      <td data-label="Memory" class="gl-number">1,240 MB</td>
+    </tr>
+    <tr>
+      <th scope="row">Wiki</th>
+      <td data-label="State"><span class="gl-state gl-state-bad">stopped</span></td>
+      <td data-label="Memory" class="gl-number">0 MB</td>
+    </tr>
+  </tbody>
+</table>
+```
+
+## Empty and loading
+
+<!-- example: place/empty -->
+
+```html
+<div class="gl-empty">
+  <h3>No apps yet</h3>
+  <p>Get the first one from the catalogue.</p>
+  <button type="button" class="gl-button gl-button-primary">Open the catalogue</button>
+</div>
+```
+
+Use `role="status"` so that screen readers say it:
+
+<!-- example: place/loading -->
+
+```html
+<div class="gl-loading" role="status"><p>Loading photos</p></div>
+```
+
+## Dialog
+
+The browser's own dialog keeps the focus inside, closes with Escape and gives the focus back.
+
+<!-- example: dialog/plain -->
+
+```html
+<dialog class="gl-dialog" id="sure" aria-labelledby="sure-title">
+  <form method="dialog">
+    <header class="gl-dialog-head"><h2 id="sure-title">Remove photos?</h2></header>
+    <div class="gl-dialog-body">
+      <p>The data stays in the bin for 14 days. Until then you can bring it back.</p>
+    </div>
+    <footer class="gl-dialog-foot">
+      <button type="submit" class="gl-button">Keep</button>
+      <button type="submit" class="gl-button gl-button-danger">Remove photos</button>
+    </footer>
+  </form>
+</dialog>
+```
+
+Open it with one line of script, `document.getElementById("sure").showModal()`, or without any where [invoker commands](https://developer.mozilla.org/docs/Web/API/Invoker_Commands_API) work: `<button commandfor="sure" command="show-modal">`.
+
+## Title of a page
+
+`<h1 class="gl-title">Photos</h1>`, once on a page. A theme may put a sign before it.

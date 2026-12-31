@@ -1,6 +1,6 @@
 // The gallery runs the built package under `default-src 'self'`.
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
 const problems: string[] = [];
 test.beforeEach(async ({ page }) => {
@@ -14,36 +14,130 @@ test.beforeEach(async ({ page }) => {
 });
 test.afterEach(() => expect(problems).toEqual([]));
 
-for (const colorScheme of ["light", "dark"] as const)
-  test(`axe finds nothing, ${colorScheme}`, async ({ page }) => {
-    await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
-    const { violations } = await new AxeBuilder({ page })
-      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"])
-      .analyze();
-    expect(violations.map(({ id, nodes }) => [id, nodes.map(({ html }) => html)])).toEqual([]);
+const THEMES = ["plain", "knot"] as const;
+const choose = (page: Page, name: string) =>
+  page.getByRole("button", { name, exact: true }).click();
+const outside = (page: Page) =>
+  page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+/** Everything a finger has to hit, and text that is too small. */
+const tooSmall = (page: Page) =>
+  page.evaluate(() => {
+    const seen = [...document.querySelectorAll("body *")].filter((node) => node.checkVisibility());
+    const targets = seen.filter((node) => node.matches("button, input, select, textarea, a[href]"));
+    return [
+      ...targets
+        .map((node) => ({ node, box: node.getBoundingClientRect() }))
+        .filter(({ box }) => box.width < 44 || box.height < 44)
+        .map(({ node, box }) => `${node.outerHTML.slice(0, 80)} ${box.width}x${box.height}`),
+      ...seen
+        .filter((node) => Number.parseFloat(getComputedStyle(node).fontSize) < 12)
+        .map((node) => `small text: ${node.outerHTML.slice(0, 80)}`),
+    ];
   });
 
-for (const width of [320, 375, 1280])
-  test(`targets are large enough and nothing sticks out at ${width} px`, async ({ page }) => {
-    await page.setViewportSize({ width, height: 800 });
-    const small = await page.locator("button").evaluateAll((nodes) =>
-      nodes
-        .map((node) => ({
-          box: node.getBoundingClientRect(),
-          size: Number.parseFloat(getComputedStyle(node).fontSize),
-          text: node.textContent,
-        }))
-        .filter(({ box, size }) => box.width < 44 || box.height < 44 || size < 12),
-    );
-    expect(small).toEqual([]);
-    expect(
-      await page.evaluate(() => document.documentElement.scrollWidth - innerWidth),
-    ).toBeLessThanOrEqual(0);
-    await page.evaluate(() => (document.documentElement.dir = "rtl"));
-    expect(
-      await page.evaluate(() => document.documentElement.scrollWidth - innerWidth),
-    ).toBeLessThanOrEqual(0);
+for (const theme of THEMES) {
+  for (const colorScheme of ["light", "dark"] as const)
+    test(`${theme}: axe finds nothing, ${colorScheme}`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
+      await choose(page, theme);
+      const check = async () => {
+        const { violations } = await new AxeBuilder({ page })
+          .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"])
+          .analyze();
+        return violations.map(({ id, nodes }) => [id, nodes.map(({ html }) => html)]);
+      };
+      expect(await check()).toEqual([]);
+      await page.getByRole("button", { name: "Open the dialog" }).first().click();
+      expect(await check()).toEqual([]);
+    });
+
+  for (const width of [320, 375, 1280])
+    test(`${theme}: targets are large enough and nothing sticks out at ${width} px`, async ({
+      page,
+    }) => {
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await page.setViewportSize({ width, height: 800 });
+      await choose(page, theme);
+      expect(await tooSmall(page)).toEqual([]);
+      expect(await outside(page)).toBeLessThanOrEqual(0);
+      await page.evaluate(() => (document.documentElement.dir = "rtl"));
+      expect(await outside(page)).toBeLessThanOrEqual(0);
+      await page.getByRole("button", { name: "Open the dialog" }).first().click();
+      expect(await tooSmall(page)).toEqual([]);
+      const box = (await page.locator("dialog[open]").boundingBox())!;
+      expect(box.x).toBeGreaterThanOrEqual(0);
+      expect(box.x + box.width).toBeLessThanOrEqual(width);
+      expect(box.y + box.height).toBeLessThanOrEqual(800);
+    });
+
+  test(`${theme}: the dialog works with the keyboard`, async ({ page }) => {
+    await choose(page, theme);
+    const opener = page.getByRole("button", { name: "Open the dialog" }).first();
+    await opener.focus();
+    await page.keyboard.press("Enter");
+    const dialog = page.getByRole("dialog", { name: "Remove photos?" });
+    await expect(dialog).toBeVisible();
+    await expect(dialog.getByRole("button", { name: "Keep" })).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+    await expect(opener).toBeFocused();
+    await page.keyboard.press("Enter");
+    await dialog.getByRole("button", { name: "Keep" }).press("Enter");
+    await expect(dialog).toBeHidden();
   });
+}
+
+/** The addresses of all pictures in the style of an element. */
+const pictures = (page: Page, selector: string, pseudo?: string) =>
+  page
+    .locator(selector)
+    .first()
+    .evaluate((node, pseudo) => {
+      const style = getComputedStyle(node, pseudo);
+      const found = `${style.backgroundImage} ${style.borderImageSource}`.matchAll(
+        /([a-z]+-(?:light|dark))[^/]*\.svg/g,
+      );
+      return [...found].map(([, name]) => name);
+    }, pseudo);
+
+test("knot draws in the colours of its area", async ({ page }) => {
+  const asked: string[] = [];
+  page.on("response", (response) => {
+    if (response.url().includes(".svg")) asked.push(`${response.status()}`);
+  });
+  await page.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" });
+  await choose(page, "knot");
+  expect(await pictures(page, "h1", "::before")).toEqual(["triquetra-light"]);
+  expect(await pictures(page, ".gl-card-main")).toEqual(["corners-light"]);
+  expect(await pictures(page, ".gl-dialog")).toEqual(["band-light"]);
+  expect(await pictures(page, '[data-area="knot"] .gl-card-main')).toEqual(["corners-dark"]);
+  expect(await pictures(page, '[data-area="plain"] .gl-card-main')).toEqual([]);
+  await choose(page, "dark");
+  expect(await pictures(page, ".gl-card-main")).toEqual(["corners-dark"]);
+  expect(await pictures(page, '[data-area="scheme-only"] .gl-card-main')).toEqual([
+    "corners-light",
+  ]);
+  await page.waitForLoadState("networkidle");
+  expect(asked.length).toBeGreaterThan(3);
+  expect(new Set(asked)).toEqual(new Set(["200"]));
+});
+
+test("knot only moves where motion is welcome", async ({ page }) => {
+  await choose(page, "knot");
+  await choose(page, "light");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  expect(await pictures(page, ".gl-loading", "::before")).toEqual(["way-light"]);
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  expect(await pictures(page, ".gl-loading", "::before")).toEqual(["walk-light"]);
+});
+
+test("knot leaves its ornament out on paper", async ({ page }) => {
+  await choose(page, "knot");
+  await page.emulateMedia({ media: "print" });
+  expect(await pictures(page, ".gl-card-main")).toEqual([]);
+  expect(await pictures(page, ".gl-empty", "::before")).toEqual([]);
+  await expect(page.locator(".gl-card-main").first()).toHaveCSS("border-top-width", "1px");
+});
 
 test("the scheme is chosen with the keyboard", async ({ page }) => {
   const dark = page.getByRole("button", { name: "dark", exact: true });
@@ -60,12 +154,12 @@ test("the scheme is chosen with the keyboard", async ({ page }) => {
 
 // Bundlers rewrite and shorten CSS. Colours must follow an inner scheme all the same.
 test("an area that only sets a scheme is right after bundling", async ({ page }) => {
-  await page.emulateMedia({ colorScheme: "light" });
+  await page.emulateMedia({ colorScheme: "dark" });
   const area = page.locator('[data-area="scheme-only"]');
-  await expect(area).toHaveCSS("background-color", "rgb(17, 20, 23)");
+  await expect(area).toHaveCSS("background-color", "rgb(246, 247, 249)");
   await expect(area.locator(".gl-button-primary").first()).toHaveCSS(
     "background-color",
-    "rgb(138, 180, 248)",
+    "rgb(36, 86, 166)",
   );
 });
 
@@ -90,4 +184,7 @@ test("forced colours keep an outline on every button", async ({ page, browserNam
     ),
   );
   expect([pressed, plain]).toEqual(["3px", "1px"]);
+  await choose(page, "knot");
+  expect(await pictures(page, ".gl-card-main")).toEqual([]);
+  expect(await pictures(page, ".gl-dialog")).toEqual([]);
 });

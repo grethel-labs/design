@@ -1,0 +1,47 @@
+/* A label, help, the box with the native field in it, and what is wrong with it. The box carries
+   the look: Safari 26.0 to 26.3 ignores the rules of a theme on the field itself. */
+.gl-field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.gl-label {
+  font-weight: 600;
+}
+.gl-help,
+.gl-why {
+  font-size: 0.875rem;
+}
+.gl-box {
+  display: block;
+  box-sizing: border-box;
+  min-width: 0;
+  border: var(--gl-border) solid;
+  border-radius: var(--gl-radius-control);
+}
+.gl-box:focus-within {
+  outline: 3px solid var(--gl-focus);
+  outline-offset: 2px;
+}
+.gl-input {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding: 8px 12px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+  font: 400 1rem/1.4 var(--gl-font-read);
+}
+.gl-input::placeholder {
+  color: var(--gl-muted);
+  opacity: 1;
+}
+@media (forced-colors: active) {
+  .gl-box:has([aria-invalid="true"]) {
+    border-width: 3px;
+  }
+}

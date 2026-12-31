@@ -1,0 +1,66 @@
+/* The pictures are made by scripts/themes/knot.mjs, one for light and one for dark areas. They only
+   decorate. `#k` keeps bundlers from turning them into data: addresses, which a strict content
+   security policy refuses. */
+
+/* The title of a page, once. */
+.gl-title {
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
+}
+.gl-title::before {
+  flex: none;
+  width: 1.15em;
+  height: 1.15em;
+  background: var(--gl-light, url("./knot/triquetra-light.svg#k"))
+    var(--gl-dark, url("./knot/triquetra-dark.svg#k")) center / contain no-repeat;
+  content: "";
+}
+
+/* The most important card of a page, once. */
+.gl-card-main {
+  padding: 22px;
+  border-color: var(--gl-line2);
+  border-image: var(--gl-light, url("./knot/corners-light.svg#k"))
+    var(--gl-dark, url("./knot/corners-dark.svg#k")) 80 / 68px / 0 round;
+}
+
+.gl-dialog {
+  padding: 30px;
+  border-image: var(--gl-light, url("./knot/band-light.svg#k"))
+    var(--gl-dark, url("./knot/band-dark.svg#k")) 40 / 44px / 0 round;
+}
+
+:is(.gl-empty, .gl-loading)::before {
+  width: min(320px, 72vw);
+  aspect-ratio: 1;
+  background: var(--gl-light, url("./knot/labyrinth-light.svg#k"))
+    var(--gl-dark, url("./knot/labyrinth-dark.svg#k")) center / contain no-repeat;
+  content: "";
+}
+/* The way through the labyrinth. It moves only where motion is welcome. */
+.gl-loading::before {
+  background-image: var(--gl-light, url("./knot/way-light.svg#k"))
+    var(--gl-dark, url("./knot/way-dark.svg#k"));
+}
+
+.gl-table thead th {
+  border-bottom: 5px double var(--gl-line2);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .gl-loading::before {
+    background-image: var(--gl-light, url("./knot/walk-light.svg#k"))
+      var(--gl-dark, url("./knot/walk-dark.svg#k"));
+  }
+}
+@media (max-width: 600px) {
+  .gl-card-main {
+    padding: 12px;
+    border-image-width: 46px;
+  }
+  .gl-dialog {
+    padding: 20px;
+    border-image-width: 32px;
+  }
+}

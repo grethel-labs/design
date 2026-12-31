@@ -1,55 +1,78 @@
 import "./gallery.css";
 import "@grethel-labs/design/elements.css";
-import { StrictMode, useState } from "react";
+import "@grethel-labs/design/themes/knot.css";
+import { StrictMode, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { Button, Design, type Scheme } from "@grethel-labs/design/elements";
+import { knot } from "@grethel-labs/design/themes/knot";
 import { plain } from "@grethel-labs/design/themes/plain";
-import { EXAMPLES } from "./examples.tsx";
+import { groups } from "./examples.tsx";
 
+const THEMES = [plain, knot];
 const SCHEMES: readonly Scheme[] = ["auto", "light", "dark"];
 
-function All() {
-  return (
-    <div className="row">
-      {Object.entries(EXAMPLES).map(([name, element]) => (
-        <span key={name} data-example={name}>
+function All({ place }: { place: string }) {
+  const id = (name: string) => `${place}-${name}`;
+  const open = () => (document.getElementById(id("sure")) as HTMLDialogElement).showModal();
+  return Object.entries(groups(id)).map(([title, examples]) => (
+    <section key={title} className={title === "Button" || title === "State" ? "row" : "stack"}>
+      <h2>{title}</h2>
+      {title === "Dialog" && <Button onPress={open}>Open the dialog</Button>}
+      {Object.entries(examples).map(([name, element]) => (
+        <div key={name} data-example={name}>
           {element}
-        </span>
+        </div>
       ))}
-    </div>
+    </section>
+  ));
+}
+
+function Choice<T extends string>(props: {
+  title: string;
+  options: readonly T[];
+  value: T;
+  onChoose: (value: T) => void;
+}) {
+  return (
+    <fieldset className="row">
+      <legend>{props.title}</legend>
+      {props.options.map((name) => (
+        <Button key={name} pressed={props.value === name} onPress={() => props.onChoose(name)}>
+          {name}
+        </Button>
+      ))}
+    </fieldset>
   );
 }
 
 function Gallery() {
+  const [theme, setTheme] = useState("plain");
   const [scheme, setScheme] = useState<Scheme>("auto");
-  const choose = (next: Scheme) => {
-    document.documentElement.dataset.glScheme = next;
-    setScheme(next);
-  };
+  useEffect(() => {
+    Object.assign(document.documentElement.dataset, { glTheme: theme, glScheme: scheme });
+  }, [theme, scheme]);
   return (
     <main>
-      <h1>Gallery</h1>
-      <fieldset className="row">
-        <legend>Light or dark</legend>
-        {SCHEMES.map((name) => (
-          <Button key={name} pressed={scheme === name} onPress={() => choose(name)}>
-            {name}
-          </Button>
-        ))}
-      </fieldset>
-      <h2>Button</h2>
-      <All />
-      {(["light", "dark"] as const).map((name) => (
-        <Design key={name} theme={plain} scheme={name}>
-          <section className="area" data-area={name}>
-            <h2>Area, always {name}</h2>
-            <All />
+      <h1 className="gl-title">Gallery</h1>
+      <Choice
+        title="Theme"
+        options={THEMES.map(({ name }) => name)}
+        value={theme}
+        onChoose={setTheme}
+      />
+      <Choice title="Light or dark" options={SCHEMES} value={scheme} onChoose={setScheme} />
+      <All place="page" />
+      {THEMES.map((inner) => (
+        <Design key={inner.name} theme={inner} scheme="dark">
+          <section className="area" data-area={inner.name}>
+            <h2>An area of its own: {inner.name}, dark</h2>
+            <All place={inner.name} />
           </section>
         </Design>
       ))}
-      <section className="area" data-area="scheme-only" data-gl-scheme="dark">
-        <h2>Inner area with a scheme of its own</h2>
-        <All />
+      <section className="area" data-area="scheme-only" data-gl-scheme="light">
+        <h2>An area that is always light</h2>
+        <All place="light" />
       </section>
     </main>
   );

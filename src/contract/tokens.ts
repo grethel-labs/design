@@ -65,7 +65,10 @@ export const PAIRS: readonly { front: Colour; back: Colour; least: number }[] = 
     back: `${front}-soft` as const,
     least: 4.5,
   })),
+  { front: "muted", back: "note", least: 4.5 },
+  { front: "muted", back: "soft", least: 4.5 },
   { front: "on-accent", back: "accent", least: 4.5 },
+  { front: "accent", back: "soft", least: 3 },
   ...(["line2", "focus"] as const).flatMap((front) =>
     (["bg", "card"] as const).map((back) => ({ front, back, least: 3 })),
   ),

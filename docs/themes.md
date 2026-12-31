@@ -1,10 +1,23 @@
 # Themes
 
-| Theme    | Look                                                      | State     |
-| -------- | --------------------------------------------------------- | --------- |
-| `plain`  | simple, system font. The fallback, part of `elements.css` | available |
-| `sketch` | drawn by hand                                             | planned   |
-| `knot`   | knotwork and labyrinths                                   | planned   |
+| Theme    | Look                                                      | State                                  |
+| -------- | --------------------------------------------------------- | -------------------------------------- |
+| `plain`  | simple, system font. The fallback, part of `elements.css` | available                              |
+| `sketch` | drawn by hand                                             | planned                                |
+| `knot`   | knotwork and labyrinths                                   | **preview**, the look may still change |
+
+## `knot`
+
+Knotwork frames dialogs and marks the corners of the main card, a triquetra stands before the title of a page, and a labyrinth fills empty and loading places. All of it is decoration: it carries no meaning, never lies under text, and is left out on paper and with forced colours.
+
+Use `gl-title` and `gl-card-main` at most once on a page. Ornament that repeats is noise.
+
+```js
+import "@grethel-labs/design/themes/knot.css";
+import { knot } from "@grethel-labs/design/themes/knot";
+```
+
+Without a bundler, copy `dist/themes/knot.css` and the folder `dist/themes/knot` beside it.
 
 ## A theme is a folder
 
@@ -34,5 +47,7 @@ writeFileSync("ember.css", themeCss(file, readFileSync("theme.css", "utf8")));
 `checkTheme` looks at names, gaps, values and the contrast of all pairs that appear on each other: 4.5 for text, 3 for lines and focus. It does not read `theme.css`. It finds mistakes; it is **no protection against bad intent**. A theme is code like any other package you install.
 
 Style input fields through tokens and the element around them, never through `input` or `textarea` directly: Safari 26.0 to 26.3 ignores scoped rules on them.
+
+Ornament can be pictures of your own, light and dark: `background-image: var(--gl-light, url("light.svg")) var(--gl-dark, url("dark.svg"))`. The browser only loads the one it shows. Show a picture that moves only inside `@media (prefers-reduced-motion: no-preference)`; the elements stop CSS animations, but they cannot stop a picture.
 
 A theme with painters exports functions, so its `index.ts` starts with `"use client"`. Then it can be passed on from a server component.
