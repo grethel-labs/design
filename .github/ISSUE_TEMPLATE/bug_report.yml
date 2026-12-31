@@ -1,0 +1,22 @@
+name: Bug report
+description: An element or a theme looks or behaves wrong.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: example
+    attributes:
+      label: Smallest example
+      description: The JSX or HTML that shows the problem, and the theme.
+      render: html
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens, and what should happen
+      description: A screenshot helps.
+    validations: { required: true }
+  - type: input
+    id: where
+    attributes:
+      label: Package version, browser and device
+    validations: { required: true }

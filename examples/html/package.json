@@ -1,0 +1,11 @@
+{
+  "name": "example-html",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "@grethel-labs/design": "*"
+  }
+}

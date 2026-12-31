@@ -1,0 +1,83 @@
+{
+  "name": "@grethel-labs/design",
+  "version": "0.0.0",
+  "description": "Accessible interface elements with interchangeable themes, for React and plain HTML.",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/grethel-labs/design.git"
+  },
+  "homepage": "https://github.com/grethel-labs/design#readme",
+  "bugs": "https://github.com/grethel-labs/design/issues",
+  "keywords": [
+    "design-system",
+    "react",
+    "accessibility",
+    "themes",
+    "css"
+  ],
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "files": [
+    "dist",
+    "docs",
+    "CHANGELOG.md",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "exports": {
+    "./elements": {
+      "types": "./dist/elements/index.d.ts",
+      "default": "./dist/elements/index.js"
+    },
+    "./elements.css": "./dist/elements.css",
+    "./contract": {
+      "types": "./dist/contract/index.d.ts",
+      "default": "./dist/contract/index.js"
+    },
+    "./themes/plain": {
+      "types": "./dist/themes/plain/index.d.ts",
+      "default": "./dist/themes/plain/index.js"
+    },
+    "./theme.schema.json": "./dist/theme.schema.json",
+    "./package.json": "./package.json"
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "gallery": "vite build",
+    "start": "npm run build && npm run gallery && vite preview",
+    "typecheck": "tsc --noEmit",
+    "lint": "oxlint --deny-warnings",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "playwright test",
+    "examples": "node scripts/examples.mjs",
+    "check": "npm run format:check && npm run build && npm run typecheck && npm run lint && npm run gallery && npm test"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.1",
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "oxlint": "1.100.0",
+    "prettier": "3.10.3",
+    "publint": "0.3.25",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "7.1.2",
+    "vite": "8.4.6"
+  }
+}

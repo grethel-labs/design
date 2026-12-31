@@ -1,0 +1,59 @@
+.gl-button {
+  position: relative;
+  display: inline-flex;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  max-width: 100%;
+  margin: 0;
+  padding: 8px 16px;
+  border: var(--gl-border) solid;
+  border-radius: var(--gl-radius-control);
+  font: var(--gl-weight-action) 1rem/1.25 var(--gl-font-action);
+  overflow-wrap: anywhere;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    background-color var(--gl-t-fast) var(--gl-ease-out),
+    border-color var(--gl-t-fast) var(--gl-ease-out);
+}
+.gl-button:focus-visible {
+  outline: 3px solid var(--gl-focus);
+  outline-offset: 2px;
+}
+.gl-button:is(:disabled, [aria-disabled="true"]) {
+  cursor: not-allowed;
+}
+.gl-button[aria-busy="true"] {
+  cursor: progress;
+}
+
+.gl-spinner {
+  flex: none;
+  box-sizing: border-box;
+  width: 1em;
+  height: 1em;
+  border: 2px solid currentcolor;
+  border-inline-end-color: transparent;
+  border-radius: 50%;
+  animation: gl-turn 900ms linear infinite;
+}
+@keyframes gl-turn {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@media (forced-colors: active) {
+  .gl-button-primary,
+  .gl-button[aria-pressed="true"] {
+    border-width: 3px;
+  }
+  .gl-button:is(:disabled, [aria-disabled="true"]) {
+    border-color: GrayText;
+    color: GrayText;
+  }
+}

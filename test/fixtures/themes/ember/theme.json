@@ -1,0 +1,115 @@
+{
+  "name": "ember",
+  "contract": 1,
+  "origin": "Test theme that lives outside of the package.",
+  "license": "Apache-2.0",
+  "colours": {
+    "bg": {
+      "light": "#fff8f2",
+      "dark": "#1c120c"
+    },
+    "card": {
+      "light": "#fffdfb",
+      "dark": "#281a12"
+    },
+    "note": {
+      "light": "#eef1f4",
+      "dark": "#232a31"
+    },
+    "shade": {
+      "light": "#0a0d1080",
+      "dark": "#000000a6"
+    },
+    "fg": {
+      "light": "#14181d",
+      "dark": "#eaedf0"
+    },
+    "muted": {
+      "light": "#535c66",
+      "dark": "#a7b0ba"
+    },
+    "line": {
+      "light": "#d7dce2",
+      "dark": "#323a43"
+    },
+    "line2": {
+      "light": "#6f7985",
+      "dark": "#7d8793"
+    },
+    "focus": {
+      "light": "#1d4f8f",
+      "dark": "#8fc1ff"
+    },
+    "accent": {
+      "light": "#9a3412",
+      "dark": "#fdba74"
+    },
+    "on-accent": {
+      "light": "#ffffff",
+      "dark": "#2a1205"
+    },
+    "soft": {
+      "light": "#ffe8d6",
+      "dark": "#4a2a17"
+    },
+    "ok": {
+      "light": "#0b6b3a",
+      "dark": "#6ce9a6"
+    },
+    "ok-soft": {
+      "light": "#e2f4e9",
+      "dark": "#12301f"
+    },
+    "warn": {
+      "light": "#8a4b00",
+      "dark": "#fdb022"
+    },
+    "warn-soft": {
+      "light": "#fdf0dc",
+      "dark": "#38270c"
+    },
+    "bad": {
+      "light": "#b42318",
+      "dark": "#ff9088"
+    },
+    "bad-soft": {
+      "light": "#fdeae8",
+      "dark": "#401b18"
+    },
+    "info": {
+      "light": "#1d4f8f",
+      "dark": "#8fc1ff"
+    },
+    "info-soft": {
+      "light": "#e3ecfa",
+      "dark": "#1b2d44"
+    },
+    "idle": {
+      "light": "#535c66",
+      "dark": "#a7b0ba"
+    },
+    "idle-soft": {
+      "light": "#eef1f4",
+      "dark": "#232a31"
+    }
+  },
+  "values": {
+    "font-read": "system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+    "font-head": "system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+    "font-action": "system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+    "font-mono": "ui-monospace, \"SF Mono\", Menlo, Consolas, monospace",
+    "weight-head": "650",
+    "weight-action": "600",
+    "radius-card": "8px",
+    "radius-control": "22px",
+    "radius-dialog": "10px",
+    "border": "1px",
+    "t-fast": "120ms",
+    "t-mid": "180ms",
+    "t-slow": "240ms",
+    "ease-out": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+    "ease-in": "cubic-bezier(0.4, 0, 1, 1)",
+    "ease-pop": "cubic-bezier(0.2, 1.2, 0.4, 1)",
+    "typing": "0"
+  }
+}

@@ -1,0 +1,44 @@
+/* Light and dark. An area says which with `data-gl-scheme`; an outermost area that says nothing
+   follows the device, an inner one the area around it. `initial` lets the fallback of var() count,
+   an empty value leaves it out; see src/contract/css.ts. */
+[data-gl-theme]:not([data-gl-theme] *),
+:is([data-gl-theme], [data-gl-theme] *)[data-gl-scheme="auto"] {
+  --gl-light: initial;
+  --gl-dark: ;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  [data-gl-theme]:not([data-gl-theme] *),
+  :is([data-gl-theme], [data-gl-theme] *)[data-gl-scheme="auto"] {
+    --gl-light: ;
+    --gl-dark: initial;
+  }
+}
+:is([data-gl-theme], [data-gl-theme] *)[data-gl-scheme="light"] {
+  --gl-light: initial;
+  --gl-dark: ;
+  color-scheme: light;
+}
+:is([data-gl-theme], [data-gl-theme] *)[data-gl-scheme="dark"] {
+  --gl-light: ;
+  --gl-dark: initial;
+  color-scheme: dark;
+}
+
+/* These rules hold for every theme. `!important` in our first layer wins over all later ones. */
+@media (prefers-reduced-motion: reduce) {
+  [data-gl-theme] :is([class^="gl-"], [class*=" gl-"]),
+  [data-gl-theme] :is([class^="gl-"], [class*=" gl-"])::before,
+  [data-gl-theme] :is([class^="gl-"], [class*=" gl-"])::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media print {
+  :is([data-gl-theme], [data-gl-theme] [data-gl-scheme]) {
+    --gl-light: initial !important;
+    --gl-dark: !important;
+    background: none !important;
+    color-scheme: light !important;
+  }
+}
