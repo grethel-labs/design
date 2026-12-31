@@ -16,7 +16,7 @@
     --gl-cards: initial;
   }
 }
-@container gl-table (max-width: 720px) {
+@container gl-table (max-width: 800px) {
   .gl-table:has(> thead th:nth-child(5)) {
     --gl-wide: ;
     --gl-cards: initial;
@@ -69,6 +69,13 @@
 }
 .gl-table tbody th {
   font-weight: var(--gl-weight-action);
+}
+/* Long addresses may break anywhere; the name of a thing and its state are not torn apart for them. */
+.gl-table tbody th {
+  min-width: var(--gl-wide, 6em) var(--gl-cards, 0);
+}
+.gl-table .gl-state {
+  overflow-wrap: break-word;
 }
 .gl-table tbody tr:last-child,
 .gl-table tbody tr:last-child > * {

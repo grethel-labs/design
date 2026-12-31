@@ -193,6 +193,24 @@ test("a table follows the room it has, not the screen", async ({ page }) => {
   }
 });
 
+test("a table does not tear short words apart", async ({ page }) => {
+  for (const theme of ["plain", "sketch", "knot"]) {
+    await choose(page, theme);
+    const lines = await page
+      .locator('[data-example="table/six"]')
+      .first()
+      .evaluate((place) => {
+        (place as HTMLElement).style.width = "810px";
+        return [...place.querySelectorAll("tbody th, tbody .gl-state")].map((node) => {
+          const words = document.createRange();
+          words.selectNodeContents(node);
+          return new Set([...words.getClientRects()].map((box) => Math.round(box.top))).size;
+        });
+      });
+    expect(lines, theme).toEqual([1, 1, 1, 1]);
+  }
+});
+
 test("a table is still one on a phone", async ({ page, browserName }) => {
   await page.setViewportSize({ width: 375, height: 800 });
   const table = page.locator('[data-example="table/plain"] table').first();

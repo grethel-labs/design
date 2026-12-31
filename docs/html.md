@@ -256,7 +256,7 @@ With a line below the heading:
 
 ## Table
 
-Where the table has little room each row becomes a card, and every cell shows the name of its column from `data-label`. That depends on the `gl-table-place` around it and not on the screen: below 480 px, or below 720 px from five columns on. Without that place it always stays a table. The first cell of a row is its heading.
+Where the table has little room each row becomes a card, and every cell shows the name of its column from `data-label`. That depends on the `gl-table-place` around it and not on the screen: below 480 px, or below 800 px from five columns on. Without that place it always stays a table. The first cell of a row is its heading.
 
 **Keep the roles.** They look needless on a `<table>`, but some browsers stop telling screen readers that it is one once its rows are laid out as cards.
 
