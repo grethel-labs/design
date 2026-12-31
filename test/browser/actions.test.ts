@@ -196,12 +196,10 @@ test("a field that says too late that it is secret has no value from then on", a
 
 test("going back asks too where the entry before is older than the page", async ({ page }) => {
   // As when a person goes on while the app still loads: nobody has numbered that entry.
-  await page.addInitScript(() => {
-    if (location.hash) return;
-    history.replaceState(null, "", "#/before");
-    history.pushState(null, "", "#/start");
-  });
-  await openApp(page, "fixtures/actions.tsx");
+  await page.goto("/app/?early");
+  await page.evaluate(() => (location.hash = "#/before"));
+  await page.evaluate(() => (location.hash = "#/start"));
+  await page.addScriptTag({ url: "/app/app.js", type: "module" });
   await page.getByLabel("Note").fill("typed");
   await page.evaluate(() => history.back());
   const leaving = page.locator("#leaving");
