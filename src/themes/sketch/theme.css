@@ -127,7 +127,7 @@
   border-color: var(--gl-ink);
   box-shadow: none;
 }
-.gl-box:has(:disabled) {
+.gl-box:has(.gl-input:disabled) {
   border-style: solid;
   background: var(--gl-card);
   color: var(--gl-fg);
