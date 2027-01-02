@@ -21,6 +21,7 @@ A state always has a sign and a word from the element. A theme only colours it.
 | `src/elements` | the elements, and what they say about themselves         | `contract`, `paint`, `ports`, React |
 | `src/shadcn`   | code from shadcn/ui, changed as little as possible       | React, Base UI                      |
 | `src/drawings` | small pictures made from data, an entry of their own     | `elements`, React                   |
+| `src/data`     | forms for data, an entry of their own                    | `elements`, React                   |
 | `src/combobox` | the combobox, an entry of its own                        | `elements`, `shadcn`, React         |
 | `src/panel`    | pages a service describes in data, an entry of their own | `elements`, `drawings`, React       |
 | `src/themes/*` | one folder per theme                                     | `contract`                          |

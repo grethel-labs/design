@@ -65,6 +65,7 @@ const styles = (folder) =>
 const elements = [
   ...styles("elements"),
   ...styles("combobox"),
+  ...styles("data"),
   ...styles("drawings"),
   ...styles("panel"),
   await utilities(join(src, "shadcn")),

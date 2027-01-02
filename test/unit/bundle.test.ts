@@ -75,3 +75,13 @@ test("panels come alone, and an app without them loads nothing of them", async (
   for (const other of ["elements", "drawings"])
     expect((await bundle(other)).text, other).not.toMatch(PANEL);
 });
+
+test("forms for data come alone, and an app without them loads nothing of them", async () => {
+  const DATA = /gl-measure-bar/;
+  const script = async (name: string) => (await bundle(name)).first;
+  const data = await script("data");
+  expect(data).toMatch(DATA);
+  for (const other of [BASE_UI, EXCALIPLANT, PEN, HAND]) expect(data).not.toMatch(other);
+  for (const other of ["elements", "drawings"])
+    expect(await script(other), other).not.toMatch(DATA);
+});

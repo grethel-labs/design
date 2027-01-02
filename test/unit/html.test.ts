@@ -52,9 +52,9 @@ test("the documented HTML is what React renders", () => {
     Object.keys(examples)
       .filter(
         (name) =>
-          // The search, colours, patterns and sliders need their script, drawings and panels their data, so they
+          // The search, colours, patterns and sliders need their script, drawings, forms for data and panels their data, so they
           // are not for plain HTML.
-          !/^(choice\/search|colour\/|pattern\/|slider\/|drawing\/|panel\/)/.test(name) &&
+          !/^(choice\/search|colour\/|pattern\/|slider\/|drawing\/|data\/|panel\/)/.test(name) &&
           !["button/long", "table/six", "table/card", "table/empty", "tabs/choose"].includes(name),
       )
       .toSorted(),
