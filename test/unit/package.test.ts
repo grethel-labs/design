@@ -49,6 +49,9 @@ test("a page that does not say how it is encoded shows the right signs", () => {
   for (const [key, value] of Object.entries(entries)) {
     if (!key.endsWith(".css")) continue;
     const css = readFileSync(`${root}${value as string}`, "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
-    expect(css.match(/[^ -~\s]+/g), key).toBeNull();
+    expect(
+      [...css].filter((sign) => sign.codePointAt(0)! > 127),
+      key,
+    ).toEqual([]);
   }
 });
