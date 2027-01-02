@@ -73,3 +73,8 @@ export const PAIRS: readonly { front: Colour; back: Colour; least: number }[] = 
     (["bg", "card"] as const).map((back) => ({ front, back, least: 3 })),
   ),
 ];
+
+/** States a person has to tell apart at a glance, and how far apart they have to look (OKLab). A sign and a
+ * word always stand beside them. */
+export const STATES = ["ok", "warn", "bad"] as const satisfies readonly Colour[];
+export const ALIKE = 0.08;

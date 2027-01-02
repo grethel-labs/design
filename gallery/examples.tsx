@@ -7,6 +7,7 @@ import {
   BigFact,
   Button,
   Choice,
+  ColourPick,
   Copy,
   Empty,
   Fact,
@@ -29,6 +30,7 @@ import {
   Table,
   Tabs,
   Text,
+  Tint,
   type Option,
   type Column,
 } from "@grethel-labs/design/elements";
@@ -140,6 +142,25 @@ const switches: Record<string, ReactElement> = {
   "switch/no": <Switch name="Reachable from outside" on={false} onChange={nothing} />,
   "switch/off": (
     <Switch name="Encrypted" on onChange={nothing} disabled="This cannot be turned off again." />
+  ),
+};
+
+/** Chosen in the gallery, so it can be tried: for these two alone. */
+function Coloured({ name }: { name: string }) {
+  const [colour, set] = useState("#6a3fc4");
+  return (
+    <>
+      <ColourPick name={name} value={colour} onChange={set} />
+      <Tint colour={colour}>
+        <Button look="primary">Listen</Button> <Button pressed>Loud</Button>
+      </Tint>
+    </>
+  );
+}
+const colours: Record<string, ReactElement> = {
+  "colour/pick": <Coloured name="Colour of the music" />,
+  "colour/off": (
+    <ColourPick name="Colour" value="" onChange={nothing} disabled="Everyone here shares one." />
   ),
 };
 
@@ -476,6 +497,7 @@ export const groups = (id: Id): Record<string, Record<string, ReactElement>> => 
   Button: button,
   Field: field,
   Choice: choice,
+  Colour: colours,
   Switch: switches,
   Setting: settings(id),
   Link: links,

@@ -38,6 +38,36 @@ import { knot } from "@grethel-labs/design/themes/knot";
 
 Without a bundler, copy `dist/themes/knot.css` and the folder `dist/themes/knot` beside it.
 
+## Other colours
+
+One colour is enough. The greys take its hue and keep their lightness, and everything stays readable, in light and dark:
+
+```jsx
+<Design page theme={sketch} colours="#6a3fc4">
+```
+
+| Where                | How                                                                        |
+| -------------------- | -------------------------------------------------------------------------- |
+| the whole page       | `<Design page theme={…} colours={…}>`                                      |
+| an area              | `<Design theme={…} colours={…}>`; `colours={null}` is the theme's own      |
+| one element or a few | `<Tint colour="#6a3fc4">` around a card, a button, a row; `inline` in text |
+
+Areas inside follow, unless they say otherwise. That holds for `<Design>`; an element with nothing but `data-gl-scheme` starts again with the colours of the theme.
+
+Each colour can be given by its name as well, for light, dark or both: `colours={{ accent: "#6a3fc4", card: { light: "#fffdf5" } }}`. All names are in `COLOURS`.
+
+**What is moved.** A colour that cannot be read goes to the nearest tone of its hue that can. A ground goes as far towards the chosen colour as its text allows. `ok`, `warn` and `bad` stay as they are, also beside a red accent, and a chosen one that looks like another of them is left out. Anything but `#rrggbb` is left out too, so the value may come from a database.
+
+**For a person** there is an element. It shows the colour in light and dark and says when it was moved; your app keeps the value, `""` stands for the theme:
+
+```jsx
+<ColourPick id="look/colour" name="Colour" value={colour} onChange={setColour} />
+```
+
+**In your code** have a test ask instead of relying on that: `checkColours(sketch.colours, "#6a3fc4")` lists what is too weak and moves nothing. `palette(sketch.colours, "#6a3fc4")` gives the colours and what was moved.
+
+**What does not work.** `Tint` changes the accent, what stands on it and its soft ground. The ground, text and lines of a single element stay those of the area, otherwise a card in a hand-drawn page would look like one of another theme; take a `<Design>` for that. The pictures of `knot` keep the colours they were drawn in. A theme has to export its `colours`, as ours do; with only its name there is nothing to calculate from.
+
 ## A theme is a folder
 
 ```text
@@ -69,7 +99,7 @@ A third argument of `themeCss` takes your `@font-face` rules.
 
 `themeCss` adds the layer and the scope, and refuses an incomplete file. [`test/fixtures/themes/ember`](../test/fixtures/themes/ember) is such a theme, and the browser tests use it.
 
-`checkTheme` looks at names, gaps, values and the contrast of all pairs that appear on each other: 4.5 for text, 3 for lines and focus. It does not read `theme.css`. It finds mistakes; it is **no protection against bad intent**. A theme is code like any other package you install.
+`checkTheme` looks at names, gaps, values and the contrast of all pairs that appear on each other: 4.5 for text, 3 for lines and focus. `ok`, `warn` and `bad` have to look different. It does not read `theme.css`. It finds mistakes; it is **no protection against bad intent**. A theme is code like any other package you install.
 
 Style input fields through tokens and the element around them, never through `input` or `textarea` directly: Safari 26.0 to 26.3 ignores scoped rules on them.
 

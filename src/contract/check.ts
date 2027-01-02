@@ -1,10 +1,11 @@
 // Finds what is wrong with a theme.json: gaps, unsafe values and weak contrast.
+import { contrast, distance } from "./colour.ts";
 import { HEX, HEX_ALPHA, LONGEST, NAME, TEXT, VALUE } from "./patterns.ts";
-import { CONTRACT } from "./theme.ts";
-import { COLOURS, PAIRS, VALUES } from "./tokens.ts";
+import { CONTRACT, type ThemeFile } from "./theme.ts";
+import { ALIKE, COLOURS, PAIRS, STATES, VALUES, type Colour } from "./tokens.ts";
 
 export interface Problem {
-  code: "shape" | "missing" | "unknown" | "value" | "contrast";
+  code: "shape" | "missing" | "unknown" | "value" | "contrast" | "alike";
   /** Where, such as `colours.fg.dark`. */
   at: string;
   message: string;
@@ -18,18 +19,35 @@ const fits = (value: unknown, pattern: string): value is string =>
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value);
 
-function luminance(hex: string): number {
-  const channel = (at: number) => {
-    const c = Number.parseInt(hex.slice(at, at + 2), 16) / 255;
-    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+/** Where colours cannot be told apart: text and lines on their grounds, and one state from another. */
+export function weaknesses(colours: ThemeFile["colours"]): Problem[] {
+  const given = (name: Colour, scheme: "light" | "dark") => {
+    const value: unknown = colours[name]?.[scheme];
+    return fits(value, HEX) ? value : null;
   };
-  return 0.2126 * channel(1) + 0.7152 * channel(3) + 0.0722 * channel(5);
-}
-
-/** The WCAG contrast of two `#rrggbb` colours, 1 to 21. */
-export function contrast(a: string, b: string): number {
-  const [x, y] = [luminance(a), luminance(b)];
-  return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+  const problems: Problem[] = [];
+  const say = (code: Problem["code"], at: string, message: string) =>
+    void problems.push({ code, at, message });
+  for (const { front, back, least } of PAIRS)
+    for (const scheme of ["light", "dark"] as const) {
+      const [a, b] = [given(front, scheme), given(back, scheme)];
+      if (!a || !b) continue;
+      const found = contrast(a, b);
+      if (found < least)
+        say(
+          "contrast",
+          `colours.${front}.${scheme}`,
+          `Contrast on "${back}" is ${found.toFixed(2)}, it needs ${least}.`,
+        );
+    }
+  for (const [i, one] of STATES.entries())
+    for (const other of STATES.slice(i + 1))
+      for (const scheme of ["light", "dark"] as const) {
+        const [a, b] = [given(one, scheme), given(other, scheme)];
+        if (a && b && distance(a, b) < ALIKE)
+          say("alike", `colours.${one}.${scheme}`, `It looks like "${other}".`);
+      }
+  return problems;
 }
 
 /** All problems of a theme file. An empty list means it fulfils the contract. */
@@ -63,7 +81,6 @@ export function checkTheme(file: unknown): Problem[] {
   unknown("colours.", colours, COLOURS);
   unknown("values.", values, VALUES);
 
-  const good = new Map<string, string>();
   for (const name of COLOURS) {
     const pair = colours[name];
     if (isRecord(pair)) unknown(`colours.${name}.`, pair, ["light", "dark"]);
@@ -73,7 +90,6 @@ export function checkTheme(file: unknown): Problem[] {
       if (value === undefined) say("missing", at, "Every colour needs a light and a dark value.");
       else if (!fits(value, name === "shade" ? HEX_ALPHA : HEX))
         say("value", at, "Write the colour as #rrggbb.");
-      else good.set(`${name}.${scheme}`, value);
     }
   }
   for (const name of VALUES) {
@@ -83,17 +99,5 @@ export function checkTheme(file: unknown): Problem[] {
       say("value", `values.${name}`, `Use a plain CSS value, at most ${LONGEST} characters.`);
   }
 
-  for (const { front, back, least } of PAIRS)
-    for (const scheme of ["light", "dark"] as const) {
-      const [a, b] = [good.get(`${front}.${scheme}`), good.get(`${back}.${scheme}`)];
-      if (!a || !b) continue;
-      const found = contrast(a, b);
-      if (found < least)
-        say(
-          "contrast",
-          `colours.${front}.${scheme}`,
-          `Contrast on "${back}" is ${found.toFixed(2)}, it needs ${least}.`,
-        );
-    }
-  return problems;
+  return [...problems, ...weaknesses(colours as ThemeFile["colours"])];
 }

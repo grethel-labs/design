@@ -59,11 +59,13 @@ export interface Painters {
   line?(path: string, seed: number): readonly Stroke[];
 }
 
-/** What a theme's entry exports. Its colours and shapes are in its CSS file. */
+/** What a theme's entry exports. Its shapes are in its CSS file. */
 export interface Theme {
   name: string;
   contract: typeof CONTRACT;
   painters?: Painters;
+  /** The colours of its `theme.json`, for an app that lets somebody choose others. */
+  colours?: ThemeFile["colours"];
 }
 
 export type Scheme = "auto" | "light" | "dark";

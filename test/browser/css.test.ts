@@ -1,7 +1,8 @@
 // The style sheet on its own, on plain HTML: areas, layers and old browsers.
 import { readFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
-import { themeCss } from "@grethel-labs/design/contract";
+import { colourProperties, palette, themeCss } from "@grethel-labs/design/contract";
+import { plain } from "@grethel-labs/design/themes/plain";
 
 const at = (path: string) => readFileSync(new URL(`../../${path}`, import.meta.url), "utf8");
 const elements = at("dist/elements.css");
@@ -174,4 +175,21 @@ test("an inner theme follows the light or dark around it", async ({ page }) => {
   expect(await look(page, "b")).toEqual(emberLook(EMBER.light));
   await page.locator("#area").evaluate((node) => (node.dataset.glScheme = "light"));
   expect(await look(page, "a")).toEqual(emberLook(EMBER.light));
+});
+
+test("chosen colours as a style sheet of their own, for pages without a script", async ({
+  page,
+}) => {
+  const { colours } = palette(plain.colours!, "#c62828");
+  const lines = colourProperties(colours).map(([name, value]) => `${name}: ${value};`);
+  await show(
+    page,
+    `${elements} [data-gl-theme], [data-gl-scheme] { ${lines.join(" ")} }`,
+    `<div data-gl-theme="plain" data-gl-scheme="light">${button("a")}
+      <div data-gl-scheme="dark">${button("b")}</div></div>`,
+  );
+  expect((await look(page, "a")).fill).toBe("rgb(198, 40, 40)");
+  expect(colours.accent.dark).not.toBe(colours.accent.light);
+  const [r, g, b] = [1, 3, 5].map((i) => Number.parseInt(colours.accent.dark.slice(i, i + 2), 16));
+  expect((await look(page, "b")).fill).toBe(`rgb(${r}, ${g}, ${b})`);
 });
