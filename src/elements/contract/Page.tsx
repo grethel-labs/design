@@ -30,6 +30,10 @@ interface Standing {
 /** Where an element stands: on which page, in which element. */
 export const Place = createContext<Standing | null>(null);
 
+/** The language of the app, known from the first render on, on a server too. Not part of `Place`: where it
+ * changes, only what shows a text is rendered again. */
+export const Say = createContext(english.say);
+
 export function usePage(): PageView {
   return known(useContext(Place)).page;
 }
@@ -112,5 +116,9 @@ export function Page({
     [page, exposed],
   );
   const place = useMemo(() => ({ page, parent: ROOT }), [page]);
-  return <Place.Provider value={place}>{children}</Place.Provider>;
+  return (
+    <Say.Provider value={texts.say}>
+      <Place.Provider value={place}>{children}</Place.Provider>
+    </Say.Provider>
+  );
 }

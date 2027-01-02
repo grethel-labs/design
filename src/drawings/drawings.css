@@ -1,0 +1,318 @@
+/* The room decides, not the screen: a drawing in a narrow column turns like one on a phone. */
+.gl-drawing {
+  min-width: 0;
+  font: 0.9375rem/1.4 var(--gl-font-read);
+  overflow-wrap: anywhere;
+}
+.gl-drawing i {
+  box-sizing: border-box;
+  font-style: normal;
+}
+.gl-drawing :is(b, .gl-link) {
+  font: var(--gl-weight-action) 1.0625rem/1.25 var(--gl-font-action);
+}
+.gl-drawn-note {
+  color: var(--gl-muted);
+  font-size: 0.875rem;
+}
+.gl-drawn-box,
+.gl-hostbox {
+  --gl-ink: var(--gl-line2);
+  position: relative;
+  box-sizing: border-box;
+  min-width: 0;
+  border: var(--gl-border) solid var(--gl-ink);
+  border-radius: var(--gl-radius-control);
+  background: var(--gl-card);
+  isolation: isolate;
+}
+.gl-drawn-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 10px 14px;
+}
+/* The places a theme draws in, and the CSS border that stands until it has. */
+:is(.gl-station, .gl-event-station) {
+  position: relative;
+  border: 1.6px solid var(--gl-ink);
+  border-radius: 50%;
+  isolation: isolate;
+}
+@media screen and (forced-colors: none) {
+  :is(.gl-drawn-box, .gl-hostbox, .gl-station, .gl-event-station):has(> .gl-frame > .gl-ink) {
+    border-color: transparent;
+  }
+  .gl-flow-arrow:has(> .gl-frame > .gl-ink)::after,
+  .gl-flow-arrow:has(> .gl-frame > .gl-ink)::before {
+    display: none;
+  }
+}
+
+.gl-flow {
+  container-type: inline-size;
+}
+.gl-flow-row {
+  display: flex;
+  align-items: center;
+}
+.gl-flow-stage {
+  display: grid;
+  flex: 1 1 0;
+  gap: 10px;
+  min-width: 0;
+}
+.gl-flow-way {
+  display: grid;
+  flex: 0 1 auto;
+  justify-items: center;
+  box-sizing: border-box;
+  min-width: 48px;
+  max-width: 30%;
+  padding: 0 6px;
+  color: var(--gl-muted);
+  font: var(--gl-weight-action) 0.9375rem/1.2 var(--gl-font-action);
+  text-align: center;
+}
+/* The arrow of a theme that draws none: a line and a tip. */
+.gl-flow-arrow {
+  --gl-ink: currentcolor;
+  position: relative;
+  isolation: isolate;
+}
+.gl-flow-arrow::before,
+.gl-flow-arrow::after {
+  position: absolute;
+  box-sizing: border-box;
+  border: 0 solid currentcolor;
+  content: "";
+}
+.gl-flow-arrow::after {
+  width: 8px;
+  height: 8px;
+  border-width: 1.6px 1.6px 0 0;
+}
+.gl-flow-right {
+  width: 100%;
+  min-width: 36px;
+  height: 20px;
+}
+/* Not `:dir(rtl)`: bundlers that write for older browsers turn it into a list of languages. */
+[dir="rtl"] .gl-flow-right:not([dir="rtl"] [dir="ltr"] *) {
+  scale: -1 1;
+}
+.gl-flow-right::before {
+  top: 9px;
+  right: 3px;
+  left: 2px;
+  border-top-width: 1.6px;
+}
+.gl-flow-right::after {
+  top: 6px;
+  right: 3px;
+  rotate: 45deg;
+}
+.gl-flow-down {
+  display: none;
+  width: 20px;
+  height: 34px;
+}
+.gl-flow-down::before {
+  top: 2px;
+  bottom: 3px;
+  left: 9px;
+  border-left-width: 1.6px;
+}
+.gl-flow-down::after {
+  bottom: 3px;
+  left: 6px;
+  rotate: 135deg;
+}
+@container (max-width: 600px) {
+  .gl-flow-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .gl-flow-stage {
+    flex: none;
+    grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr));
+  }
+  .gl-flow-way {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    max-width: none;
+    padding: 4px 0;
+  }
+  .gl-flow-right {
+    display: none;
+  }
+  .gl-flow-down {
+    display: block;
+    flex: none;
+  }
+}
+
+.gl-beat {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 26px;
+}
+.gl-beat > i {
+  width: 8px;
+  min-width: 2px;
+  height: 9px;
+  border: 1px solid var(--gl-line2);
+  border-radius: 2px;
+}
+.gl-beat > .gl-beat-done {
+  height: 22px;
+  border-color: var(--gl-accent);
+  background: var(--gl-accent);
+}
+
+.gl-stations {
+  display: flex;
+  align-items: center;
+  min-height: 26px;
+}
+.gl-station {
+  --gl-ink: var(--gl-line2);
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  font-size: 0.875rem;
+}
+.gl-station-done {
+  --gl-ink: var(--gl-accent);
+  color: var(--gl-accent);
+}
+.gl-station-next {
+  background: repeating-linear-gradient(-45deg, var(--gl-accent) 0 1px, transparent 1px 5px)
+    content-box;
+}
+.gl-station + .gl-station {
+  margin-inline-start: 18px;
+}
+.gl-station + .gl-station::before {
+  position: absolute;
+  inset-inline-end: calc(100% + 2.6px);
+  width: 16px;
+  border-top: 1.6px solid var(--gl-line2);
+  content: "";
+}
+.gl-station-done + .gl-station::before {
+  border-color: var(--gl-accent);
+}
+
+.gl-hostbox {
+  --gl-ink: var(--gl-fg);
+  --gl-ink-width: 2;
+  display: grid;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--gl-radius-card);
+}
+.gl-hostbox-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  min-width: 0;
+}
+.gl-hostbox-head > * {
+  min-width: 0;
+}
+.gl-hostbox-inside {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr));
+  gap: 10px;
+}
+.gl-hostbox-sign {
+  flex: none;
+  width: 24px;
+  height: 18px;
+  border: 1.6px solid;
+  border-radius: 3px;
+  color: var(--gl-line2);
+}
+.gl-hostbox-machine .gl-hostbox-sign {
+  background: linear-gradient(currentcolor, currentcolor) center / 100% 1.6px no-repeat;
+}
+.gl-hostbox-switch .gl-hostbox-sign {
+  height: 13px;
+  background: repeating-linear-gradient(90deg, currentcolor 0 2px, transparent 2px 5px) center /
+    14px 5px no-repeat;
+}
+.gl-hostbox-cloud .gl-hostbox-sign {
+  border-style: dashed;
+  border-radius: 12px 14px 8px 8px;
+}
+
+.gl-event {
+  position: relative;
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  align-items: center;
+  gap: 0 12px;
+  padding-bottom: 16px;
+}
+.gl-event:last-child {
+  padding-bottom: 0;
+}
+.gl-event:not(:last-child)::before {
+  position: absolute;
+  inset: 20px auto -1px;
+  inset-inline-start: 10px;
+  border-inline-start: 1.6px solid var(--gl-line2);
+  content: "";
+}
+.gl-event-station {
+  --gl-ink: var(--gl-accent);
+  width: 18px;
+  height: 18px;
+  margin-inline-start: 2px;
+}
+.gl-event-by-system > .gl-event-station {
+  background: var(--gl-accent);
+}
+.gl-event-by-person > .gl-event-station {
+  --gl-ink: var(--gl-warn);
+  background: var(--gl-note);
+}
+.gl-event-words {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 2;
+  align-items: center;
+  gap: 2px 12px;
+  min-width: 0;
+}
+.gl-event-words > * {
+  min-width: 0;
+}
+
+/* Colours go, so what is done and who did it has to be told by a filled shape. */
+@media (forced-colors: active) {
+  .gl-beat > .gl-beat-done,
+  .gl-event-by-system > .gl-event-station {
+    border-color: Highlight;
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+  .gl-station-done {
+    font-weight: 700;
+  }
+}
+/* Backgrounds are left out on paper. */
+@media print {
+  .gl-beat > .gl-beat-done,
+  .gl-event-by-system > .gl-event-station {
+    print-color-adjust: exact;
+  }
+}

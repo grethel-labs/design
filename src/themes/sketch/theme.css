@@ -290,3 +290,14 @@
     padding-bottom: max(16px, env(safe-area-inset-bottom));
   }
 }
+
+/* No two strokes stand alike. */
+.gl-beat > i {
+  border-radius: 3px 2px 3px 2px;
+}
+.gl-beat > i:nth-child(3n) {
+  rotate: 2deg;
+}
+.gl-beat > i:nth-child(4n) {
+  rotate: -2.5deg;
+}

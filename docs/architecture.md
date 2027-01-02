@@ -12,18 +12,19 @@ A state always has a sign and a word from the element. A theme only colours it.
 
 ## Folders
 
-| Folder         | Holds                                              | May import                          |
-| -------------- | -------------------------------------------------- | ----------------------------------- |
-| `src/contract` | token names, theme types, checks, the CSS builder  | nothing                             |
-| `src/paint`    | draws what a theme with painters returns           | `contract`                          |
-| `src/patterns` | patterns for a ground, made from a number          | `contract`                          |
-| `src/ports`    | what an app hands in: texts, addresses             | nothing                             |
-| `src/elements` | the elements, and what they say about themselves   | `contract`, `paint`, `ports`, React |
-| `src/shadcn`   | code from shadcn/ui, changed as little as possible | React, Base UI                      |
-| `src/combobox` | the combobox, an entry of its own                  | `elements`, `shadcn`, React         |
-| `src/themes/*` | one folder per theme                               | `contract`                          |
+| Folder         | Holds                                                | May import                          |
+| -------------- | ---------------------------------------------------- | ----------------------------------- |
+| `src/contract` | token names, theme types, checks, the CSS builder    | nothing                             |
+| `src/paint`    | draws what a theme with painters returns             | `contract`                          |
+| `src/patterns` | patterns for a ground, made from a number            | `contract`                          |
+| `src/ports`    | what an app hands in: texts, addresses               | nothing                             |
+| `src/elements` | the elements, and what they say about themselves     | `contract`, `paint`, `ports`, React |
+| `src/shadcn`   | code from shadcn/ui, changed as little as possible   | React, Base UI                      |
+| `src/drawings` | small pictures made from data, an entry of their own | `elements`, React                   |
+| `src/combobox` | the combobox, an entry of its own                    | `elements`, `shadcn`, React         |
+| `src/themes/*` | one folder per theme                                 | `contract`                          |
 
-`test/unit/direction.test.ts` reads every import and fails when one points elsewhere. Themes do not import each other. `src/paint` knows no theme either: it gets them handed over. Folders for drawings and panels follow.
+`test/unit/direction.test.ts` reads every import and fails when one points elsewhere. Themes do not import each other. `src/paint` knows no theme either: it gets them handed over. A folder for panels follows.
 
 ## Drawing
 

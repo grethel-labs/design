@@ -39,6 +39,10 @@
       "types": "./dist/combobox/index.d.ts",
       "default": "./dist/combobox/index.js"
     },
+    "./drawings": {
+      "types": "./dist/drawings/index.d.ts",
+      "default": "./dist/drawings/index.js"
+    },
     "./elements.css": "./dist/elements.css",
     "./contract": {
       "types": "./dist/contract/index.d.ts",

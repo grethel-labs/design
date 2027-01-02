@@ -77,15 +77,15 @@ The elements and the hand-drawn look began in [OpsTend](https://github.com/greth
 | `look/fonts/Excalifont-Regular.woff2` | `themes/sketch/assets/`                                                    | moved                                                                            |
 | `look/fonts/LICENSE.txt`              | `themes/sketch/assets/Excalifont-LICENSE.txt`                              | moved                                                                            |
 | `look/nav.ts`                         | `elements/navigation.ts`                                                   | the list of areas stays in OpsTend                                               |
-| `look/drawings/Beat.tsx`              | `drawings/Beat.tsx`                                                        |                                                                                  |
-| `look/drawings/Drawing.tsx`           | `drawings/Drawing.tsx`                                                     |                                                                                  |
-| `look/drawings/Flow.tsx`              | `drawings/Flow.tsx`                                                        | strokes come from the theme                                                      |
-| `look/drawings/HostBox.tsx`           | `drawings/HostBox.tsx`                                                     |                                                                                  |
-| `look/drawings/Stations.tsx`          | `drawings/Stations.tsx`                                                    |                                                                                  |
-| `look/drawings/Timeline.tsx`          | `drawings/Timeline.tsx`                                                    |                                                                                  |
-| `look/drawings/drawings.css`          | `drawings/drawings.css`                                                    |                                                                                  |
-| `look/drawings/index.ts`              | `drawings/index.ts`                                                        |                                                                                  |
-| `look/drawings/progress.ts`           | `drawings/progress.ts`                                                     |                                                                                  |
+| `look/drawings/Beat.tsx`              | `drawings/Beat.tsx`                                                        | moved                                                                            |
+| `look/drawings/Drawing.tsx`           | `drawings/Drawing.tsx`                                                     | moved; the `id` of a link may be left out                                        |
+| `look/drawings/Flow.tsx`              | `drawings/Flow.tsx`                                                        | moved; strokes come from the theme, arrows are in CSS where it has none          |
+| `look/drawings/HostBox.tsx`           | `drawings/HostBox.tsx`                                                     | moved                                                                            |
+| `look/drawings/Stations.tsx`          | `drawings/Stations.tsx`                                                    | moved; the next station is hatched in every theme                                |
+| `look/drawings/Timeline.tsx`          | `drawings/Timeline.tsx`                                                    | moved; `Event` is `TimelineEvent`, `by: "opstend"` is `by: "system"`             |
+| `look/drawings/drawings.css`          | `drawings/drawings.css`                                                    | moved; the crooked strokes are in `themes/sketch`                                |
+| `look/drawings/index.ts`              | `drawings/index.ts`                                                        | moved                                                                            |
+| `look/drawings/progress.ts`           | `drawings/progress.ts`                                                     | moved                                                                            |
 | `look/zorec/Figure.tsx`               | stays in OpsTend                                                           | the figure; it draws with `themes/sketch/pen`                                    |
 | `look/zorec/Notes.tsx`                | stays in OpsTend                                                           | the figure; it draws with `themes/sketch/pen`                                    |
 | `look/zorec/cable.ts`                 | stays in OpsTend                                                           | the figure; it draws with `themes/sketch/pen`                                    |
