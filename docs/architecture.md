@@ -16,6 +16,7 @@ A state always has a sign and a word from the element. A theme only colours it.
 | -------------- | -------------------------------------------------- | ----------------------------------- |
 | `src/contract` | token names, theme types, checks, the CSS builder  | nothing                             |
 | `src/paint`    | draws what a theme with painters returns           | `contract`                          |
+| `src/patterns` | patterns for a ground, made from a number          | `contract`                          |
 | `src/ports`    | what an app hands in: texts, addresses             | nothing                             |
 | `src/elements` | the elements, and what they say about themselves   | `contract`, `paint`, `ports`, React |
 | `src/shadcn`   | code from shadcn/ui, changed as little as possible | React, Base UI                      |
@@ -78,6 +79,8 @@ The tokens are set on each area with a theme or a scheme. To change one token yo
 `src/contract/palette.ts` turns chosen colours into a full set, and the same pairs that `checkTheme` reads decide what can be read. It only calculates, so it runs on a server too. `<Design>` and `<Tint>` set the result as custom properties on their node, by script: a `style` attribute in a page from a server would need a weaker content security policy. Until the script runs, such a page shows the colours of the theme.
 
 A theme never learns of it. It reads the same tokens as before, so no theme needs a rule for a chosen colour.
+
+`<Ground>` has an observer of its own and is no place of the painter: a pattern belongs to the app and not to the theme, and is drawn once and not at every size.
 
 ## What is public
 

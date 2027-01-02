@@ -44,6 +44,10 @@
       "types": "./dist/contract/index.d.ts",
       "default": "./dist/contract/index.js"
     },
+    "./patterns": {
+      "types": "./dist/patterns/index.d.ts",
+      "default": "./dist/patterns/index.js"
+    },
     "./themes/plain": {
       "types": "./dist/themes/plain/index.d.ts",
       "default": "./dist/themes/plain/index.js"

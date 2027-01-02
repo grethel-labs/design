@@ -11,6 +11,8 @@ User-visible changes are listed here. Versions come from pull request labels; se
 - `Design`, an area with its own theme and its own light or dark.
 - `Button`, for React and plain HTML.
 - Colours of your own: one is enough, for the page, an area (`<Design colours>`) or an element (`<Tint>`), and everything stays readable. `ColourPick` lets a person choose, `palette` and `checkColours` are for code.
+- Patterns behind a page or a part of it: `Ground`, with `mandala`, `labyrinth` and `plait` from the new entry `@grethel-labs/design/patterns`. `PatternPick` lets a person choose.
+- `Slider`, a number between two others.
 - `<Design page>` sets the theme for the whole page.
 - `Page` and `useElement`: parts of a page say what they are; an index of them, marks and `ready` ([docs/contract.md](docs/contract.md)).
 - Actions: `page.invoke`, rules for what only a person may do.

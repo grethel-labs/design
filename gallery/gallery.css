@@ -86,3 +86,14 @@
 .drawing text {
   fill: var(--gl-fg);
 }
+
+.head,
+.high {
+  padding: 32px 18px;
+}
+.high {
+  width: 260px;
+  max-width: 100%;
+  box-sizing: border-box;
+  min-height: 560px;
+}

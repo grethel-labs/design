@@ -11,6 +11,7 @@ const src = fileURLToPath(new URL("../../src", import.meta.url));
 const ALLOWED: Record<string, { folders: string[]; packages: string[] }> = {
   contract: { folders: [], packages: [] },
   ports: { folders: [], packages: [] },
+  patterns: { folders: ["contract"], packages: [] },
   elements: { folders: ["contract", "paint", "ports"], packages: ["react"] },
   combobox: { folders: ["elements", "shadcn"], packages: ["react"] },
   shadcn: { folders: [], packages: ["react", "@base-ui/react"] },

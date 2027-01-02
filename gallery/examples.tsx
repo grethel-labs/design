@@ -2,6 +2,7 @@
 // Every element in every state. The gallery shows them; test/unit/html.test.ts compares them with
 // the HTML in docs/html.md. The dialog is written with its classes: React opens its own by script.
 import { useState, type ReactElement } from "react";
+import { labyrinth, mandala, plait, seedOf } from "@grethel-labs/design/patterns";
 import { Combobox } from "@grethel-labs/design/combobox";
 import {
   BigFact,
@@ -14,6 +15,7 @@ import {
   Facts,
   Field,
   FilePick,
+  Ground,
   Groups,
   Icon,
   Link,
@@ -22,9 +24,11 @@ import {
   Meter,
   NavLink,
   Note,
+  PatternPick,
   SaveBand,
   Section,
   Setting,
+  Slider,
   State,
   Switch,
   Table,
@@ -33,10 +37,13 @@ import {
   Tint,
   type Option,
   type Column,
+  type PatternValue,
 } from "@grethel-labs/design/elements";
 
 /** Makes an id for one place in the page: the gallery shows every example several times. */
 export type Id = (name: string) => string;
+
+export const PATTERNS = [mandala, labyrinth, plait];
 
 const button: Record<string, ReactElement> = {
   "button/plain": <Button>Open</Button>,
@@ -162,6 +169,59 @@ const colours: Record<string, ReactElement> = {
   "colour/off": (
     <ColourPick name="Colour" value="" onChange={nothing} disabled="Everyone here shares one." />
   ),
+};
+
+/** An app of its own colour, with a pattern made from its name. */
+function Patterned({ name }: { name: string }) {
+  const [value, set] = useState<PatternValue>({
+    pattern: "mandala",
+    seed: seedOf(name),
+    density: 2,
+    strength: 80,
+  });
+  return (
+    <>
+      <PatternPick name={name} patterns={PATTERNS} value={value} onChange={set} />
+      <Tint colour="#b3245f">
+        <Ground {...value} pattern={PATTERNS.find((one) => one.name === value.pattern)}>
+          <div className="head">
+            <Text>
+              Photos, <Link to="/photos">12,480 pictures</Link>
+            </Text>
+          </div>
+        </Ground>
+      </Tint>
+    </>
+  );
+}
+const patterns: Record<string, ReactElement> = {
+  "pattern/pick": <Patterned name="Pattern of the photos" />,
+  "pattern/high": (
+    <Ground pattern={labyrinth} seed="garden">
+      <div className="high">
+        <Text>A part that is higher than wide: the pattern runs out softly.</Text>
+      </div>
+    </Ground>
+  ),
+  "pattern/off": (
+    <PatternPick
+      name="Pattern"
+      patterns={PATTERNS}
+      value={{ pattern: "", seed: 1, density: 3, strength: 60 }}
+      onChange={nothing}
+      disabled="Everyone here shares one."
+    />
+  ),
+};
+/** Chosen in the gallery, so it can be tried. */
+function Loud({ name }: { name: string }) {
+  const [value, set] = useState(40);
+  return <Slider name={name} value={value} onChange={set} help="For every room." />;
+}
+const sliders: Record<string, ReactElement> = {
+  "slider/plain": <Loud name="Loudness" />,
+  "slider/words": <Slider name="Quality" max={2} value={1} says="good" onChange={nothing} />,
+  "slider/off": <Slider name="Bass" value={20} onChange={nothing} disabled="Nothing plays." />,
 };
 
 const links: Record<string, ReactElement> = {
@@ -498,6 +558,8 @@ export const groups = (id: Id): Record<string, Record<string, ReactElement>> => 
   Field: field,
   Choice: choice,
   Colour: colours,
+  Pattern: patterns,
+  Slider: sliders,
   Switch: switches,
   Setting: settings(id),
   Link: links,

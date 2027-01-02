@@ -10,6 +10,15 @@ export {
   type Moved,
   type Palette,
 } from "./palette.ts";
+export {
+  checkPattern,
+  patterned,
+  seedOf,
+  type Pattern,
+  type Patterned,
+  type PatternPlace,
+  type PatternStroke,
+} from "./pattern.ts";
 export { themeSchema } from "./schema.ts";
 export {
   CONTRACT,
