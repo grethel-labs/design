@@ -18,28 +18,42 @@ export interface HiddenProps {
   schema: InputSchema;
   required: boolean;
   missing: string | false;
-  /** One was given. Not which: this field does not know it. */
+  /** One is set. Not which: nobody here knows. */
   set: boolean;
-  /** What the person did to it, if anything: a new value, or `undefined` for none. */
-  typed: { value: unknown } | null;
-  /** `null`: back to what was given. */
-  onType: (typed: { value: unknown } | null) => void;
+  /** Whether the service says which are set; `null` where nothing is asked about that. */
+  told: boolean | null;
+  /** The new one. */
+  value: unknown;
+  /** The one that is set is to be removed. */
+  removed: boolean;
+  /** `undefined`: no new one. */
+  onType: (value: unknown) => void;
+  onRemove: (removed: boolean) => void;
 }
 
 const isNone = (value: unknown) =>
   value === undefined || (Array.isArray(value) && value.length === 0);
 
+/** What an empty field does to the one that is set. */
+function stateOf({ set, told, removed, required, value }: HiddenProps) {
+  if (removed) return REMOVED;
+  if (told === null || !isNone(value)) return null;
+  if (required) return set ? "One is set. It is needed again here." : null;
+  if (told) return set ? STAYS : null;
+  // It may keep it or not: this service does not say.
+  return set
+    ? "One is set. If this stays empty, none is sent."
+    : "If one is set, it is not shown. If this stays empty, none is sent.";
+}
+const REMOVED = "What was set will be removed.";
+const STAYS = "One is set. It stays if this is empty.";
+
 export function Hidden(props: HiddenProps) {
-  const { id, name, field, schema, required, missing, set, typed, onType } = props;
+  const { id, name, field, schema, required, missing, set, told, value, removed } = props;
+  const { onType, onRemove } = props;
   const say = useSay();
   const kind = schema.enum ? "" : kindOf(schema);
-  const removed = set && typed !== null && isNone(typed.value);
-  const value = typed?.value;
-  const state = removed
-    ? say("What was set will be removed.")
-    : set && !typed
-      ? say("One is set. It is not shown.")
-      : null;
+  const state = stateOf(props);
   const all = {
     id,
     name,
@@ -48,16 +62,14 @@ export function Hidden(props: HiddenProps) {
     help: (schema.description || kind === "array" || state) && (
       <>
         {schema.description} {kind === "array" && say("One per line.")}{" "}
-        {state && <Said id={`${id}/state`}>{state}</Said>}
+        {state && <Said id={`${id}/state`}>{say(state)}</Said>}
       </>
     ),
   };
-  // An empty field keeps what is set; the button takes it away.
-  const type = (next: unknown) => onType(isNone(next) && set ? null : { value: next });
-  const text = (next: string) => type(next === "" ? undefined : next);
+  const type = (next: unknown) => onType(isNone(next) ? undefined : next);
   const remove = () => {
-    onType(removed ? null : { value: kind === "array" ? [] : undefined });
-    announce(say(removed ? "One is set. It is not shown." : "What was set will be removed."));
+    onRemove(!removed);
+    announce(say(removed ? STAYS : REMOVED));
   };
   const options = (schema.enum ?? [true, false]).map((one) => ({
     of: one,
@@ -88,7 +100,7 @@ export function Hidden(props: HiddenProps) {
           autoComplete="new-password"
           inputMode={isNumber(schema) ? "decimal" : undefined}
           maxLength={schema.maxLength}
-          required={required && !set}
+          required={required}
           problem={
             isNumber(schema) &&
             typeof value === "string" &&
@@ -96,10 +108,10 @@ export function Hidden(props: HiddenProps) {
             say("Give a number.")
           }
           value={typeof value === "string" ? value : ""}
-          onChange={text}
+          onChange={(next) => type(next === "" ? undefined : next)}
         />
       )}
-      {set && !required && (
+      {set && told && !required && (
         <Button
           id={`${id}/remove`}
           name={`${say(removed ? "Keep what is set" : "Remove what is set")}: ${name}`}

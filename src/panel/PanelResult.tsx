@@ -5,6 +5,8 @@ import { Copy } from "../elements/controls/Copy.tsx";
 import { useSay } from "../elements/parts/named.tsx";
 import { Note } from "../elements/parts/Text.tsx";
 import { reasonOf, useBroken } from "./desk.ts";
+import { Long } from "./Long.tsx";
+import { asText } from "./show.ts";
 
 export interface PanelResultProps {
   /** Unique on the page: "panel-result/<job>". */
@@ -21,9 +23,6 @@ export interface PanelResultProps {
 
 /** Another result starts anew: no value of the last one stays. */
 export const PanelResult = (props: PanelResultProps) => <Shown key={props.id} {...props} />;
-
-const asText = (value: unknown, space?: number) =>
-  typeof value === "string" ? value : JSON.stringify(value, null, space);
 
 function Shown({ id, data, secret = [], onShow, note }: PanelResultProps) {
   const say = useSay();
@@ -48,7 +47,7 @@ function Shown({ id, data, secret = [], onShow, note }: PanelResultProps) {
         // It scrolls when it is long, and the keyboard has to reach it for that.
         // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex
         <pre className="gl-code gl-code-block" tabIndex={0} aria-label={say("Result")}>
-          {asText(data, 2)}
+          <Long text={asText(data, 2)} />
         </pre>
       )}
       {secret.length > 0 && onShow && !shown && (

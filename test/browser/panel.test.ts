@@ -11,6 +11,8 @@ interface World {
   waiting: { source: string; go: () => void }[];
   asked: string[];
   ran: [string, Record<string, unknown>][];
+  removed: string[][];
+  set: Record<string, unknown>;
   mode: "job" | "told" | "throws";
   changed: Set<() => void>;
   denied: Set<string>;
@@ -172,37 +174,42 @@ test("a secret is shown nowhere, whatever its type", async ({ page: tab }) => {
   expect(JSON.stringify(all)).not.toMatch(/not-for-the-index|not-to-be-seen/);
 });
 
-/** Settings with a secret of every type, each of them set. */
-const secrets = async (tab: Page) => {
-  await tab.evaluate(() => {
-    const hide = { writeOnly: true };
-    world.answers.settings = {
-      text: "old-text",
-      number: 4711,
-      list: ["old-one", "old-two"],
-      level: "old-level",
-      open: true,
-      deep: { user: "me", token: "old-deep" },
-      maybe: "old-maybe",
-      later: null,
-    };
-    PANEL.actions.set!.input = {
-      properties: {
-        text: { type: "string", title: "Text", ...hide },
-        number: { type: "number", title: "Number", ...hide },
-        list: { type: "array", items: { type: "string" }, title: "List", ...hide },
-        level: { enum: ["low", "old-level", "high"], title: "Level", ...hide },
-        open: { type: "boolean", title: "Open", ...hide },
-        deep: { type: "object", title: "Deep", properties: { token: hide } },
-        maybe: { title: "Maybe", anyOf: [{ type: "string", format: "password" }] } as object,
-        later: { type: "string", title: "Later", ...hide },
-      },
-      required: ["text", "open"],
-    };
-    setPanel({ ...PANEL });
-    setPage("settings");
-  });
-  await expect(tab.getByLabel("Text *")).toBeVisible();
+/** Settings with a secret of every type, each of them set. The service says so, or not (`told`); and it
+ * sends their values along, which it should not, or not (`sent`). */
+const secrets = async (tab: Page, { told = true, sent = true } = {}) => {
+  await tab.evaluate(
+    ([told, sent]) => {
+      const hide = { writeOnly: true };
+      world.answers.settings = {
+        text: "old-text",
+        number: 4711,
+        list: ["old-one", "old-two"],
+        level: "old-level",
+        open: true,
+        deep: { user: "me", token: "old-deep" },
+        maybe: "old-maybe",
+        later: null,
+      };
+      if (!sent) world.answers.settings = {};
+      if (told) world.set.settings = ["text", "number", "list", "level", "open", "deep"];
+      PANEL.actions.set!.input = {
+        properties: {
+          text: { type: "string", title: "Text", ...hide },
+          number: { type: "number", title: "Number", ...hide },
+          list: { type: "array", items: { type: "string" }, title: "List", ...hide },
+          level: { enum: ["low", "old-level", "high"], title: "Level", ...hide },
+          open: { type: "boolean", title: "Open", ...hide },
+          deep: { type: "object", title: "Deep", properties: { token: hide } },
+          maybe: { title: "Maybe", anyOf: [{ type: "string", format: "password" }] } as object,
+          later: { type: "string", title: "Later", ...hide },
+        },
+      };
+      setPanel({ ...PANEL });
+      setPage("settings");
+    },
+    [told, sent] as const,
+  );
+  await expect(tab.getByLabel("Text", { exact: true })).toBeVisible();
 };
 /** What the controls hold and the page says; a menu lists its options, so only the chosen one counts. */
 const seen = (tab: Page) =>
@@ -237,7 +244,7 @@ test("a secret that is set is not told, whatever its type, only that it is there
   const values = JSON.stringify(all.map((entry) => ({ ...entry, actions: [] })));
   expect(values).not.toMatch(/old-|4711|true/);
   await expect(tab.getByLabel("Level", { exact: true })).toHaveAccessibleDescription(
-    "One is set. It is not shown.",
+    "One is set. It stays if this is empty.",
   );
   // An assistant neither chooses nor removes one.
   const told = (id: string, action: string, input?: unknown) =>
@@ -251,56 +258,128 @@ test("a secret that is set is not told, whatever its type, only that it is there
     await told("level/remove", "press"),
   ])
     expect(answer).toMatchObject({ ok: false, reason: expect.stringMatching(/^Only you can/) });
-  // Untouched, they stay as they are.
+});
+
+for (const sent of [true, false])
+  test(`an untouched secret is never sent back, ${sent ? "also when the service sent it" : "and stays"}`, async ({
+    page: tab,
+  }) => {
+    await secrets(tab, { sent });
+    const level = tab.getByLabel("Level", { exact: true });
+    await expect(level).toHaveAccessibleDescription("One is set. It stays if this is empty.");
+    await button(tab, "Save").click();
+    await expect.poll(() => ran(tab)).toEqual([["set", {}]]);
+    await button(tab, "Remove what is set: Level").click();
+    await button(tab, "Save").click();
+    await expect.poll(async () => (await ran(tab)).length).toBe(2);
+    // Taken away is not the same as not there.
+    expect((await ran(tab))[1]).toEqual(["set", {}]);
+    expect(await tab.evaluate(() => world.removed)).toEqual([[], ["level"]]);
+  });
+
+test("a service that does not say what is set: nobody claims to know, and nothing is removed", async ({
+  page: tab,
+}) => {
+  await secrets(tab, { told: false, sent: false });
+  await expect(tab.getByLabel("Text", { exact: true })).toHaveAccessibleDescription(
+    "If one is set, it is not shown. If this stays empty, none is sent.",
+  );
+  await expect(tab.getByRole("button", { name: /^Remove/ })).toHaveCount(0);
+  // As version 1.1 has it: what was typed is sent, and nothing else.
+  await tab.getByLabel("Text", { exact: true }).fill("new-text");
   await button(tab, "Save").click();
-  await expect
-    .poll(async () => (await ran(tab))[0]?.[1])
-    .toMatchObject({ text: "old-text", number: 4711, level: "old-level", open: true });
+  await expect.poll(() => ran(tab)).toEqual([["set", { text: "new-text" }]]);
+  expect(await tab.evaluate(() => world.removed)).toEqual([[]]);
+  // One that has nothing set says that as well.
+  await tab.evaluate(() => {
+    world.set.settings = [];
+    setService("mail");
+  });
+  await expect(tab.getByLabel("Text", { exact: true })).toHaveAccessibleDescription("");
+  await tab.evaluate(() => {
+    world.set.settings = "text";
+    for (const tell of world.changed) tell();
+  });
+  await expect(tab.getByText("The service did not answer as agreed.")).toBeVisible();
+});
+
+test("a secret that is needed is typed each time, and one a row or a default has is asked for", async ({
+  page: tab,
+}) => {
+  await tab.evaluate(() => {
+    const hide = { type: "string", title: "Key", writeOnly: true };
+    PANEL.actions.set!.input = { properties: { key: hide }, required: ["key"] };
+    PANEL.actions.close!.input = { properties: { topic: hide } };
+    PANEL.actions.add!.input = { properties: { key: { ...hide, default: "old-default" } } };
+    world.answers.settings = {};
+    world.set.settings = ["key"];
+    setPanel({ ...PANEL });
+  });
+  await row(tab, "garden").getByRole("button", { name: "Close" }).click();
+  const dialog = tab.getByRole("dialog");
+  await expect(dialog.getByLabel("Key")).toHaveValue("");
+  await dialog.getByRole("button", { name: "Abbrechen" }).click();
+  await button(tab, "Add a topic").click();
+  await expect(dialog.getByLabel("Key")).toHaveValue("");
+  await dialog.getByRole("button", { name: "Continue" }).click();
+  await expect.poll(() => ran(tab)).toEqual([["add", {}]]);
+  await tab.evaluate(() => setPage("settings"));
+  const key = tab.getByLabel("Key *");
+  await expect(key).toHaveAccessibleDescription("One is set. It is needed again here.");
+  await expect(tab.getByRole("button", { name: /^Remove/ })).toHaveCount(0);
+  await button(tab, "Save").click();
+  // The browser says so itself, at the field.
+  expect(await key.evaluate((input: HTMLInputElement) => input.validity.valueMissing)).toBe(true);
+  await expect(key).toBeFocused();
+  expect(await ran(tab)).toHaveLength(1);
 });
 
 test("a secret of every type can be replaced, taken away and kept", async ({ page: tab }) => {
   await secrets(tab);
-  await tab.getByLabel("Text *").fill("new-text");
+  await tab.getByLabel("Text", { exact: true }).fill("new-text");
   // The one that is set looks like any other.
   const level = tab.getByLabel("Level", { exact: true });
   await level.selectOption("old-level");
   await expect(level).toHaveValue("old-level");
   await level.selectOption("high");
-  await tab.getByLabel("Open *").selectOption("false");
+  await tab.getByLabel("Open", { exact: true }).selectOption("false");
   await tab.getByLabel("Number", { exact: true }).pressSequentially("-1.5");
   await tab.getByLabel("List", { exact: true }).pressSequentially("new-one\nnew-two");
   const all = JSON.stringify((await index(tab)).map((entry) => ({ ...entry, actions: [] })));
   expect(all).not.toMatch(/old-|new-|high|1\.5/);
   await button(tab, "Save").click();
   await expect.poll(async () => (await ran(tab)).length).toBe(1);
-  expect((await ran(tab))[0]![1]).toMatchObject({
+  expect((await ran(tab))[0]![1]).toEqual({
     text: "new-text",
     number: -1.5,
     list: ["new-one", "new-two"],
     level: "high",
     open: false,
-    deep: { token: "old-deep" },
   });
   await button(tab, "Undo").click();
   await expect(level).toHaveValue("");
-  await expect(tab.getByLabel("Text *")).toHaveValue("");
+  await expect(tab.getByLabel("Text", { exact: true })).toHaveValue("");
 
-  await expect(button(tab, "Remove what is set: Text *")).toHaveCount(0); // it is needed
   for (const name of ["Number", "List", "Level"])
     await button(tab, `Remove what is set: ${name}`).click();
   await expect(level).toHaveAccessibleDescription("What was set will be removed.");
   await button(tab, "Keep what is set: Number").click();
   await button(tab, "Save").click();
   await expect.poll(async () => (await ran(tab)).length).toBe(2);
-  const input = (await ran(tab))[1]![1];
-  expect(input).toMatchObject({ number: 4711, list: [] });
-  expect(input).not.toHaveProperty("level");
+  expect((await ran(tab))[1]![1]).toEqual({});
+  expect(await tab.evaluate(() => world.removed[1])).toEqual(["list", "level"]);
+  // A new one in its place is not taken away.
+  await level.selectOption("low");
+  await button(tab, "Save").click();
+  await expect.poll(async () => (await ran(tab)).length).toBe(3);
+  expect((await ran(tab))[2]![1]).toEqual({ level: "low" });
+  expect(await tab.evaluate(() => world.removed[2])).toEqual(["list"]);
 
   await tab.getByLabel("Number", { exact: true }).fill("many");
   await expect(tab.getByText("Give a number.", { exact: true })).toBeVisible();
   await button(tab, "Save").click();
   await expect(tab.getByText("Still missing: Number")).toBeAttached();
-  expect(await ran(tab)).toHaveLength(2);
+  expect(await ran(tab)).toHaveLength(3);
 });
 
 test("whatever a service calls its rows, parts and fields, each has an id of its own", async ({
@@ -527,6 +606,150 @@ test("the app says what its own words are", async ({ page: tab }) => {
   );
   await expect(button(tab, "Vorbereiten")).toBeVisible();
   await expect(tab.getByText("Noch nicht freigegeben.")).toBeVisible();
+});
+
+test("a timeline says who did it only when the service says so", async ({ page: tab }) => {
+  await tab.evaluate(() => {
+    world.answers.topics = ["person", "system", "anna", null].map((who, i) => ({
+      topic: `event ${i}`,
+      who,
+      readers: i,
+    }));
+    const [, table] = PANEL.pages[0]!.sections as [object, object];
+    const past = { ...table, row_actions: [], draw: "timeline", name: "topic", by: "who" };
+    setPanel({
+      ...PANEL,
+      pages: [
+        {
+          id: "topics",
+          title: "Topics",
+          sections: [past as unknown as Panel["pages"][0]["sections"][0]],
+        },
+      ],
+    });
+    for (const tell of world.changed) tell();
+  });
+  const events = tab.locator(".gl-event");
+  await expect(events).toHaveText([
+    /By a person: event 0/,
+    /By itself: event 1/,
+    /event 2/,
+    /event 3/,
+  ]);
+  for (const i of [2, 3]) await expect(events.nth(i)).not.toContainText("By");
+});
+
+test("what a service describes wrongly is said in its place, and the rest works", async ({
+  page: tab,
+}) => {
+  const show = (panel: unknown) => tab.evaluate((panel) => setPanel(panel as Panel), panel);
+  const deep = (levels: number) => {
+    let one: object = { writeOnly: true };
+    for (let i = 0; i < levels; i += 1) one = { items: one };
+    return one;
+  };
+  const good = { type: "actions", actions: [{ action: "add", label: "Add a topic" }] };
+  await show({
+    pages: [
+      {
+        id: "topics",
+        title: "Topics",
+        sections: [
+          null,
+          { type: "facts", source: "state", items: "none" },
+          { type: "table", source: "topics", key: 7, columns: [] },
+          { type: "facts", title: { no: "text" }, source: "state", items: [] },
+          { type: "form", submit: "nobody" },
+          { type: "form", submit: "deep" },
+          { type: "form", submit: "wide" },
+          good,
+        ],
+      },
+    ],
+    actions: {
+      add: { label: "Add a topic", input: { properties: { topic: { type: "string" } } } },
+      deep: { label: "Deep", input: { properties: { one: deep(300) } } },
+      wide: {
+        label: "Wide",
+        input: { properties: { one: { enum: Array.from({ length: 6000 }, (_, i) => i) } } },
+      },
+    },
+  });
+  const wrong = tab.getByText(/^(Warning: )?A part cannot be shown as it should/);
+  await expect(wrong).toHaveCount(7);
+  await expect(wrong.nth(1)).toContainText("This has to be a list. (page.sections[1].items)");
+  await expect(wrong.nth(5)).toContainText("This is nested too deep. (actions.deep.input)");
+  await button(tab, "Add a topic").click();
+  await expect(tab.getByRole("dialog").getByLabel("topic")).toBeVisible();
+  await tab.getByRole("button", { name: "Abbrechen" }).click();
+  expect(await tab.evaluate(() => page.twice())).toEqual([]);
+  // Not one part is right, or there is none.
+  await show({ pages: [{ id: "topics", title: "Topics" }], actions: {} });
+  await expect(tab.getByText(/This page cannot be shown/)).toContainText("(page.sections)");
+  for (const sections of [[], [{ type: "from-later" }]]) {
+    await show({ pages: [{ id: "topics", title: "Topics", sections }], actions: {} });
+    await expect(tab.getByText("There is nothing here to show.")).toBeVisible();
+  }
+});
+
+test("too much is cut, and the page says so", async ({ page: tab }) => {
+  await tab.evaluate(() => {
+    const many = <T>(length: number, of: (i: number) => T) =>
+      Array.from({ length }, (_, i) => of(i));
+    let nested: unknown = [];
+    for (let i = 0; i < 100_000; i += 1) nested = [nested];
+    world.answers.topics = many(1000, (i) => ({ topic: `t${i}`, last: "x".repeat(6000) }));
+    world.answers.state = { long: "y".repeat(1_000_000), nested };
+    setPanel({
+      pages: [
+        {
+          id: "topics",
+          title: "Topics",
+          sections: [
+            {
+              type: "facts",
+              source: "state",
+              items: [
+                { key: "long", label: "z".repeat(5000) },
+                { key: "nested", label: "Nested" },
+              ],
+            },
+            {
+              type: "table",
+              source: "topics",
+              key: "topic",
+              columns: many(40, (i) => ({ key: i === 1 ? "last" : "topic", label: `c${i}` })),
+              draw: "timeline",
+              name: "topic",
+            },
+            ...many(60, (i) => ({ type: "link" as const, label: `l${i}`, url: null })),
+          ],
+        },
+      ],
+      actions: {},
+    });
+    for (const tell of world.changed) tell();
+  });
+  const rows = tab.getByRole("table").getByRole("row");
+  await expect(rows).toHaveCount(201);
+  for (const said of [
+    "Rows shown: 200 of 1000",
+    "Rows in the drawing: 30 of 1000",
+    "Columns shown: 30 of 40",
+    "Parts shown: 50 of 62",
+  ])
+    await expect(tab.getByText(said)).toBeVisible();
+  const long = tab.locator('[data-el="panel/topics/1/long"]');
+  await expect(long.locator("dd bdi")).toHaveText(/^y{5000}…$/);
+  await expect(rows.nth(1).locator("bdi").nth(1)).toHaveText(/^x{1000}…$/);
+  await expect(long.locator("dt")).toHaveText(/^z{300}…$/);
+  await expect(tab.locator('[data-el="panel/topics/1/nested"] dd')).toHaveText("…");
+  // Nothing is out of reach.
+  await button(tab, "Show more").click();
+  await expect(rows).toHaveCount(401);
+  await rows.nth(1).getByRole("button", { name: "Show all characters: 6000" }).click();
+  await expect(rows.nth(1).locator("bdi").nth(1)).toHaveText(/^x{6000}$/);
+  expect(await tab.evaluate(() => page.twice())).toEqual([]);
 });
 
 // A service may be broken or taken over. What it sends is text, wherever it stands.

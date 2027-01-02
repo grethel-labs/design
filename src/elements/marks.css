@@ -11,12 +11,12 @@
 }
 :where([data-gl-theme])
   :is([data-mark="important"], .gl-mark-svg.gl-mark-important, .gl-mark-badge.gl-mark-important) {
-  --gl-badge: "→";
+  --gl-badge: "\2192";
   --gl-mark-fill: var(--gl-soft);
 }
 :where([data-gl-theme])
   :is([data-mark="edited"], .gl-mark-svg.gl-mark-edited, .gl-mark-badge.gl-mark-edited) {
-  --gl-badge: "•";
+  --gl-badge: "\2022";
   --gl-mark: var(--gl-info);
 }
 :where([data-gl-theme])
@@ -36,7 +36,7 @@
 }
 :where([data-gl-theme])
   :is([data-mark="done"], .gl-mark-svg.gl-mark-done, .gl-mark-badge.gl-mark-done) {
-  --gl-badge: "✓";
+  --gl-badge: "\2713";
   --gl-mark: var(--gl-ok);
   --gl-mark-fill: var(--gl-ok-soft);
 }

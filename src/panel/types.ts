@@ -108,15 +108,31 @@ export interface Panel {
   actions: Record<string, PanelAction>;
 }
 
+/** What a source gives. */
+export interface Answer {
+  data: unknown;
+  /** The names of the secrets that are set, without their values: fields of the form that is filled from
+   * this source. With this, also when it is empty, the service says that it keeps a secret it is not sent
+   * and removes one it is told to. */
+  set?: readonly string[] | null;
+}
+
 /** How a panel reaches its service: always through the app, which knows addresses and rights. Keep it the
  * same object as long as it leads to the same service; with another one everything is read again. */
 export interface Connection {
   /** What a source gives. When it fails, the message of the error is shown to the person. */
-  read: (source: string, signal: AbortSignal) => Promise<unknown>;
+  read: (source: string, signal: AbortSignal) => Promise<Answer>;
   /** Prepares an action: it ends as a job in preview or at an open confirmation of the app, as every change
    * does (docs/contract.md). Answer `{ ok: false }` when the app has told the person why not; when this
-   * throws, the panel shows the message and keeps what was typed. */
-  run: (action: string, input: Record<string, unknown>) => Promise<ActionResult>;
+   * throws, the panel shows the message and keeps what was typed.
+   *
+   * A secret that is not in the input is unchanged. Those a person took away are named in `remove`, and
+   * only where the service gave `set`. */
+  run: (
+    action: string,
+    input: Record<string, unknown>,
+    remove: readonly string[],
+  ) => Promise<ActionResult>;
   /** Whether this person may press it; if not, it is not shown. The server has to check it all the same. */
   may: (action: string) => boolean;
   /** Tells when what was read may have changed, and gives back how to stop that. */

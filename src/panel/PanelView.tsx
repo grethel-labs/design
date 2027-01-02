@@ -1,16 +1,19 @@
 // One page of a panel: a service describes it in data, and the elements of this package show it. Nothing
 // the service sends becomes markup, a script or an address.
-import { useMemo, useRef, useState } from "react";
+import { Fragment, useMemo, useRef, useState } from "react";
 import type { ActionResult } from "../elements/contract/types.ts";
 import { Button } from "../elements/controls/Button.tsx";
 import { Dialog } from "../elements/parts/Dialog.tsx";
 import { useSay } from "../elements/parts/named.tsx";
-import { Note } from "../elements/parts/Text.tsx";
+import { Note, Text } from "../elements/parts/Text.tsx";
+import { checkPage, type CheckedPage, type PanelProblem } from "./check.ts";
+import { Count } from "./Count.tsx";
 import { Desk, reasonOf, useBroken, type DeskProps } from "./desk.ts";
 import { Fields } from "./Fields.tsx";
-import { useFinish, type Draft, type Values } from "./input.ts";
+import { draftOf, useFinish, type Draft, type Values } from "./input.ts";
 import { distinct, marksOf, own } from "./names.ts";
 import { Part } from "./Parts.tsx";
+import { Problem } from "./Problem.tsx";
 import type {
   Connection,
   InputSchema,
@@ -45,14 +48,33 @@ const NO_WORDS: PanelWords = {};
 
 /** Another page, or another service, starts anew: with its own data, and nothing typed or asked. */
 export function PanelView(props: PanelViewProps) {
-  const { connection, page } = props;
-  const [now, setNow] = useState({ connection, page: page.id, round: 0 });
-  if (now.connection !== connection || now.page !== page.id)
-    setNow({ connection, page: page.id, round: now.round + 1 });
-  return <Shown key={now.round} {...props} />;
+  const { panel, connection, page } = props;
+  const checked = useMemo(() => checkPage(panel, page), [panel, page]);
+  const id = "problem" in checked ? null : checked.id;
+  const [now, setNow] = useState({ connection, id, round: 0 });
+  if (now.connection !== connection || now.id !== id)
+    setNow({ connection, id, round: now.round + 1 });
+  if ("problem" in checked)
+    return (
+      <div className="gl-panel">
+        <Misread id="panel/wrong" problem={checked.problem} all />
+      </div>
+    );
+  return <Shown key={now.round} {...props} page={checked} />;
 }
 
-function Shown({ panel, page, connection, lang, words = NO_WORDS }: PanelViewProps) {
+/** Said to the person in a sentence; the rest is for whoever wrote the panel. */
+function Misread({ id, problem, all }: { id: string; problem: PanelProblem; all?: boolean }) {
+  const say = useSay();
+  const what = all
+    ? say("This page cannot be shown: the service describes it wrongly.")
+    : say("A part cannot be shown as it should: the service describes it wrongly.");
+  return <Problem id={id}>{`${what} ${say(problem.message)} (${problem.at})`}</Problem>;
+}
+
+type ShownProps = Omit<PanelViewProps, "panel" | "page"> & { page: CheckedPage };
+
+function Shown({ page, connection, lang, words = NO_WORDS }: ShownProps) {
   const say = useSay();
   const broken = useBroken();
   const [asking, setAsking] = useState<Asking | null>(null);
@@ -62,21 +84,21 @@ function Shown({ panel, page, connection, lang, words = NO_WORDS }: PanelViewPro
   const running = useRef(false);
 
   const may = (action: string) => {
-    const known = own(panel.actions, action);
+    const known = own(page.actions, action);
     return known !== undefined && !known.read && connection.may(action);
   };
   /** Why it cannot be done any more, though it could when its button was shown. */
   const refusal = (action: string) =>
     may(action)
       ? null
-      : own(panel.actions, action)
+      : own(page.actions, action)
         ? say("You may not do this any more.")
         : say("The service does not offer this any more.");
 
   /** `failing` is told when nobody has told the person yet. */
   const send = async (
     { action, from }: Pressed,
-    values: Values,
+    { input, remove }: { input: Values; remove: readonly string[] },
     failing: (reason: string) => void,
   ): Promise<ActionResult> => {
     if (running.current) return { ok: false, reason: say("It is still working.") };
@@ -89,7 +111,7 @@ function Shown({ panel, page, connection, lang, words = NO_WORDS }: PanelViewPro
     setBusy(from.by);
     setFailed(null);
     try {
-      return await connection.run(action, values);
+      return await connection.run(action, input, remove);
     } catch (error) {
       const reason = reasonOf(error) || broken;
       failing(reason);
@@ -100,35 +122,37 @@ function Shown({ panel, page, connection, lang, words = NO_WORDS }: PanelViewPro
     }
   };
   const desk: DeskProps = {
-    panel,
+    actions: page.actions,
     connection,
     lang: useLang(lang),
     words,
     busy,
     failed,
     may,
-    run: (action, values, from) =>
-      send({ action, from }, values, (reason) => setFailed({ part: from.part, reason })),
+    run: (action, input, from, remove = []) =>
+      send({ action, from }, { input, remove }, (reason) => setFailed({ part: from.part, reason })),
     press: (action, given, from) => {
-      const known = own(panel.actions, action);
+      const known = own(page.actions, action);
       const schema = known?.input;
+      const draft = draftOf(schema, { ...defaults(schema), ...given });
+      // Of a row, without what is a secret: that is asked for.
+      const input = draftOf(schema, given).given;
       const complete = Object.keys(schema?.properties ?? {}).every((key) =>
-        Object.hasOwn(given, key),
+        Object.hasOwn(input, key),
       );
       return complete
-        ? { effect: "change", onPress: () => desk.run(action, given, from) }
+        ? { effect: "change", onPress: () => desk.run(action, input, from) }
         : {
             effect: "look",
             onPress: () => {
               setFailed(null);
               forget();
-              const draft = { given: { ...defaults(schema), ...given }, typed: {} };
               setAsking({ action, known, draft, from });
             },
           };
     },
   };
-  const action = asking ? (own(panel.actions, asking.action) ?? asking.known) : undefined;
+  const action = asking ? (own(page.actions, asking.action) ?? asking.known) : undefined;
   const go = async (): Promise<ActionResult> => {
     if (!asking) return { ok: false, reason: broken };
     const fail = (problem: string) => setAsking({ ...asking, problem });
@@ -141,27 +165,42 @@ function Shown({ panel, page, connection, lang, words = NO_WORDS }: PanelViewPro
     if (!done.ok) return done;
     // Closed first: the app may open its preview. What was typed comes back when that failed.
     setAsking(null);
-    return send(asking, done.input, fail);
+    return send(asking, done, fail);
   };
-  const marks = marksOf(page.sections);
+  const marks = marksOf(page.parts);
   const ids = distinct(
-    page.sections,
+    page.parts,
     (part) => part.id,
     (place) => String(place + 1),
   );
+  const nothing = page.parts.every(({ part, problems }) => !part && problems.length === 0);
   const at = page.id.replaceAll("/", "%2F");
   const ask = `panel-ask/${at}`;
   return (
     <Desk.Provider value={desk}>
       <div className="gl-panel" data-gl-panel={page.id}>
-        {page.sections.map((part, place) => (
-          // By what a part shows, not by its place: one added above takes nothing away that was typed.
-          <Part
-            key={marks[place]}
-            id={`panel/${at}/${ids.get(part)}`}
-            page={page.title}
-            part={part}
-          />
+        {nothing && (
+          <Text id={`panel-empty/${at}`} name={say("There is nothing here to show.")} quiet>
+            {say("There is nothing here to show.")}
+          </Text>
+        )}
+        {page.parts.map((one, place) => {
+          const of = `${at}/${ids.get(one)}`;
+          return (
+            // By what a part shows, not by its place: one added above takes nothing away that was typed.
+            <Fragment key={marks[place]}>
+              {one.part && <Part id={`panel/${of}`} page={page.title} part={one.part} />}
+              {one.problems.map((problem, i) => (
+                <Misread key={problem.at} id={`panel/${of}/wrong/${i + 1}`} problem={problem} />
+              ))}
+              {one.cuts.map((cut, i) => (
+                <Count key={i} id={`panel-left/${of}/${i + 1}`} {...cut} />
+              ))}
+            </Fragment>
+          );
+        })}
+        {page.cuts.map((cut) => (
+          <Count key={cut.what} id={`panel-left/${at}`} {...cut} />
         ))}
         <Dialog
           id={ask}

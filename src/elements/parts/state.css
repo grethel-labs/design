@@ -11,24 +11,24 @@
 .gl-state::before {
   flex: none;
   font: 700 0.875rem/1 var(--gl-font-read);
-  content: "•";
-  content: "•" / "";
+  content: "\2022";
+  content: "\2022" / "";
 }
 .gl-state-ok::before {
-  content: "✓";
-  content: "✓" / "";
+  content: "\2713";
+  content: "\2713" / "";
 }
 .gl-state-warn::before {
   content: "!";
   content: "!" / "";
 }
 .gl-state-bad::before {
-  content: "✕";
-  content: "✕" / "";
+  content: "\2715";
+  content: "\2715" / "";
 }
 .gl-state-info::before {
-  content: "→";
-  content: "→" / "";
+  content: "\2192";
+  content: "\2192" / "";
 }
 /* Without a sign, or one already. */
 :is(.gl-state-plain, .gl-state-signed)::before {

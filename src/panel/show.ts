@@ -23,6 +23,13 @@ function bytes(value: number, lang: string | undefined) {
 
 export const NOTHING = "–";
 
+/** Characters of one value at first. In a cell, 200 long ones would be higher than Firefox can draw. */
+export const LONGEST = 5000;
+export const IN_CELL = 1000;
+/** For the index and for drawings. */
+export const short = (text: string) =>
+  text.length > LONGEST ? `${text.slice(0, LONGEST)}… (${text.length})` : text;
+
 export function useShow() {
   const say = useSay();
   const { lang } = useContext(Desk)!;
@@ -42,4 +49,12 @@ export function useShow() {
   };
 }
 
-const asText = (value: unknown) => (typeof value === "string" ? value : JSON.stringify(value));
+/** What is nested without end cannot be written down. */
+export function asText(value: unknown, space?: number): string {
+  if (typeof value === "string") return value;
+  try {
+    return JSON.stringify(value, null, space) ?? NOTHING;
+  } catch {
+    return "…";
+  }
+}
