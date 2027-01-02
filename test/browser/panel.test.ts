@@ -13,6 +13,7 @@ interface World {
   ran: [string, Record<string, unknown>][];
   mode: "job" | "told" | "throws";
   changed: Set<() => void>;
+  denied: Set<string>;
 }
 // In the browser.
 declare const world: World;
@@ -171,6 +172,232 @@ test("a secret is shown nowhere, whatever its type", async ({ page: tab }) => {
   expect(JSON.stringify(all)).not.toMatch(/not-for-the-index|not-to-be-seen/);
 });
 
+/** Settings with a secret of every type, each of them set. */
+const secrets = async (tab: Page) => {
+  await tab.evaluate(() => {
+    const hide = { writeOnly: true };
+    world.answers.settings = {
+      text: "old-text",
+      number: 4711,
+      list: ["old-one", "old-two"],
+      level: "old-level",
+      open: true,
+      deep: { user: "me", token: "old-deep" },
+      maybe: "old-maybe",
+      later: null,
+    };
+    PANEL.actions.set!.input = {
+      properties: {
+        text: { type: "string", title: "Text", ...hide },
+        number: { type: "number", title: "Number", ...hide },
+        list: { type: "array", items: { type: "string" }, title: "List", ...hide },
+        level: { enum: ["low", "old-level", "high"], title: "Level", ...hide },
+        open: { type: "boolean", title: "Open", ...hide },
+        deep: { type: "object", title: "Deep", properties: { token: hide } },
+        maybe: { title: "Maybe", anyOf: [{ type: "string", format: "password" }] } as object,
+        later: { type: "string", title: "Later", ...hide },
+      },
+      required: ["text", "open"],
+    };
+    setPanel({ ...PANEL });
+    setPage("settings");
+  });
+  await expect(tab.getByLabel("Text *")).toBeVisible();
+};
+/** What the controls hold and the page says; a menu lists its options, so only the chosen one counts. */
+const seen = (tab: Page) =>
+  tab.evaluate(() => {
+    const panel = document.querySelector<HTMLElement>("[data-gl-panel]")!;
+    const held = [...panel.querySelectorAll<HTMLInputElement>("input, select, textarea")];
+    const copy = panel.cloneNode(true) as HTMLElement;
+    for (const select of copy.querySelectorAll("select")) select.remove();
+    return {
+      page: copy.outerHTML,
+      held: held.map(({ value, type, checked }) => (type === "checkbox" && checked ? "on" : value)),
+    };
+  });
+
+test("a secret that is set is not told, whatever its type, only that it is there", async ({
+  page: tab,
+}) => {
+  await secrets(tab);
+  const { page: html, held } = await seen(tab);
+  expect.soft(held.join("")).toBe("");
+  expect.soft(html).not.toMatch(/old-|4711/);
+  const all = (await index(tab)).filter(({ id }) => id.startsWith("panel/settings/1/fields/"));
+  const entry = (name: string) => all.find(({ id }) => id.endsWith(`/fields/${name}`))!;
+  for (const name of ["text", "number", "list", "level", "open"]) {
+    expect.soft(["secret", "password"], name).toContain(entry(name).kind);
+    expect.soft(entry(name).value, name).toBeUndefined();
+    expect
+      .soft(all.find(({ id }) => id.endsWith(`/${name}/state`))?.value)
+      .toContain("One is set.");
+  }
+  expect(all.find(({ id }) => id.endsWith("/later/state"))).toBeUndefined();
+  const values = JSON.stringify(all.map((entry) => ({ ...entry, actions: [] })));
+  expect(values).not.toMatch(/old-|4711|true/);
+  await expect(tab.getByLabel("Level", { exact: true })).toHaveAccessibleDescription(
+    "One is set. It is not shown.",
+  );
+  // An assistant neither chooses nor removes one.
+  const told = (id: string, action: string, input?: unknown) =>
+    tab.evaluate(
+      ([id, action, input]) => page.invoke(id as string, action as string, input),
+      [`panel/settings/1/fields/${id}`, action, input],
+    );
+  for (const answer of [
+    await told("level", "type-secret", "low"),
+    await told("open", "type-secret", "false"),
+    await told("level/remove", "press"),
+  ])
+    expect(answer).toMatchObject({ ok: false, reason: expect.stringMatching(/^Only you can/) });
+  // Untouched, they stay as they are.
+  await button(tab, "Save").click();
+  await expect
+    .poll(async () => (await ran(tab))[0]?.[1])
+    .toMatchObject({ text: "old-text", number: 4711, level: "old-level", open: true });
+});
+
+test("a secret of every type can be replaced, taken away and kept", async ({ page: tab }) => {
+  await secrets(tab);
+  await tab.getByLabel("Text *").fill("new-text");
+  // The one that is set looks like any other.
+  const level = tab.getByLabel("Level", { exact: true });
+  await level.selectOption("old-level");
+  await expect(level).toHaveValue("old-level");
+  await level.selectOption("high");
+  await tab.getByLabel("Open *").selectOption("false");
+  await tab.getByLabel("Number", { exact: true }).pressSequentially("-1.5");
+  await tab.getByLabel("List", { exact: true }).pressSequentially("new-one\nnew-two");
+  const all = JSON.stringify((await index(tab)).map((entry) => ({ ...entry, actions: [] })));
+  expect(all).not.toMatch(/old-|new-|high|1\.5/);
+  await button(tab, "Save").click();
+  await expect.poll(async () => (await ran(tab)).length).toBe(1);
+  expect((await ran(tab))[0]![1]).toMatchObject({
+    text: "new-text",
+    number: -1.5,
+    list: ["new-one", "new-two"],
+    level: "high",
+    open: false,
+    deep: { token: "old-deep" },
+  });
+  await button(tab, "Undo").click();
+  await expect(level).toHaveValue("");
+  await expect(tab.getByLabel("Text *")).toHaveValue("");
+
+  await expect(button(tab, "Remove what is set: Text *")).toHaveCount(0); // it is needed
+  for (const name of ["Number", "List", "Level"])
+    await button(tab, `Remove what is set: ${name}`).click();
+  await expect(level).toHaveAccessibleDescription("What was set will be removed.");
+  await button(tab, "Keep what is set: Number").click();
+  await button(tab, "Save").click();
+  await expect.poll(async () => (await ran(tab)).length).toBe(2);
+  const input = (await ran(tab))[1]![1];
+  expect(input).toMatchObject({ number: 4711, list: [] });
+  expect(input).not.toHaveProperty("level");
+
+  await tab.getByLabel("Number", { exact: true }).fill("many");
+  await expect(tab.getByText("Give a number.", { exact: true })).toBeVisible();
+  await button(tab, "Save").click();
+  await expect(tab.getByText("Still missing: Number")).toBeAttached();
+  expect(await ran(tab)).toHaveLength(2);
+});
+
+test("whatever a service calls its rows, parts and fields, each has an id of its own", async ({
+  page: tab,
+}) => {
+  const twice = () => tab.evaluate(() => page.twice());
+  const close = async (row: string) => {
+    await tab.evaluate((id) => page.invoke(id, "press"), `panel/topics/2/${row}/close`);
+    return (await ran(tab)).at(-1)![1];
+  };
+  for (const names of [
+    ["a", "a", "a#2", "b"],
+    ["a#2", "a", "a", "b"],
+    ["a", "a#2", "a", "a#3", "a", "b"],
+  ]) {
+    await tab.evaluate((names) => {
+      world.answers.topics = names.map((topic) => ({ topic }));
+      for (const tell of world.changed) tell();
+    }, names);
+    await expect(tab.getByRole("table").getByRole("row")).toHaveCount(names.length + 1);
+    await tab.evaluate(() => page.ready());
+    expect(await twice(), String(names)).toEqual([]);
+    expect(await close("a#2"), String(names)).toEqual({ topic: "a#2" });
+  }
+  // A row without a name is called by its place, unless another one is called that.
+  await tab.evaluate(() => {
+    world.answers.topics = [{ readers: 5 }, { topic: "0" }, { topic: "" }];
+    for (const tell of world.changed) tell();
+  });
+  await expect(tab.getByRole("table").getByRole("row")).toHaveCount(4);
+  expect(await close("0")).toEqual({ topic: "0" });
+  expect(await twice()).toEqual([]);
+
+  await tab.evaluate(() => {
+    const fact = (key: string) => ({ key, label: key });
+    world.answers.state = {};
+    const part = (id: string | undefined, ...keys: string[]) => ({
+      id,
+      type: "facts" as const,
+      title: `${id}`,
+      source: "state",
+      items: keys.map(fact),
+    });
+    const sections: Panel["pages"][0]["sections"] = [
+      part("3", "problem", "problem"),
+      part("1/problem"),
+      part(undefined, "x"),
+      part("3"),
+      { id: "form", type: "form", submit: "add" },
+      { id: "form/save", type: "form", submit: "add" },
+      { id: "form/fields", type: "facts", source: "state", items: [fact("a"), fact("none")] },
+    ];
+    PANEL.actions.add!.input = {
+      properties: Object.fromEntries(
+        ["a", "a/remove", "a/state", "a%2Fstate", "none", "save"].map((key) => [
+          key,
+          { type: "string", writeOnly: true, default: "x" },
+        ]),
+      ),
+    };
+    setPanel({ ...PANEL, pages: [{ id: "topics", title: "Topics", sections }] });
+  });
+  await expect(tab.locator('[data-el="panel/topics/form%2Fsave"]')).toBeVisible();
+  await expect(tab.locator('[data-el="panel/topics/3#2"]')).toBeVisible();
+  await tab.evaluate(() => page.ready());
+  expect(await twice()).toEqual([]);
+});
+
+test("what may no longer be done is not sent, and the dialog says why", async ({ page: tab }) => {
+  await button(tab, "Add a topic").click();
+  const dialog = tab.getByRole("dialog", { name: "Add a topic" });
+  await dialog.getByLabel("Topic *").fill("doors");
+  await tab.evaluate(() => world.denied.add("add"));
+  await dialog.getByRole("button", { name: "Continue" }).click();
+  await expect(dialog.getByRole("alert")).toContainText("You may not do this any more.");
+  await expect(dialog.getByLabel("Topic *")).toHaveValue("doors");
+  await tab.evaluate(() => {
+    world.denied.delete("add");
+    const { add: _, ...actions } = PANEL.actions;
+    setPanel({ ...PANEL, actions });
+  });
+  await dialog.getByRole("button", { name: "Continue" }).click();
+  await expect(dialog.getByRole("alert")).toContainText("does not offer this any more.");
+  expect(await ran(tab)).toEqual([]);
+  // The service has it again: what was typed is still there.
+  await tab.evaluate(() => setPanel({ ...PANEL }));
+  await dialog.getByRole("button", { name: "Continue" }).click();
+  await expect.poll(() => ran(tab)).toEqual([["add", { topic: "doors", keep: 7 }]]);
+  // Without a dialog it is the same.
+  await tab.evaluate(() => world.denied.add("close"));
+  await row(tab, "garden").getByRole("button", { name: "Close" }).click();
+  await expect(tab.locator('[data-el="panel-box/topics/2"]').getByRole("alert")).toContainText(
+    "You may not do this any more.",
+  );
+  expect(await ran(tab)).toHaveLength(1);
+});
+
 test("every part is in the index once, and an assistant only gets as far as a preview", async ({
   page: tab,
 }) => {
@@ -210,7 +437,7 @@ test("a part that did not answer as agreed says so, and the others still work", 
     world.answers.topics = new Error("No access to the topics.");
     for (const tell of world.changed) tell();
   });
-  const said = (part: string) => tab.locator(`[data-el="panel/topics/${part}/problem"]`);
+  const said = (part: string) => tab.locator(`[data-el="panel-problem/topics/${part}"]`);
   await expect(said("1")).toContainText("The service did not answer as agreed.");
   await expect(said("2")).toContainText("No access to the topics.");
   await button(tab, "Add a topic").click();
@@ -406,8 +633,9 @@ test("nothing a service sends runs or is fetched, and only links to the web are 
 for (const width of [1280, 320])
   test(`axe finds nothing and nothing is too wide, ${width} px`, async ({ page: tab }) => {
     await tab.setViewportSize({ width, height: 800 });
-    for (const name of ["topics", "settings"]) {
-      await tab.evaluate((name) => setPage(name), name);
+    for (const name of ["topics", "settings", "secrets"]) {
+      if (name === "secrets") await secrets(tab);
+      else await tab.evaluate((name) => setPage(name), name);
       await tab.evaluate(() => page.ready());
       const wide = () => tab.evaluate(() => document.documentElement.scrollWidth - innerWidth);
       expect(await wide()).toBeLessThanOrEqual(0);

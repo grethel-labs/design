@@ -1,16 +1,32 @@
 // How the parts and the rows of a panel are told apart.
 import type { PanelPart } from "./types.ts";
 
-/** The short name of each thing from the data; a second one of the same name gets a number, so that no
- * two elements have one id. A "/" in it would read as the next step of the id. */
-export function distinct<T>(items: readonly T[], nameOf: (item: T, place: number) => string) {
-  const seen = new Map<string, number>();
+/** The short name of each thing from the data, so that no two elements have one id. The first one of a name
+ * keeps it, wherever it stands; the others get a number that nobody has. What has no name is called by its
+ * place. A "/" would read as the next step of the id. */
+export function distinct<T>(
+  items: readonly T[],
+  nameOf: (item: T) => string | null | undefined,
+  placed = (place: number) => String(place),
+) {
+  const named = items.map((item) => nameOf(item)?.replaceAll("/", "%2F") || null);
+  const real = new Set(named);
+  const used = new Set<string>();
+  const times = new Map<string, number>();
+  const free = (name: string) => {
+    let now = name;
+    for (let n = times.get(name) ?? 2; real.has(now) || used.has(now); n += 1) {
+      now = `${name}#${n}`;
+      times.set(name, n + 1);
+    }
+    return now;
+  };
   return new Map(
     items.map((item, place) => {
-      const name = nameOf(item, place).replaceAll("/", "%2F");
-      const times = (seen.get(name) ?? 0) + 1;
-      seen.set(name, times);
-      return [item, times === 1 ? name : `${name}#${times}`] as const;
+      const name = named[place];
+      const now = name && !used.has(name) ? name : free(name ?? placed(place));
+      used.add(now);
+      return [item, now] as const;
     }),
   );
 }
@@ -20,7 +36,7 @@ export function marksOf(parts: readonly PanelPart[]): string[] {
   const named = distinct(
     parts,
     (part) =>
-      part.id ??
+      part.id ||
       JSON.stringify([
         part.type,
         "source" in part ? part.source : null,

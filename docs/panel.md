@@ -62,7 +62,13 @@ Keep the connection the same object while it leads to the same service (`useMemo
 | `actions` | buttons. One whose input is not complete asks for it first.                                                                                                                                                          |
 | `link`    | a link to `url`. The address has to come from the app, not from the service.                                                                                                                                         |
 
-A type that is not known is left out. Values have a `format`: `text`, `bool`, `number`, `datetime`, `bytes` or `list`. Forms ask for text, numbers, yes or no, choices (`enum`) and lists of text; anything else is shown and cannot be changed. What has `format: "password"` or `writeOnly` is a secret: its value is never shown and never in the index. Limits such as `minimum` are help for the person; the server has to check the input.
+A type that is not known is left out. Values have a `format`: `text`, `bool`, `number`, `datetime`, `bytes` or `list`. Forms ask for text, numbers, yes or no, choices (`enum`) and lists of text; anything else is shown and cannot be changed. What has `format: "password"` or `writeOnly`, or holds something that has, is a secret. Limits such as `minimum` are help for the person; the server has to check the input.
+
+**Secrets.** The value a secret has is not shown and not in the index, whatever its type: the page only says that one is set. A person can type or choose another one, or take it away. An empty field keeps what is set, and `run` gets it as `read` gave it. Your server does better not to send it at all.
+
+**Ids.** A "/" in a name of the service is written as `%2F`. The first row or part of a name keeps it, any other one of that name gets a number: `alerts#2`. What has no name is called by its place.
+
+Just before something is sent, `may` is asked again. If the answer has changed, the panel says so and keeps what was typed.
 
 - `lang` is the language of dates and numbers. Labels are shown as they are given: translate them before.
 - `words` are what only the app can say: `save` and `run` for the two buttons ("Prepare the change"), `closed` for a link without an address.

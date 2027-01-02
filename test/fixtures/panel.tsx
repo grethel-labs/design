@@ -153,6 +153,7 @@ function App() {
       ran: [] as unknown[],
       mode: "job" as Mode,
       changed: new Set<() => void>(),
+      denied: new Set<string>(["forbidden"]),
     }),
     [],
   );
@@ -172,7 +173,7 @@ function App() {
         if (world.mode === "told") return { ok: false, reason: "Told by the app" };
         return { ok: true, job: "7" };
       },
-      may: (action) => action !== "forbidden",
+      may: (action) => !world.denied.has(action),
       watch: (changed) => {
         world.changed.add(changed);
         return () => world.changed.delete(changed);

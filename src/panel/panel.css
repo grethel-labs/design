@@ -34,3 +34,12 @@
 [data-gl-row-buttons] .gl-table td:last-child::before {
   content: none;
 }
+/* The button belongs to the field above it. */
+.gl-panel-hidden {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}
+.gl-panel-hidden > .gl-field {
+  width: 100%;
+}

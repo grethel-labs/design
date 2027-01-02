@@ -17,6 +17,11 @@ type Row = Record<string, unknown>;
 /** How many stations a drawing has; the table below it has all of them. */
 const STATIONS = 30;
 
+const keyOf = (row: Row, key: string) => {
+  const value = own(row, key) ?? null;
+  return value === null ? null : String(value);
+};
+
 /** `id`: of the part, in which the table stands. */
 export function Rows({ id, name, part }: { id: string; name: string; part: TablePart }) {
   const say = useSay();
@@ -25,10 +30,7 @@ export function Rows({ id, name, part }: { id: string; name: string; part: Table
   const broken = useBroken();
   const { got, data, error } = useSource(part.source);
   const rows = useMemo(() => (Array.isArray(data) ? data.filter(isObject) : null), [data]);
-  const keys = useMemo(
-    () => distinct(rows ?? [], (row, place) => String(own(row, part.key) ?? place)),
-    [rows, part.key],
-  );
+  const keys = useMemo(() => distinct(rows ?? [], (row) => keyOf(row, part.key)), [rows, part.key]);
   const problem = error ?? (got && !rows ? broken : null);
   if (problem) return <Problem id={id}>{problem}</Problem>;
   if (!rows) return <Loading />;
@@ -94,7 +96,7 @@ function Drawn({ name, part, rows }: { name: string; part: TablePart; rows: Row[
     const format = part.columns.find((column) => column.key === key)?.format;
     return value === undefined || value === null || value === "" ? undefined : show(value, format);
   };
-  const keys = distinct(drawn, (row, place) => String(own(row, part.key) ?? place));
+  const keys = distinct(drawn, (row) => keyOf(row, part.key));
   const things = drawn.map((row) => ({
     key: keys.get(row)!,
     name: read(row, part.name) ?? show(undefined),

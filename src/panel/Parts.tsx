@@ -9,7 +9,8 @@ import { useSay } from "../elements/parts/named.tsx";
 import { Section } from "../elements/parts/Section.tsx";
 import { Note, Text } from "../elements/parts/Text.tsx";
 import { Desk, useBroken, useSource } from "./desk.ts";
-import { Fields, useFinish } from "./Fields.tsx";
+import { Fields } from "./Fields.tsx";
+import { useFinish, type Draft } from "./input.ts";
 import { distinct, isObject, own } from "./names.ts";
 import { Problem } from "./Problem.tsx";
 import { Rows } from "./Rows.tsx";
@@ -86,15 +87,15 @@ function Form({ id, page, part }: Props<FormPart>) {
   const desk = useContext(Desk)!;
   const action = own(desk.panel.actions, part.submit);
   const { got, data, error } = useSource(part.source);
-  const [edited, setEdited] = useState<Record<string, unknown> | null>(null);
+  const [edited, setEdited] = useState<Draft | null>(null);
   const { missing, finish, forget } = useFinish();
-  const values = edited ?? (isObject(data) ? data : {});
+  const draft = edited ?? { given: isObject(data) ? data : {}, typed: {} };
   const schema = action?.input ?? {};
   const allowed = desk.may(part.submit);
   const title = part.title || action?.label;
   const by = `${id}/save`;
   const save = async (): Promise<ActionResult> => {
-    const done = finish(schema, values);
+    const done = finish(schema, draft);
     if (!done.ok) return done;
     return desk.run(part.submit, done.input, { by, part: id });
   };
@@ -117,7 +118,7 @@ function Form({ id, page, part }: Props<FormPart>) {
             <Fields
               id={`${id}/fields`}
               schema={schema}
-              values={values}
+              draft={draft}
               onChange={setEdited}
               missing={missing}
             />
