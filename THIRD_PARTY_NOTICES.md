@@ -30,6 +30,18 @@ All of them under the MIT License:
 > OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 > SOFTWARE.
 
+## shadcn/ui
+
+`src/shadcn` holds code from [shadcn/ui](https://ui.shadcn.com), changed here; each file says what and as of when. `scripts/shadcn` holds the files as they were. Copyright (c) 2023 shadcn, MIT License, the same text as above.
+
+## Base UI
+
+The behaviour of the combobox. It is a dependency, pinned to `@base-ui/react` 1.10.0, and comes only with the entry `combobox`. Copyright (c) 2019 Material-UI SAS, MIT License, the same text as above. Origin: <https://github.com/mui/base-ui>.
+
+## Tailwind CSS
+
+Writes the CSS for the classes in `src/shadcn` when the package is built; it is not part of the package. Copyright (c) Tailwind Labs, Inc., MIT License. Origin: <https://github.com/tailwindlabs/tailwindcss>.
+
 ## Excalifont
 
 The handwriting of the theme `sketch`, `Excalifont-Regular.woff2`. Copyright (c) 2024 by Excalidraw, designers Your Own Font Foundry and Ján Filípek / DizajnDesign. Origin: <https://github.com/excalidraw/excalidraw>, taken over from OpsTend at `47facd7d` without a change (SHA-256 `e4423b318e11432aff2e6e865e300b7ca270f92321a3f56632268fede01c1b48`). SIL Open Font License 1.1; the full text is beside the font in `dist/themes/sketch/Excalifont-LICENSE.txt`.

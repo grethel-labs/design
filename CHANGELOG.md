@@ -16,6 +16,8 @@ User-visible changes are listed here. Versions come from pull request labels; se
 - A table becomes cards where its place is narrow, also in a small card on a large screen.
 - Windows: `Dialog`, `AskFirst` before an assistant tests something, `LeaveQuestion` before something typed is lost. `SaveBand` for what is not saved yet; `useQuestion`, `useLeaving` and `useUnsaved` for your own.
 - Controls: `Field`, `Choice` (menu, chips, list) and `Switch`; `Button` can be small and hold an icon. What is off says why, for keyboard, finger and screen reader.
+- `Combobox`, a long choice with a search, in the entry `@grethel-labs/design/combobox`. It is built on shadcn/ui and Base UI, which an app without it does not load.
+- The name of a button that only shows a sign is shown by mouse, by keyboard, and by a finger held on it.
 - `Link`, `NavLink`, `Tabs`, `Setting`, `FilePick` and `Copy`. Links and tabs go through the routes of the app.
 - An assistant is told the value and the name of each choice, and may write numbers as text.
 - `Button` with an `id` is in the index of the page, and code can press it.

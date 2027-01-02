@@ -64,3 +64,9 @@ test("the documented HTML is what React renders", () => {
     expect(tidy(html!), name).toBe(tidy(renderToStaticMarkup(createElement(Page, null, element))));
   }
 });
+
+test("the combobox comes from a server without a style or a script of its own", () => {
+  const html = renderToStaticMarkup(createElement(Page, null, examples["choice/search"]!));
+  expect(html).toContain('value="garden"');
+  expect(html).not.toMatch(/ style=|<script|<style/);
+});

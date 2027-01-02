@@ -156,7 +156,15 @@ Put `data-gl-assistant` on the assistant's own window, so that what is typed the
 
 ## Controls
 
-`Button`, `Field`, `Choice`, `Switch`, `Setting`, `Link`, `NavLink` and `Tabs` are in the index with an `id`, and code can use them through `page.invoke`. What they take is strict: a number for a field of type `number`, the `value` of an option, `true` or `false`.
+`Button`, `Field`, `Choice`, `Combobox`, `Switch`, `Setting`, `Link`, `NavLink` and `Tabs` are in the index with an `id`, and code can use them through `page.invoke`. What they take is strict: a number for a field of type `number`, the `value` of an option, `true` or `false`.
+
+`Combobox` is for a long choice: a person finds an option by typing. It takes what `Choice` takes, and has an entry of its own:
+
+```jsx
+import { Combobox } from "@grethel-labs/design/combobox";
+
+<Combobox id="server" name="Server" options={servers} value={server} onChange={setServer} />;
+```
 
 `disabled` is a sentence, never `true`: "Enter a name first." Below a field or a choice it can always be seen. A button, a switch and a single chip stay within reach and say it when they are pressed or reached with the keyboard.
 
