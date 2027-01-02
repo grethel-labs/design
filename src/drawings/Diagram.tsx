@@ -80,7 +80,8 @@ export function Diagram({ source, label, ratio = WIDE }: DiagramProps) {
       const result = await render(source, { ...drawnIn(shades), aspectRatio, sketch });
       if (over) return;
       // A source it does not understand gives no picture, or one without a word, and a warning nobody
-      // would see.
+      // would see. Goes once it is an error there:
+      // https://github.com/grethel-labs/excaliplant/issues/201
       const [warning] = result.diagnostics;
       const { elements } = result.excalidraw;
       if (elements.length === 0 || (warning && !elements.some(({ type }) => type === "text")))

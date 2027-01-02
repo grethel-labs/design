@@ -2,6 +2,7 @@
 // its words are none. Here one of them gets the words as its name, for the keyboard and for screen
 // readers. The others are for the mouse, and a press on the words goes to the box below them. Where the
 // words are in a link, that is the one with the name and nothing is made up.
+// Goes once excaliplant does it: https://github.com/grethel-labs/excaliplant/issues/200
 const PART = "[data-excaliplant-key]";
 
 const keyOf = (part: Element) =>
