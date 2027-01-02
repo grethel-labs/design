@@ -12,7 +12,8 @@ Vorlage: der frühere Website-Entwurf (liegt nicht in diesem Repo).
 
 - Ein Element, das eine App in wenigen Zeilen einbaut.
 - Sieht aus und verhält sich wie in der Vorlage: ein Bündel einzelner Stränge, die sich über und unter kreuzen, ab und zu eine Schlinge um das ganze Bündel, und Fäden, die sichtbar aus dem Bündel kommen oder darin aufgehen.
-- Die App stellt ein, wie der Strang aussieht und wohin er abzweigt.
+- Vollständig anpassbar: Alles, was das Aussehen und Verhalten bestimmt, kann die App ändern.
+- Gut ohne jede Angabe: Die Vorgaben kommen aus dem Theme.
 - Reine Dekoration: trägt keine Bedeutung, liegt nie unter Text, fängt keine Klicks.
 
 ## Nicht dabei
@@ -41,24 +42,40 @@ Ohne React gilt dasselbe mit Attributen: `data-gl-strand` am Bereich, `data-gl-t
 
 ## Einstellungen
 
-| Name | Werte | Vorgabe |
+Jeder Wert wird in dieser Reihenfolge bestimmt, das Spätere gewinnt:
+
+1. Vorgabe des Elements
+2. Theme
+3. CSS der App (auf `:root`, einem Bereich oder einem Strang)
+4. Eigenschaft an `<Strand>`
+5. Eigenschaft an einem einzelnen `<Tap>` (nur, was einen Faden betrifft)
+
+Aussehen steht in CSS-Eigenschaften, damit Theme und App es ohne Skript setzen. Verhalten steht an den Elementen.
+
+| Aussehen (CSS) | Bedeutung |
+| --- | --- |
+| `--gl-strand-1` … `--gl-strand-5` | Fadenfarben |
+| `--gl-strand-edge`, `--gl-strand-glow` | Kontur und Glanzlinie |
+| `--gl-strand-width`, `--gl-strand-gap` | Dicke und Bahnabstand |
+| `--gl-strand-row` | Höhe eines Flechtschritts (Dichte) |
+| `--gl-strand-wave`, `--gl-strand-swing` | Länge und Ausschlag der Kordeln |
+| `--gl-strand-tip` | Länge der Spitzen |
+| `--gl-strand-speed` | Wuchstempo |
+
+| Verhalten (`<Strand>`) | Werte | Vorgabe |
 | --- | --- | --- |
 | `side` | `left`, `right` | `left` |
-| `strands` | 3 bis 6 (Stränge im Bündel, höchstens) | 5 |
-| `grow` | `scroll` (wächst beim Scrollen), `full` (sofort fertig) | `scroll` |
-| `taps` | Liste der Arten, die einen Faden bekommen | alle vier |
-| `seed` | Zahl; gleicher Wert, gleiches Geflecht | aus der `id` |
+| `strands` | 3 bis 6 | 5 |
+| `grow` | `scroll`, `full` | `scroll` |
+| `taps` | Arten, die einen Faden bekommen | alle vier |
+| `loops`, `crossings` | wie oft Schlingen und Kreuzungen vorkommen, 0 bis 1 | wie in der Vorlage |
+| `start`, `end` | `points`, `knot` oder eigenes SVG/Element | `points` |
+| `seed` | Zahl | aus der `id` |
+| `narrow` | Werte, die in schmalen Bereichen gelten | dünner, höchstens 4 Stränge |
 
-An und aus: das Element einbauen oder weglassen.
+An `<Tap>`: `colour` (1 bis 5), `wrap` (mit oder ohne Schlinge ums Bündel), `path` (eigene Fadenform als Funktion, die Punkte aus Start und Ziel liefert).
 
-Die vier Arten von Abzweigen:
-
-- `heading`: ein Faden läuft zur Überschrift hinaus und als Kordel zurück.
-- `divider`: dasselbe als Trennlinie ohne Text.
-- `row`: ein Faden wird zur Trennlinie über der Zeile.
-- `frame`: ein Faden legt sich um Bild oder Karte. Mehrere nebeneinander werden der Reihe nach umlaufen.
-
-Liegen Abzweige zu dicht, gilt die Regel der Vorlage (Entscheidung von Claude): Rahmen fallen nie weg. Weit vom Strang entfernte Rahmen haben Vorrang vor Trennern, Trenner vor Überschriften. Eine Zeile verliert ihren Faden nur, wenn sie dicht unter einer solchen Linie liegt.
+Werte außerhalb des Bereichs werden auf die Grenze gesetzt. Nicht abschaltbar sind: nie unter Text, keine Klicks abfangen, Rücksicht auf „weniger Bewegung“ und erzwungene Farben.
 
 ## Nie unter Text
 
@@ -70,11 +87,11 @@ Entscheidung von Claude:
 
 ## Anfang und Ende
 
-Oben entspringen die Stränge einzeln in Spitzen, unten laufen sie ebenso aus. Das Logo und die Schlussmotive der Vorlage entfallen (Vorschlag von Claude, siehe „Offen").
+Vorgabe sind Spitzen. Wählbar ist ein Knoten, und die App kann oben und unten ein eigenes Stück einsetzen. Das Logo und die Schlussmotive der Vorlage gehören nicht dazu.
 
 ## Farben und Themes
 
-Fünf Fadenfarben als CSS-Eigenschaften `--gl-strand-1` bis `--gl-strand-5`, dazu die Kontur aus `--gl-bg`. Das Theme `knot` setzt sie auf die fünf Goldtöne der Vorlage, mit eigenen dunkleren Werten für helle Flächen. Ein Theme, das nichts setzt, bekommt Abstufungen von `--gl-line2`. Es entsteht kein neuer Pflicht-Token, die Vertragsnummer bleibt 1.
+Themes liefern die Vorgaben für alle CSS-Eigenschaften oben. `knot` setzt die Goldtöne und Maße der Vorlage, `sketch` und `plain` eigene, ruhigere Werte. Setzt ein Theme nichts, kommen die Farben aus `--gl-line2` und die Maße aus dem Element. Es entsteht kein neuer Pflicht-Token, die Vertragsnummer bleibt 1.
 
 ## Verhalten
 
@@ -109,5 +126,4 @@ Aufteilung in Dateien, SVG oder Canvas, die genaue Flechtregel und ihre Maße (A
 
 ## Offen
 
-- Oben und unten: reichen Spitzen, oder soll die App dort einen eigenen Knoten oder ein eigenes Bild einsetzen können?
 - „Einstellbar" heißt hier: Die App legt es beim Einbau fest. Sollen Besucher selbst daran drehen können, käme ein Bedienfeld dazu.
