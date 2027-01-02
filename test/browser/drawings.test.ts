@@ -38,7 +38,7 @@ test("a link in a drawing is in the index of the page and leads somewhere", asyn
   expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(44);
   await link.focus();
   await page.keyboard.press("Enter");
-  expect(new URL(page.url()).hash).toBe("#/broker");
+  await expect(page).toHaveURL(/#\/broker$/);
 });
 
 test("without a link it is one picture with a sentence", async ({ page }) => {
@@ -99,4 +99,39 @@ test("the theme draws the arrow, and CSS where it does not", async ({ page, brow
   if (browserName !== "chromium") return;
   await page.emulateMedia({ media: "screen", forcedColors: "active" });
   expect(await cssArrow(page)).toEqual([true, true]);
+});
+
+test("a name with a link stands as high as one without, and can be hit all the same", async ({
+  page,
+}) => {
+  const [plain, linked] = await flow(page)
+    .locator(".gl-drawn-box")
+    .evaluateAll((boxes) =>
+      boxes.map((box) => {
+        const words = document.createRange();
+        words.selectNodeContents(box.querySelector("b, a")!);
+        return words.getBoundingClientRect().top - box.getBoundingClientRect().top;
+      }),
+    );
+  expect(Math.abs(plain! - linked!)).toBeLessThanOrEqual(1);
+  const link = flow(page).getByRole("link", { name: "Broker" });
+  const box = (await link.boundingBox())!;
+  expect(box.height).toBeGreaterThanOrEqual(44);
+  // The note below it lies under the lower edge of the link.
+  for (const y of [box.y + 1, box.y + box.height - 1])
+    expect(
+      await page.evaluate(
+        ([x, y]) => document.elementFromPoint(x!, y!)?.closest("a")?.textContent,
+        [box.x + 5, y],
+      ),
+    ).toBe("Broker");
+});
+
+test("a timeline with a link says who did it, in the language of the app", async ({ page }) => {
+  const line = page.getByRole("group", { name: "Who did it" });
+  await expect(line).toContainText("Von selbst: Restarted");
+  await expect(line).toContainText("By a person: Installed");
+  // Said, not shown.
+  const said = line.getByText("Von selbst:");
+  expect((await said.boundingBox())!.width).toBeLessThanOrEqual(1);
 });

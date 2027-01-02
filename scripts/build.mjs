@@ -55,9 +55,11 @@ const plain = themes.find(({ file }) => file.name === "plain");
 /** An area with a theme, and an area inside it that only chooses light or dark. */
 const AREA = ":is([data-gl-theme], [data-gl-theme] [data-gl-scheme])";
 
+/** An entry of its own: what it needs is in no other file. */
+const DIAGRAM = "diagram.css";
 const styles = (folder) =>
   readdirSync(join(src, folder), { recursive: true })
-    .filter((path) => path.endsWith(".css"))
+    .filter((path) => path.endsWith(".css") && path !== DIAGRAM)
     .sort()
     .map((path) => read(folder, path).trim());
 const elements = [
@@ -117,4 +119,15 @@ for (const { file, fonts, rules } of themes) {
   for (const [name, content] of Object.entries(pictures(file)))
     writeFileSync(join(dist, "themes", file.name, `${name}.svg`), content);
 }
+// A diagram is measured in this font, whatever the theme. Only who imports this file loads it.
+const { fonts } = themes.find(({ file }) => file.name === "sketch");
+writeFileSync(
+  join(dist, "drawings", DIAGRAM),
+  `${LAYERS}
+${fonts.replace("./sketch/", "../themes/sketch/").trim()}
+@layer gl.elements {
+${read("drawings", DIAGRAM).trim()}
+}
+`,
+);
 writeFileSync(join(dist, "theme.schema.json"), `${JSON.stringify(themeSchema, null, 2)}\n`);

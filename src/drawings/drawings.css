@@ -11,6 +11,15 @@
 .gl-drawing :is(b, .gl-link) {
   font: var(--gl-weight-action) 1.0625rem/1.25 var(--gl-font-action);
 }
+/* 44 px for a finger, but in a line as high as that of a name without a link. */
+.gl-drawing .gl-link-alone {
+  --gl-beyond: max(0px, (44px - 1.25em) / 2);
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  padding-block: var(--gl-beyond);
+  margin-block: calc(-1 * var(--gl-beyond));
+}
 .gl-drawn-note {
   color: var(--gl-muted);
   font-size: 0.875rem;

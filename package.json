@@ -43,6 +43,11 @@
       "types": "./dist/drawings/index.d.ts",
       "default": "./dist/drawings/index.js"
     },
+    "./drawings/diagram": {
+      "types": "./dist/drawings/Diagram.d.ts",
+      "default": "./dist/drawings/Diagram.js"
+    },
+    "./drawings/diagram.css": "./dist/drawings/diagram.css",
     "./elements.css": "./dist/elements.css",
     "./contract": {
       "types": "./dist/contract/index.d.ts",
@@ -97,10 +102,14 @@
     "check": "npm run format:check && npm run build && npm run typecheck && npm run lint && npm run gallery && npm test"
   },
   "peerDependencies": {
+    "@grethel-labs/excaliplant": "^1.16.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
   "peerDependenciesMeta": {
+    "@grethel-labs/excaliplant": {
+      "optional": true
+    },
     "react": {
       "optional": true
     },
@@ -110,6 +119,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
+    "@grethel-labs/excaliplant": "1.16.0",
     "@playwright/test": "1.66.1",
     "@types/node": "24.19.5",
     "@types/react": "19.3.4",

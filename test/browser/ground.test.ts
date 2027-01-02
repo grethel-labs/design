@@ -31,7 +31,7 @@ test("it lies behind the page, stays while the page scrolls, and takes no press"
   expect(await box()).toEqual(before);
   await page.evaluate(() => scrollTo(0, 0));
   await page.getByRole("link", { name: "a link" }).click();
-  expect(new URL(page.url()).hash).toBe("#/somewhere");
+  await expect(page).toHaveURL(/#\/somewhere$/);
   nothingWrong();
 });
 

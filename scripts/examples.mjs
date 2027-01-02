@@ -1,7 +1,7 @@
 // Packs the package, installs it into a copy of every example, builds the example and opens it in
 // a browser. Run `npm run build` first. `--work <folder>` says where; default is the system's.
 import { execFileSync, spawn } from "node:child_process";
-import { cpSync, mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
+import { cpSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { extname, join } from "node:path";
@@ -77,6 +77,9 @@ try {
     const folder = join(work, name);
     cpSync(join(root, "examples", name), folder, { recursive: true });
     npm(folder, "install", "--no-audit", "--no-fund", "--loglevel=error", pack);
+    // Only an app with diagrams installs what draws them.
+    if (existsSync(join(folder, "node_modules/@grethel-labs/excaliplant")))
+      throw new Error(`${name}: excaliplant came along, though nothing here needs it.`);
     npm(folder, "run", "build");
     const stop = name === "next" ? await next(folder) : files(join(folder, "dist"));
     try {

@@ -18,7 +18,12 @@ async function bundle(theme: string) {
     },
   })) as Rollup.RollupOutput;
   const text = output.map((file) => (file.type === "chunk" ? file.code : String(file.source)));
-  return { names: output.map(({ fileName }) => fileName).join(" "), text: text.join("\n") };
+  const first = output.find((file) => file.type === "chunk" && file.isEntry) as Rollup.OutputChunk;
+  return {
+    first: first.code,
+    names: output.map(({ fileName }) => fileName).join(" "),
+    text: text.join("\n"),
+  };
 }
 
 const PEN = /hachure|roughness/i;
@@ -47,4 +52,17 @@ test("Base UI comes with the combobox, and with nothing else", async () => {
   const elements = await bundle("elements");
   expect(elements.text).toContain("gl-button"); // all of it is there
   expect(elements.text).not.toMatch(BASE_UI);
+});
+
+const EXCALIPLANT = /plantuml/i;
+
+test("excaliplant comes with the diagram, in a file of its own, and with nothing else", async () => {
+  const diagram = await bundle("diagram");
+  expect(diagram.text).toMatch(EXCALIPLANT);
+  // Loaded with the first diagram, not with the page.
+  expect(diagram.first).toContain("gl-diagram");
+  expect(diagram.first).not.toMatch(EXCALIPLANT);
+  for (const other of ["drawings", "elements", "sketch"])
+    expect((await bundle(other)).text, other).not.toMatch(EXCALIPLANT);
+  expect((await bundle("drawings")).text).not.toMatch(HAND);
 });
