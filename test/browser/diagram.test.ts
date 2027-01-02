@@ -144,6 +144,48 @@ test("words in the source stay words", async ({ page }) => {
   await expect(page.locator(".gl-diagram img")).toHaveCount(0);
 });
 
+// excaliplant may change with every version, and the source may come from anybody.
+test("nothing in the source is fetched, and only links to the web are links", async ({ page }) => {
+  const asked: string[] = [];
+  page.on("request", (request) => asked.push(request.url()));
+  // What the policy stops is not always a request, but it was tried.
+  await page.evaluate(() => {
+    const stopped: string[] = [];
+    Object.assign(window, { stopped });
+    document.addEventListener("securitypolicyviolation", (event) => stopped.push(event.blockedURI));
+  });
+  const away = "https://away.example";
+  const tries = [
+    `[<img:${away}/a.png>] as a`,
+    `[<img src=x onerror="window.hit=1" onclick="window.hit=1">] as a`,
+    `!include ${away}/b.puml`,
+    `!includeurl ${away}/c.puml`,
+    `!theme some from ${away}/themes`,
+    `skinparam backgroundColor url(${away}/d.png)`,
+    `skinparam defaultFontName "x; src: url(${away}/e.woff2)"`,
+    `<style>\ncomponentDiagram { BackGroundColor: url(${away}/f.png) }\n</style>`,
+    `sprite $s ${away}/g.svg\n[<$s>] as a`,
+    `sprite $s <svg><image href="${away}/h.png"/></svg>\n[<$s>] as a`,
+    `component a [[javascript:window.hit=1]]`,
+    `component a [[data:text/html,hit]]`,
+    `component a [[//away.example/i]]`,
+  ];
+  for (const [i, line] of tries.entries()) {
+    await set(page, "setSource", `@startuml\n${line}\n[Try ${i}]\n@enduml`);
+    await expect(picture(page), line).toContainText(`Try ${i}`);
+    await expect(page.locator(".gl-diagram a"), line).toHaveCount(0);
+  }
+  await set(page, "setSource", `@startuml\ncomponent Safe [[${away}/safe]]\n@enduml`);
+  const safe = page.getByRole("group").getByRole("link", { name: "Safe" });
+  await expect(safe).toHaveAttribute("href", `${away}/safe`);
+  const own = new URL(page.url()).origin;
+  expect(asked.filter((url) => !url.startsWith(own) && !/^(data|blob):/.test(url))).toEqual([]);
+  expect(await page.evaluate(() => (window as unknown as { stopped: string[] }).stopped)).toEqual(
+    [],
+  );
+  expect(await page.evaluate(() => "hit" in window)).toBe(false);
+});
+
 test("what cannot be drawn is told, the last picture stays, and it recovers", async ({ page }) => {
   await set(page, "setSource", "no diagram at all {{{");
   const alert = page.getByRole("alert");
