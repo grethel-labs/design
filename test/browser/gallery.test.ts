@@ -15,6 +15,9 @@ test.beforeEach(async ({ page }) => {
 test.afterEach(() => expect(problems).toEqual([]));
 
 const THEMES = ["plain", "sketch", "knot"] as const;
+/** The parts of the gallery that are areas of their own, `data-area`. */
+const AREAS = [...THEMES, "scheme-only"];
+const areaOf = (name: string) => `[data-area="${name}"]`;
 const choose = (page: Page, name: string) =>
   page.getByRole("button", { name, exact: true }).click();
 const outside = (page: Page) =>
@@ -49,19 +52,29 @@ const tooSmall = (page: Page) =>
 
 for (const theme of THEMES) {
   for (const colorScheme of ["light", "dark"] as const)
-    test(`${theme}: axe finds nothing, ${colorScheme}`, async ({ page }) => {
-      await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
-      await choose(page, theme);
-      const check = async () => {
-        const { violations } = await new AxeBuilder({ page })
-          .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"])
-          .analyze();
-        return violations.map(({ id, nodes }) => [id, nodes.map(({ html }) => html)]);
-      };
-      expect(await check()).toEqual([]);
-      await page.getByRole("button", { name: "Open the dialog" }).first().click();
-      expect(await check()).toEqual([]);
-    });
+    // The page and each area by itself: all at once takes longer than one test may.
+    for (const part of ["page", ...AREAS])
+      test(`${theme}: axe finds nothing, ${colorScheme}, ${part}`, async ({ page }) => {
+        await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
+        await choose(page, theme);
+        const check = async (include: string, exclude: string[] = []) => {
+          const axe = new AxeBuilder({ page }).include(include);
+          for (const one of exclude) axe.exclude(one);
+          const { violations } = await axe
+            .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"])
+            .analyze();
+          return violations.map(({ id, nodes }) => [id, nodes.map(({ html }) => html)]);
+        };
+        if (part !== "page") {
+          expect(await check(areaOf(part))).toEqual([]);
+          return;
+        }
+        expect(await page.locator("[data-area]").count()).toBe(AREAS.length);
+        expect(await check("html", AREAS.map(areaOf))).toEqual([]);
+        await page.getByRole("button", { name: "Open the dialog" }).first().click();
+        // What is behind it is locked and was looked at already.
+        expect(await check("dialog[open]")).toEqual([]);
+      });
 
   for (const width of [320, 375, 1280])
     test(`${theme}: targets are large enough and nothing sticks out at ${width} px`, async ({
