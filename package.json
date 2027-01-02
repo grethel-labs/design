@@ -48,6 +48,10 @@
       "default": "./dist/drawings/Diagram.js"
     },
     "./drawings/diagram.css": "./dist/drawings/diagram.css",
+    "./panel": {
+      "types": "./dist/panel/index.d.ts",
+      "default": "./dist/panel/index.js"
+    },
     "./elements.css": "./dist/elements.css",
     "./contract": {
       "types": "./dist/contract/index.d.ts",

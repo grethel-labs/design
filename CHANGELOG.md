@@ -13,6 +13,7 @@ User-visible changes are listed here. Versions come from pull request labels; se
 - Colours of your own: one is enough, for the page, an area (`<Design colours>`) or an element (`<Tint>`), and everything stays readable. `ColourPick` lets a person choose, `palette` and `checkColours` are for code.
 - Drawings made from data, in the new entry `@grethel-labs/design/drawings`: `Flow`, `HostBox`, `Timeline`, `Stations` and `Beat`.
 - `Diagram`, any PlantUML source in the colours of its area, in the new entry `@grethel-labs/design/drawings/diagram`. excaliplant draws it, an optional peer.
+- `PanelView` and `PanelResult`, pages that a service describes in data, in the new entry `@grethel-labs/design/panel` ([docs/panel.md](docs/panel.md)).
 - Patterns behind a page or a part of it: `Ground`, with `mandala`, `labyrinth` and `plait` from the new entry `@grethel-labs/design/patterns`. `PatternPick` lets a person choose.
 - `Slider`, a number between two others.
 - `<Design page>` sets the theme for the whole page.

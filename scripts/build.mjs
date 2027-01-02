@@ -66,6 +66,7 @@ const elements = [
   ...styles("elements"),
   ...styles("combobox"),
   ...styles("drawings"),
+  ...styles("panel"),
   await utilities(join(src, "shadcn")),
 ].join("\n\n");
 

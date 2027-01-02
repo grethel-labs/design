@@ -1,0 +1,36 @@
+.gl-panel,
+.gl-panel-fields {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.gl-panel > *,
+.gl-panel-fields > * {
+  min-width: 0;
+}
+.gl-panel-set {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.gl-panel-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.gl-panel-help {
+  display: block;
+}
+/* A table reaches the outline of its box; what stands around it does not. */
+.gl-panel .gl-card-flush > :is(.gl-panel-drawn, [role="status"], .gl-note) {
+  margin: 12px var(--gl-edge, 16px);
+}
+/* The column of buttons has its name for those who hear the page; nobody needs to see it. */
+[data-gl-row-buttons] thead th:last-child {
+  clip-path: inset(50%);
+}
+[data-gl-row-buttons] .gl-table td:last-child::before {
+  content: none;
+}
