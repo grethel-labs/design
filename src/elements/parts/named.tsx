@@ -1,6 +1,6 @@
 // How every part says who it is.
 import { useContext, type ReactNode } from "react";
-import { Inside, Place } from "../contract/Page.tsx";
+import { Inside, Say } from "../contract/Page.tsx";
 
 /** With an id the part is in the index of the page and can be marked, and needs a `<Page>`. Without one
  * it only looks right. */
@@ -14,10 +14,7 @@ export const Within = ({ of, children }: { of?: string | null; children: ReactNo
   of ? <Inside of={of}>{children}</Inside> : children;
 
 /** Translates a text of this package; English outside of a `<Page>`. */
-export function useSay(): (text: string) => string {
-  const place = useContext(Place);
-  return (text) => place?.page.say(text) ?? text;
-}
+export const useSay = (): ((text: string) => string) => useContext(Say);
 
 /** Class names, without those that do not hold. */
 export const classes = (...names: (string | false | undefined)[]) =>

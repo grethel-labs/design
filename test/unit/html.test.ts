@@ -4,7 +4,7 @@ import { expect, test } from "@playwright/test";
 import type { ReactElement } from "react";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { Page } from "@grethel-labs/design/elements";
+import { Loading, Page } from "@grethel-labs/design/elements";
 import { groups } from "../../gallery/examples.tsx";
 
 /** Ids are made up by React and by the guide; what counts is what points at what. */
@@ -52,8 +52,9 @@ test("the documented HTML is what React renders", () => {
     Object.keys(examples)
       .filter(
         (name) =>
-          // The search, colours, patterns and sliders need their script, so they are not for plain HTML.
-          !/^(choice\/search|colour\/|pattern\/|slider\/)/.test(name) &&
+          // The search, colours, patterns and sliders need their script, and drawings their data, so they
+          // are not for plain HTML.
+          !/^(choice\/search|colour\/|pattern\/|slider\/|drawing\/)/.test(name) &&
           !["button/long", "table/six", "table/card", "table/empty", "tabs/choose"].includes(name),
       )
       .toSorted(),
@@ -69,4 +70,12 @@ test("the combobox comes from a server without a style or a script of its own", 
   const html = renderToStaticMarkup(createElement(Page, null, examples["choice/search"]!));
   expect(html).toContain('value="garden"');
   expect(html).not.toMatch(/ style=|<script|<style/);
+});
+
+test("a page from a server speaks the language of the app", () => {
+  const texts = { say: (text: string) => (text === "Loading …" ? "Lädt …" : text) };
+  const html = (props: object) =>
+    renderToStaticMarkup(createElement(Page, props as never, createElement(Loading)));
+  expect(html({ texts })).toContain("Lädt …");
+  expect(html({})).toContain("Loading …");
 });

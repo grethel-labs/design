@@ -4,6 +4,7 @@
 import { useState, type ReactElement } from "react";
 import { labyrinth, mandala, plait, seedOf } from "@grethel-labs/design/patterns";
 import { Combobox } from "@grethel-labs/design/combobox";
+import { Beat, Flow, HostBox, Stations, Timeline } from "@grethel-labs/design/drawings";
 import {
   BigFact,
   Button,
@@ -553,6 +554,103 @@ const band = (id: Id): Record<string, ReactElement> => ({
   ),
 });
 
+const running = { tone: "ok", word: "running" } as const;
+const done = { tone: "ok", word: "done" } as const;
+const drawings = (id: Id): Record<string, ReactElement> => ({
+  "drawing/flow": (
+    <Flow
+      label="Two sensors send to the broker, and the house reads from it"
+      stages={[
+        {
+          things: [
+            { key: "door", name: "Door", note: "battery 80 %" },
+            { key: "yard", name: "Yard", note: "battery 35 %" },
+          ],
+        },
+        {
+          by: "MQTT",
+          things: [
+            {
+              key: "broker",
+              name: "Broker",
+              note: "on the small server",
+              state: running,
+              to: { id: id("drawn/broker"), path: "/apps/broker" },
+            },
+          ],
+        },
+        {
+          by: "reads",
+          things: [{ key: "house", name: "House", state: { tone: "warn", word: "slow" } }],
+        },
+      ]}
+    />
+  ),
+  "drawing/steps": (
+    <Flow
+      label="The job was looked at and approved by Anna, runs now and is checked at the end"
+      stages={[
+        { things: [{ key: "look", name: "Look at it", state: done }] },
+        { things: [{ key: "yes", name: "Approve", note: "Anna, 14:02", state: done }] },
+        { things: [{ key: "run", name: "Run", state: { tone: "info", word: "runs" } }] },
+        { things: [{ key: "check", name: "Check" }] },
+      ]}
+    />
+  ),
+  "drawing/machine": (
+    <HostBox
+      label="The small server runs Photos and Wiki"
+      host={{
+        key: "small",
+        name: "Small server",
+        note: "in the cellar",
+        to: { path: "/servers/small" },
+      }}
+      inside={[
+        { key: "photos", name: "Photos", state: running },
+        { key: "wiki", name: "Wiki", state: running, to: { path: "/apps/wiki" } },
+      ]}
+    />
+  ),
+  "drawing/switch": (
+    <HostBox
+      label="Nothing is on the switch in the workshop"
+      kind="switch"
+      host={{ key: "switch", name: "Switch in the workshop", note: "8 ports" }}
+      inside={[]}
+    />
+  ),
+  "drawing/cloud": (
+    <HostBox
+      label="A rented server runs the public entry"
+      kind="cloud"
+      host={{ key: "rented", name: "Rented server", note: "elsewhere" }}
+      inside={[{ key: "entry", name: "Public entry" }]}
+    />
+  ),
+  "drawing/timeline": (
+    <Timeline
+      label="Restarted by itself today at 14:02, changed by Anna yesterday, installed on Monday"
+      events={[
+        {
+          key: "3",
+          when: "today, 14:02",
+          by: "system",
+          name: "Restarted",
+          note: "a check failed three times",
+          state: done,
+        },
+        { key: "2", when: "yesterday, 18:20", by: "person", name: "Port changed", note: "Anna" },
+        { key: "1", when: "Monday", by: "person", name: "Installed", note: "Anna" },
+      ]}
+    />
+  ),
+  "drawing/stations": <Stations done={2} total={4} label="Steps" />,
+  "drawing/stations-done": <Stations done={4} total={4} label="Checks" />,
+  "drawing/beat": <Beat done={7} total={10} label="Files" />,
+  "drawing/beat-many": <Beat done={999} total={1000} label="Rows" />,
+});
+
 export const groups = (id: Id): Record<string, Record<string, ReactElement>> => ({
   Button: button,
   Field: field,
@@ -575,5 +673,6 @@ export const groups = (id: Id): Record<string, Record<string, ReactElement>> => 
   "Text and notes": texts,
   "Empty and loading": places,
   "Save band": band(id),
+  Drawing: drawings(id),
   Dialog: dialog(id),
 });

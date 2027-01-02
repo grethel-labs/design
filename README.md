@@ -44,6 +44,7 @@ An element owns behaviour, accessibility and size. A theme owns colours, fonts, 
 
 - [Architecture](docs/architecture.md): folders, layers, what is public
 - [Themes](docs/themes.md): use them, make your own
+- [Drawings](docs/drawings.md): small pictures made from data
 - [Plain HTML](docs/html.md): every class with an example
 - [Browsers](docs/browsers.md): which ones, and what older ones show
 - [Where files came from](docs/moved.md): the move out of OpsTend
