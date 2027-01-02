@@ -1,0 +1,34 @@
+/* A field with a list below it. What is inside the list comes from src/shadcn. */
+.gl-combobox-place {
+  position: relative;
+  display: block;
+}
+.gl-combobox .gl-input {
+  padding-inline-end: 44px;
+  text-overflow: ellipsis;
+}
+/* Its border is that of the field. */
+.gl-combobox-place > button {
+  border: 0;
+}
+.gl-popup {
+  box-sizing: border-box;
+  border: var(--gl-border) solid;
+  border-radius: var(--gl-radius-control);
+  font-family: var(--gl-font-read);
+}
+.gl-option {
+  border-radius: min(4px, var(--gl-radius-control));
+}
+.gl-option-words,
+.gl-option-words > * {
+  display: block;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@media (forced-colors: active) {
+  .gl-option[data-highlighted] {
+    outline: 3px solid Highlight;
+    outline-offset: -3px;
+  }
+}

@@ -84,6 +84,23 @@ function App() {
       >
         <p>Words.</p>
       </Dialog>
+      <Button
+        id="look"
+        name="Look again"
+        icon="refresh"
+        iconOnly
+        effect="look"
+        onPress={() => pressed.push("look")}
+      />
+      <Button
+        id="stop"
+        name="Stop"
+        icon="stop"
+        iconOnly
+        effect="look"
+        onPress={() => pressed.push("stop")}
+        disabled="It is not running."
+      />
       <Field name="Without a page" value="" onChange={change("name")} />
     </>
   );

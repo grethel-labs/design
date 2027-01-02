@@ -40,6 +40,8 @@ test("every control is in the index, and a secret only without its value", async
     "locked | switch | true | off",
     "save | button |  | off",
     "open | button |  | ",
+    "look | button |  | ",
+    "stop | button |  | off",
   ]);
 });
 
@@ -129,4 +131,51 @@ test("in a dialog the reason is read out, and Escape closes the reason first", a
   await expect(dialog).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(dialog).toBeHidden();
+});
+
+test("the name of a sign: by mouse, by keyboard, and with a finger held on it", async ({
+  page,
+}) => {
+  const look = page.getByRole("button", { name: "Look again" });
+  await expect(look).not.toHaveAttribute("title"); // the browser would show it a second time
+  await look.hover();
+  await expect(tip(page)).toHaveText("Look again");
+  await expect(tip(page)).toHaveAttribute("aria-hidden", "true"); // it is the name already
+  // The mouse may go to the words, and they go when it leaves both.
+  const words = (await tip(page).boundingBox())!;
+  await page.mouse.move(words.x + 10, words.y + words.height / 2, { steps: 4 });
+  await page.waitForTimeout(400);
+  await expect(tip(page)).toBeVisible();
+  await page.mouse.move(0, 0);
+  await expect(tip(page)).toHaveCount(0);
+
+  await page.getByRole("button", { name: "Open" }).focus();
+  await page.keyboard.press("Tab");
+  await expect(look).toBeFocused();
+  await expect(tip(page)).toHaveText("Look again");
+  await page.keyboard.press("Escape");
+  await expect(tip(page)).toHaveCount(0);
+
+  // Off: what it is called and why, and no second hint for the mouse.
+  await page.keyboard.press("Tab");
+  await expect(tip(page)).toHaveText("Stop: It is not running.");
+  expect(await page.evaluate(() => pressed)).toEqual([]);
+});
+
+test("a finger held on a sign reads it, a short one presses it", async ({ page }) => {
+  const look = page.getByRole("button", { name: "Look again" });
+  const finger = (type: string) =>
+    look.dispatchEvent(type, { pointerType: "touch", bubbles: true, isPrimary: true });
+  await finger("pointerdown");
+  await expect(tip(page)).toHaveText("Look again");
+  await finger("pointerup");
+  await look.dispatchEvent("click");
+  expect(await page.evaluate(() => pressed)).toEqual([]);
+  await expect(tip(page)).toHaveCount(0, { timeout: 3000 });
+  await finger("pointerdown");
+  await finger("pointerup");
+  await look.dispatchEvent("click");
+  expect(await page.evaluate(() => pressed)).toEqual(["look"]);
+  await page.waitForTimeout(600);
+  await expect(tip(page)).toHaveCount(0);
 });

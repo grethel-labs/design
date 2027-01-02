@@ -125,7 +125,7 @@ It sends the form it stands in:
 </button>
 ```
 
-Only a sign, with its name in `aria-label`:
+Only a sign, with its name in `aria-label`. The `title` shows it to a mouse. In React it is shown by the element, also to the keyboard and to a finger held on it, so it has no `title` there:
 
 <!-- example: button/icon-only -->
 

@@ -1,4 +1,4 @@
-// A project gets the theme it imports and nothing of the others.
+// A project gets what it imports: one theme and nothing of the others, and Base UI only with the combobox.
 import { fileURLToPath } from "node:url";
 import { expect, test } from "@playwright/test";
 import { build, type Rollup } from "vite";
@@ -10,7 +10,9 @@ async function bundle(theme: string) {
     build: {
       write: false,
       minify: false,
+      // A file that only exports keeps what it exports.
       rollupOptions: {
+        preserveEntrySignatures: "strict",
         input: fileURLToPath(new URL(`../fixtures/only/${theme}.js`, import.meta.url)),
       },
     },
@@ -35,4 +37,14 @@ test("only sketch: no knotwork", async () => {
   expect(names).toMatch(HAND);
   expect(text).toMatch(PEN);
   expect(names + text).not.toMatch(KNOT);
+});
+
+const BASE_UI = /base-?ui|floating-ui/i;
+
+test("Base UI comes with the combobox, and with nothing else", async () => {
+  const combobox = await bundle("combobox");
+  expect(combobox.text).toMatch(BASE_UI);
+  const elements = await bundle("elements");
+  expect(elements.text).toContain("gl-button"); // all of it is there
+  expect(elements.text).not.toMatch(BASE_UI);
 });

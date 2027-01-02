@@ -12,6 +12,8 @@ const ALLOWED: Record<string, { folders: string[]; packages: string[] }> = {
   contract: { folders: [], packages: [] },
   ports: { folders: [], packages: [] },
   elements: { folders: ["contract", "paint", "ports"], packages: ["react"] },
+  combobox: { folders: ["elements", "shadcn"], packages: ["react"] },
+  shadcn: { folders: [], packages: ["react", "@base-ui/react"] },
   paint: { folders: ["contract"], packages: [] },
   "themes/plain": { folders: ["contract"], packages: [] },
   "themes/knot": { folders: ["contract"], packages: [] },

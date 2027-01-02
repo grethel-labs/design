@@ -1,7 +1,8 @@
 /** @jsxImportSource react */
 // Every element in every state. The gallery shows them; test/unit/html.test.ts compares them with
 // the HTML in docs/html.md. The dialog is written with its classes: React opens its own by script.
-import type { ReactElement } from "react";
+import { useState, type ReactElement } from "react";
+import { Combobox } from "@grethel-labs/design/combobox";
 import {
   BigFact,
   Button,
@@ -93,6 +94,18 @@ const PLANS: Option[] = [
   { value: "weekly", name: "Weekly", help: "On Sundays." },
   { value: "live", name: "Live", disabled: "The disk is too slow for it." },
 ];
+/** Many of them, so the list scrolls. */
+const SERVERS = ["attic", "cellar", "garden", "kitchen", "office", "porch", "shed"].map((name) => ({
+  value: name,
+  name,
+  help: name === "attic" ? "Keeps the photos" : undefined,
+  disabled: name === "cellar" && "It is off.",
+}));
+/** Chosen in the gallery, so it can be tried. */
+function Server({ name }: { name: string }) {
+  const [server, choose] = useState("garden");
+  return <Combobox name={name} options={SERVERS} value={server} onChange={choose} />;
+}
 const choice: Record<string, ReactElement> = {
   "choice/menu": <Choice name="Backup" options={PLANS} value="daily" onChange={nothing} />,
   "choice/chips": (
@@ -100,6 +113,16 @@ const choice: Record<string, ReactElement> = {
   ),
   "choice/list": (
     <Choice look="list" name="Backup" options={PLANS} value="daily" onChange={nothing} />
+  ),
+  "choice/search": <Server name="Server" />,
+  "choice/search-off": (
+    <Combobox
+      name="Place"
+      options={SERVERS}
+      value="attic"
+      onChange={nothing}
+      disabled="It is set once."
+    />
   ),
   "choice/off": (
     <Choice

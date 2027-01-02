@@ -35,6 +35,10 @@
       "types": "./dist/elements/contract/assistant.d.ts",
       "default": "./dist/elements/contract/assistant.js"
     },
+    "./combobox": {
+      "types": "./dist/combobox/index.d.ts",
+      "default": "./dist/combobox/index.js"
+    },
     "./elements.css": "./dist/elements.css",
     "./contract": {
       "types": "./dist/contract/index.d.ts",
@@ -81,13 +85,18 @@
     "format:check": "prettier --check .",
     "test": "playwright test",
     "examples": "node scripts/examples.mjs",
+    "shadcn": "node scripts/shadcn.mjs",
     "check": "npm run format:check && npm run build && npm run typecheck && npm run lint && npm run gallery && npm test"
   },
   "peerDependencies": {
-    "react": "^19.0.0"
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
   },
   "peerDependenciesMeta": {
     "react": {
+      "optional": true
+    },
+    "react-dom": {
       "optional": true
     }
   },
@@ -103,10 +112,12 @@
     "publint": "0.3.25",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "tailwindcss": "4.3.5",
     "typescript": "7.1.2",
     "vite": "8.4.6"
   },
   "dependencies": {
+    "@base-ui/react": "1.10.0",
     "roughjs": "4.6.6"
   }
 }

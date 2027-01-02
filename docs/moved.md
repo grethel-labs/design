@@ -136,3 +136,5 @@ Found by reading its code and its tests at `47facd7d`, and by running a copy of 
 - **Numbers from a model:** `act` takes "7" for a number and "true" for a yes; `page.invoke` does not. A name in place of a value is refused by both; OpsTend takes it.
 - **Setting:** `inputType="time"` is `type="time"`. `changedAt` is `changed`, a text the app has already written for a person ("3 days ago"). Entries of a list can be typed with new lines: in OpsTend an empty line is taken away while it is typed.
 - **Routes** need `href` and `go`; `hashRoutes` has both. Links to the outside open only `http`, `https`, `mailto` and `tel`.
+- **Buttons that only show a sign** have no `title` any more; the element shows the name itself. Tests that look for the `title` find the button by its name.
+- **Long menus**, such as those of hosts and guests, can become a `Combobox`. It takes the same properties as `Choice`.

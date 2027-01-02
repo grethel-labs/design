@@ -12,16 +12,19 @@ test("every module can be loaded on a server, without a page", () => {
   const modules = Object.keys(entries).filter((key) => !/\.\w+$/.test(key));
   expect(modules.length).toBeGreaterThanOrEqual(3);
   const load = modules
+    // Base UI asks whether there is a document, which the trap below cannot tell from using one.
+    .filter((key) => key !== "./combobox")
     .map((key) => `await import("@grethel-labs/design${key.slice(1)}");`)
     .join("\n");
   const code = `for (const name of ["window", "document"])
     Object.defineProperty(globalThis, name, { get() { throw new Error(name + " used on import"); } });
   ${load}`;
-  execFileSync(process.execPath, ["--input-type=module", "-e", code], { cwd: root });
+  for (const each of [code, 'await import("@grethel-labs/design/combobox");'])
+    execFileSync(process.execPath, ["--input-type=module", "-e", each], { cwd: root });
 });
 
 test("client entries say so for server components", () => {
-  for (const key of ["./elements", "./paint", "./themes/plain", "./themes/sketch"]) {
+  for (const key of ["./elements", "./combobox", "./paint", "./themes/plain", "./themes/sketch"]) {
     const entry = entries[key] as { default: string };
     expect(readFileSync(root + entry.default, "utf8")).toMatch(/^"use client";/);
   }

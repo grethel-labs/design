@@ -1,6 +1,6 @@
 // The types of value a setting can have, and how each is told and taken.
 import type { ActionResult, ControlSpec, Schema } from "../contract/types.ts";
-import { oneOf } from "./Choice.tsx";
+import { oneOf } from "./choose.ts";
 import { OPEN, type TextType } from "./Field.tsx";
 import type { Option } from "./native.tsx";
 

@@ -1,85 +1,27 @@
-// One of several: a menu, chips beside each other, or a list with a sentence for each.
-import type { ActionResult, ControlSpec, Effect, Schema } from "../contract/types.ts";
-import { useElement } from "../contract/useElement.ts";
+// One of several: a menu, chips beside each other, or a list with a sentence for each. A long one with a
+// search is `Combobox`, in an entry of its own.
 import { Frame } from "../Frame.tsx";
-import { useSay, type Named } from "../parts/named.tsx";
-import { Asked, type AskedProps } from "./asked.tsx";
-import { useFormMarks } from "./formMarks.ts";
+import { Asked } from "./asked.tsx";
+import { useOneOf, type OneOfProps } from "./choose.ts";
 import { SelectBox, type Option } from "./native.tsx";
 import { offBecause } from "./why.ts";
 
-export type ChoiceProps = Named &
-  AskedProps & {
-    name: string;
-    options: readonly Option[];
-    value: string;
-    onChange: (value: string) => void;
-    look?: "menu" | "chips" | "list";
-    /** `draft` on a form, `look` for a filter or a view. */
-    effect?: Exclude<Effect, "change">;
-    /** For a choice that holds as soon as a person makes it: what `select` does instead of making it, for
-     * whoever is not that person. It opens a confirmation. */
-    ask?: (value: string) => Promise<ActionResult>;
-    /** The `name` of the native field in its form. */
-    field?: string;
-  };
+export type ChoiceProps = OneOfProps & { look?: "menu" | "chips" | "list" };
 
-/** What an action takes that chooses one of these: the value of an option. The names go along for whoever
- * only knows what a person sees. */
-export const oneOf = (options: readonly Option[]): Schema => {
-  const free = options.filter((option) => !option.disabled);
-  return {
-    type: "string",
-    enum: free.map(({ value }) => value),
-    enumNames: free.map(({ name }) => name),
-  };
-};
-
-export function Choice(props: ChoiceProps) {
+export function Choice({ look = "menu", ...props }: ChoiceProps) {
+  const el = useOneOf(props);
   const {
-    id,
+    id: _,
     name,
     options,
     value,
     onChange,
-    look = "menu",
-    effect = "draft",
-    ask,
-    ...rest
+    effect: _effect,
+    ask: _ask,
+    field,
+    ...asked
   } = props;
-  const { field, ...asked } = rest;
-  const { edited, missing, problem, disabled } = asked;
-  const say = useSay();
-  const free = options.filter((option) => !option.disabled);
-  const select = async (input?: unknown): Promise<ActionResult> => {
-    const option = free.find((one) => one.value === input);
-    if (!option) return { ok: false, reason: say("That is not one of the choices.") };
-    if (ask) return ask(option.value);
-    onChange(option.value);
-    return { ok: true };
-  };
-  const chosen = options.find((option) => option.value === value);
-  const spec: ControlSpec | null = id
-    ? {
-        id,
-        name,
-        kind: "choice",
-        value: chosen?.name ?? value,
-        share: "value",
-        state: disabled ? "off" : chosen ? undefined : "empty",
-        disabled: disabled || undefined,
-        actions: [
-          {
-            name: "select",
-            effect: ask ? "change" : effect,
-            input: oneOf(options),
-            run: select,
-          },
-        ],
-      }
-    : null;
-  const el = useElement(spec);
-  useFormMarks(id, { edited, missing, problem });
+  const { problem, disabled } = asked;
   const off = Boolean(disabled);
   return (
     <Asked {...asked} name={name} group={look !== "menu"}>
