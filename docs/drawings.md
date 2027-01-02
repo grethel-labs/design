@@ -56,6 +56,7 @@ import { Diagram } from "@grethel-labs/design/drawings/diagram";
 ```
 
 - Its lines are drawn by hand in `sketch` and clean elsewhere. Its words are in Excalifont in every theme, because excaliplant measures them in it.
+- It is not mirrored on a page that reads from right to left.
 - `ratio` is the width by the height, 16 by 9 if left out. That room is kept while it loads.
 - Its words never get smaller than 12 px. Where there is no room for that, the diagram scrolls in its place and gets higher than `ratio` says as soon as it is drawn: what is below it moves then. Until the first picture is there, `.gl-diagram` has `aria-busy="true"`. A box with a link gets smaller with it, so do not make such a link the only way to somewhere.
 - A source that cannot be drawn is told in a note, and the last picture stays.

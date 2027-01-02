@@ -10,6 +10,8 @@
   width: 100%;
   min-width: 0;
   overflow: auto hidden;
+  /* A picture is not mirrored, and its words are placed from the left. */
+  direction: ltr;
   border-radius: var(--gl-radius-card);
   /* The ground of the picture, also beside it. */
   background: var(--gl-card);

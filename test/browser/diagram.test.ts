@@ -206,3 +206,24 @@ test("its words can be read on a phone: it scrolls in its place, by keyboard too
   await page.keyboard.press("ArrowRight");
   await expect.poll(async () => (await sideways())[1]).toBeGreaterThan(0);
 });
+
+test("right to left, its words stay in their boxes: a picture is not mirrored", async ({
+  page,
+}) => {
+  const source = "@startuml\nclass Broker {\n  +start()\n  -name: String\n}\n@enduml";
+  await set(page, "setSource", source);
+  await expect(picture(page)).toContainText("start()");
+  // Where each letter of the words stands.
+  const letters = () =>
+    picture(page).evaluate((svg: SVGSVGElement) =>
+      [...svg.querySelectorAll("text")].flatMap((text) =>
+        Array.from({ length: text.getNumberOfChars() }, (_, i) =>
+          Math.round(text.getStartPositionOfChar(i).x),
+        ),
+      ),
+    );
+  const before = await letters();
+  expect(before.length).toBeGreaterThan(20);
+  await page.evaluate(() => (document.documentElement.dir = "rtl"));
+  expect(await letters()).toEqual(before);
+});
