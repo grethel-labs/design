@@ -262,6 +262,11 @@ export function strand(area: HTMLElement, options: StrandOptions = {}) {
     for (const thread of made.threads) {
       const element = elements[thread.tap]!;
       const node = svg("g", { class: "gl-strand-thread" }, group);
+      // Its own colour, for the light around it while its section is read.
+      node.style.setProperty(
+        "--gl-strand-own",
+        `var(--gl-strand-${thread.colour + 1}, var(--gl-line2))`,
+      );
       const points = thread.points;
       const runs: { z: number; points: Point[] }[] = [];
       for (let i = 1; i < points.length; i++) {
@@ -408,7 +413,6 @@ export function strand(area: HTMLElement, options: StrandOptions = {}) {
     let here: SVGElement | null = null;
     for (const entry of threads) {
       if (entry.thread.y < grown - 40) show(entry, instant);
-      entry.node.classList.remove("gl-strand-here");
       const element = entry.element as HTMLElement;
       if (
         element.dataset.glTap === "heading" &&
@@ -416,7 +420,9 @@ export function strand(area: HTMLElement, options: StrandOptions = {}) {
       )
         here = entry.node;
     }
-    if (current().navigate) here?.classList.add("gl-strand-here");
+    // Changed only where it differs, so that the light fades over and does not flicker.
+    const lit = current().navigate ? here : null;
+    for (const { node } of threads) node.classList.toggle("gl-strand-here", node === lit);
     if (grown !== goal) frame = requestAnimationFrame(tick);
   }
 

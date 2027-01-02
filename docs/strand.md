@@ -51,7 +51,7 @@ A `Tap` takes `colour` (1 to 5), `wrap`, `round` and `path`, a function from whe
 
 Custom properties, set by a theme or by the app on the area or above it:
 
-`--gl-strand-1` to `--gl-strand-5`, `--gl-strand-edge`, `--gl-strand-glow`, `--gl-strand-width`, `--gl-strand-gap`, `--gl-strand-row`, `--gl-strand-wave`, `--gl-strand-swing`, `--gl-strand-tip`, `--gl-strand-speed` (pixels a second). Sizes are plain numbers or `px`. The theme `knot` brings its golds; without colours it takes shades of `--gl-line2`.
+`--gl-strand-1` to `--gl-strand-5`, `--gl-strand-edge`, `--gl-strand-glow`, `--gl-strand-light` (the light around the thread of the section being read, a warm shade of its own colour unless set), `--gl-strand-width`, `--gl-strand-gap`, `--gl-strand-row`, `--gl-strand-wave`, `--gl-strand-swing`, `--gl-strand-tip`, `--gl-strand-speed` (pixels a second). Sizes are plain numbers or `px`. The theme `knot` brings its golds; without colours it takes shades of `--gl-line2`.
 
 ## Not there yet
 
