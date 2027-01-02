@@ -33,8 +33,8 @@ export const oneOf = (options: readonly Option[]): Schema => {
 };
 
 /** Enters the choice into the page. Returns the props of the node that stands for it. */
-export function useOneOf(props: OneOfProps) {
-  const { id, name, options, value, onChange, effect = "draft", ask } = props;
+export function useOneOf(props: OneOfProps & { secret?: boolean }) {
+  const { id, name, options, value, onChange, effect = "draft", ask, secret } = props;
   const { edited, missing, problem, disabled } = props;
   const say = useSay();
   const free = options.filter((option) => !option.disabled);
@@ -50,14 +50,15 @@ export function useOneOf(props: OneOfProps) {
     ? {
         id,
         name,
-        kind: "choice",
-        value: chosen?.name ?? value,
-        share: "value",
+        kind: secret ? "secret" : "choice",
+        value: secret ? undefined : (chosen?.name ?? value),
+        share: secret ? "none" : "value",
         state: disabled ? "off" : chosen ? undefined : "empty",
         disabled: disabled || undefined,
         actions: [
           {
-            name: "select",
+            name: secret ? "type-secret" : "select",
+            by: secret ? "person" : undefined,
             effect: ask ? "change" : effect,
             input: oneOf(options),
             run: select,

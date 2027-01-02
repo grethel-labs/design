@@ -66,3 +66,12 @@ test("excaliplant comes with the diagram, in a file of its own, and with nothing
     expect((await bundle(other)).text, other).not.toMatch(EXCALIPLANT);
   expect((await bundle("drawings")).text).not.toMatch(HAND);
 });
+
+test("panels come alone, and an app without them loads nothing of them", async () => {
+  const PANEL = /panel-ask/;
+  const panel = (await bundle("panel")).text;
+  expect(panel).toMatch(PANEL);
+  for (const other of [BASE_UI, EXCALIPLANT, PEN, HAND]) expect(panel).not.toMatch(other);
+  for (const other of ["elements", "drawings"])
+    expect((await bundle(other)).text, other).not.toMatch(PANEL);
+});

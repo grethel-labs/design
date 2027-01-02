@@ -41,6 +41,7 @@ import {
   type Column,
   type PatternValue,
 } from "@grethel-labs/design/elements";
+import { ServicePanel } from "./panel";
 
 /** Makes an id for one place in the page: the gallery shows every example several times. */
 export type Id = (name: string) => string;
@@ -685,5 +686,6 @@ export const groups = (id: Id): Record<string, Record<string, ReactElement>> => 
   "Empty and loading": places,
   "Save band": band(id),
   Drawing: drawings(id),
+  Panel: { "panel/service": <ServicePanel id={id("panel/service")} /> },
   Dialog: dialog(id),
 });

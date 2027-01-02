@@ -6,7 +6,12 @@ import { useOneOf, type OneOfProps } from "./choose.ts";
 import { SelectBox, type Option } from "./native.tsx";
 import { offBecause } from "./why.ts";
 
-export type ChoiceProps = OneOfProps & { look?: "menu" | "chips" | "list" };
+export type ChoiceProps = OneOfProps & {
+  look?: "menu" | "chips" | "list";
+  /** What is chosen is a secret: only a person chooses it, and it is not in the index. Say so from the
+   * start. */
+  secret?: boolean;
+};
 
 export function Choice({ look = "menu", ...props }: ChoiceProps) {
   const el = useOneOf(props);
@@ -18,6 +23,7 @@ export function Choice({ look = "menu", ...props }: ChoiceProps) {
     onChange,
     effect: _effect,
     ask: _ask,
+    secret: _secret,
     field,
     ...asked
   } = props;

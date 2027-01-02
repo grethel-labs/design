@@ -18,6 +18,7 @@ const ALLOWED: Record<string, { folders: string[]; packages: string[] }> = {
     folders: ["contract", "elements"],
     packages: ["react", "@grethel-labs/excaliplant"],
   },
+  panel: { folders: ["drawings", "elements"], packages: ["react"] },
   shadcn: { folders: [], packages: ["react", "@base-ui/react"] },
   paint: { folders: ["contract"], packages: [] },
   "themes/plain": { folders: ["contract"], packages: [] },

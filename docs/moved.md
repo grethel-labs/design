@@ -95,16 +95,16 @@ The elements and the hand-drawn look began in [OpsTend](https://github.com/greth
 
 ## Also moving in, from `web/src/components`
 
-| Before                   | Now                          | Note                                                               |
-| ------------------------ | ---------------------------- | ------------------------------------------------------------------ |
-| `components/Loading.tsx` | `elements/parts/Loading.tsx` | moved; `Empty` stands there too                                    |
-| `components/Note.tsx`    | `elements/parts/Text.tsx`    | moved. Its plain form is `<Text quiet>`                            |
-| `components/Copy.tsx`    | `elements/controls/Copy.tsx` | moved; `label` is called `name`                                    |
-| `components/Icon.tsx`    | `elements/parts/Icon.tsx`    | moved; a small set, consumers add their own                        |
-| `components/Diagram.tsx` | `drawings/Diagram.tsx`       | moved; an entry of its own. An empty picture is told as a problem  |
-| `components/mapTheme.ts` | `drawings/shades.ts`         | moved; the colours are those of the area and no longer of the page |
-| `components/Panel.tsx`   | `panel/Panel.tsx`            |                                                                    |
-| `components/panel/`      | `panel/`                     |                                                                    |
+| Before                   | Now                                      | Note                                                                         |
+| ------------------------ | ---------------------------------------- | ---------------------------------------------------------------------------- |
+| `components/Loading.tsx` | `elements/parts/Loading.tsx`             | moved; `Empty` stands there too                                              |
+| `components/Note.tsx`    | `elements/parts/Text.tsx`                | moved. Its plain form is `<Text quiet>`                                      |
+| `components/Copy.tsx`    | `elements/controls/Copy.tsx`             | moved; `label` is called `name`                                              |
+| `components/Icon.tsx`    | `elements/parts/Icon.tsx`                | moved; a small set, consumers add their own                                  |
+| `components/Diagram.tsx` | `drawings/Diagram.tsx`                   | moved; an entry of its own. An empty picture is told as a problem            |
+| `components/mapTheme.ts` | `drawings/shades.ts`                     | moved; the colours are those of the area and no longer of the page           |
+| `components/Panel.tsx`   | `panel/PanelView.tsx`, `panel/Parts.tsx` | moved; it reaches the service through a `connection` of the app              |
+| `components/panel/`      | `panel/`                                 | moved; `SchemaForm` is `Fields.tsx`, `common.tsx` is `desk.ts` and `show.ts` |
 
 ## What OpsTend has to look at when it moves over
 
@@ -138,3 +138,6 @@ Found by reading its code and its tests at `47facd7d`, and by running a copy of 
 - **Routes** need `href` and `go`; `hashRoutes` has both. Links to the outside open only `http`, `https`, `mailto` and `tel`.
 - **Buttons that only show a sign** have no `title` any more; the element shows the name itself. Tests that look for the `title` find the button by its name.
 - **Long menus**, such as those of hosts and guests, can become a `Combobox`. It takes the same properties as `Choice`.
+- **Panels ask the app.** `PanelView` takes a `connection` instead of `workload` and `start`: `read` gets `/panel/data/<source>` and gives its `data`, `run` is `start(() => api.post(…))`, `may` compares the role of the action with that of the person, `watch` tells on "job". Give `words={{ save: t("Prepare the change"), run: t("Create preview"), closed: t("Its own interface opens here once one of its ports is published.") }}`. `PanelResult` takes `id`, `data`, `secret`, `onShow` and a `note`, for "OpsTend keeps no copy"; show it only for a job that succeeded.
+- **The dialog of a panel looks for what is missing** before it closes. In OpsTend it closes, the server refuses, and what was typed is gone. Its button has the id `panel-ask/<page>/run` and no longer `…/preview`.
+- **In a panel** the first number of a size follows the language ("50,0 MiB"), the key of a row is its heading, a field with `writeOnly` no longer shows the value it has, whatever its type: it says that one is set, and can replace or remove it, and a button that works says so. Tests find the page by `data-gl-panel` instead of `data-testid="panel-page-…"`.
