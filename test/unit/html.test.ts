@@ -24,6 +24,8 @@ const numbered = (html: string) => {
 
 const tidy = (html: string) =>
   numbered(html)
+    // Where there is no script the browser shows the name of a sign; React shows it itself.
+    .replace(/(gl-button-icon"\s+)title="[^"]*"/, "$1")
     // Only for the index of a page, which plain HTML has none of.
     .replace(/ data-(el|kind|shape)="[^"]*"/g, "")
     .replaceAll(' value=""', "")
@@ -50,6 +52,8 @@ test("the documented HTML is what React renders", () => {
     Object.keys(examples)
       .filter(
         (name) =>
+          // The search needs its script, so it is not for plain HTML.
+          !name.startsWith("choice/search") &&
           !["button/long", "table/six", "table/card", "table/empty", "tabs/choose"].includes(name),
       )
       .toSorted(),

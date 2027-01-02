@@ -5,6 +5,7 @@ import { useElement } from "../contract/useElement.ts";
 import { Frame } from "../Frame.tsx";
 import { Icon, type IconName } from "../parts/Icon.tsx";
 import { classes, useSay } from "../parts/named.tsx";
+import { namedBy } from "./hint.ts";
 import { offBecause } from "./why.ts";
 
 /** `primary`: the one thing to do here. `danger`: takes something away. `quiet`: no outline. */
@@ -39,7 +40,8 @@ interface Shown extends Native, Pick<ActionSpec, "by" | "call" | "asks"> {
   look?: ButtonLook;
   small?: boolean;
   icon?: IconName;
-  /** Only the icon is seen; the name is read out. */
+  /** Only the icon is seen. The name is read out, and shown to whoever rests the mouse on it, reaches it
+   * with the keyboard or holds a finger on it. */
   iconOnly?: boolean;
   /** It works on what was asked of it. Presses do nothing until then; the focus stays. */
   busy?: boolean;
@@ -95,6 +97,7 @@ export function Button({
         actions: [{ name: action, effect, by, call, asks, run }],
       }
     : null;
+  const off = disabled && !busy;
   return (
     <button
       {...rest}
@@ -106,13 +109,15 @@ export function Button({
         small && "gl-button-small",
         iconOnly && "gl-button-icon",
       )}
-      title={title ?? (iconOnly ? name : undefined)}
+      title={title}
       aria-label={iconOnly ? name : undefined}
       aria-disabled={busy || undefined}
       aria-busy={busy || undefined}
       aria-pressed={pressed}
       onClick={press}
-      {...(disabled && !busy && offBecause(disabled))}
+      {...(off
+        ? offBecause(iconOnly && name ? `${name}: ${disabled}` : disabled)
+        : iconOnly && name && !title && namedBy(name, rest))}
     >
       {look !== "quiet" && <Frame shape="box" />}
       {busy && <span className="gl-spinner" aria-hidden="true" />}

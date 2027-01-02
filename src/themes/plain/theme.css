@@ -110,6 +110,9 @@
   border-color: var(--gl-line2);
   background: var(--gl-card);
 }
+.gl-popup {
+  border-color: var(--gl-fg);
+}
 .gl-box:hover {
   border-color: var(--gl-accent);
 }

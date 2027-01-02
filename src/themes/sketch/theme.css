@@ -1,7 +1,7 @@
 /* The hand-drawn look. The outline of an element is `--gl-ink`, in `--gl-ink-width`; until the pen has
    drawn it, a CSS border in the same colour stands there. The font has one weight, so no browser
    may make up a bold one. */
-:is(.gl-button, .gl-card, .gl-box, .gl-dialog) {
+:is(.gl-button, .gl-card, .gl-box, .gl-popup, .gl-dialog) {
   --gl-ink-width: 1.6;
   border-color: var(--gl-ink);
 }
@@ -114,6 +114,9 @@
 }
 .gl-box {
   --gl-ink: var(--gl-line2);
+}
+.gl-popup {
+  --gl-ink: var(--gl-fg);
 }
 .gl-box:hover {
   --gl-ink: var(--gl-accent);

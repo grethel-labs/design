@@ -4,6 +4,7 @@ import { cpSync, existsSync, readdirSync, readFileSync, rmSync, writeFileSync } 
 import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { build } from "vite";
+import { utilities } from "./tailwind.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const src = join(root, "src");
@@ -40,11 +41,16 @@ const plain = themes.find(({ file }) => file.name === "plain");
 /** An area with a theme, and an area inside it that only chooses light or dark. */
 const AREA = ":is([data-gl-theme], [data-gl-theme] [data-gl-scheme])";
 
-const elements = readdirSync(join(src, "elements"), { recursive: true })
-  .filter((path) => path.endsWith(".css"))
-  .sort()
-  .map((path) => read("elements", path).trim())
-  .join("\n\n");
+const styles = (folder) =>
+  readdirSync(join(src, folder), { recursive: true })
+    .filter((path) => path.endsWith(".css"))
+    .sort()
+    .map((path) => read(folder, path).trim());
+const elements = [
+  ...styles("elements"),
+  ...styles("combobox"),
+  await utilities(join(src, "shadcn")),
+].join("\n\n");
 
 writeFileSync(
   join(dist, "elements.css"),
