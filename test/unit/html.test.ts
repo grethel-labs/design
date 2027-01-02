@@ -52,8 +52,8 @@ test("the documented HTML is what React renders", () => {
     Object.keys(examples)
       .filter(
         (name) =>
-          // The search needs its script, so it is not for plain HTML.
-          !name.startsWith("choice/search") &&
+          // The search and the colours need their script, so they are not for plain HTML.
+          !/^(choice\/search|colour\/)/.test(name) &&
           !["button/long", "table/six", "table/card", "table/empty", "tabs/choose"].includes(name),
       )
       .toSorted(),

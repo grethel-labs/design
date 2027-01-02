@@ -36,6 +36,20 @@ const themes = readdirSync(join(src, "themes")).map((name) => {
   const fonts = has("themes", name, "fonts.css") ? read("themes", name, "fonts.css") : "";
   return { file, fonts, rules: read("themes", name, "theme.css") };
 });
+
+// A browser that loads the modules as they are may not know JSON modules: the colours go into the script.
+const JSON_IMPORT = /^import file from "\.\/theme\.json" with \{ type: "json" \};$/m;
+for (const { file } of themes) {
+  const entry = join(dist, "themes", file.name, "index.js");
+  const code = readFileSync(entry, "utf8");
+  if (!JSON_IMPORT.test(code)) throw new Error(`${file.name}: index.ts does not read theme.json.`);
+  const colours = JSON.stringify({ colours: file.colours });
+  writeFileSync(
+    entry,
+    code.replace(JSON_IMPORT, () => `const file = ${colours};`),
+  );
+  rmSync(join(dist, "themes", file.name, "theme.json"));
+}
 const plain = themes.find(({ file }) => file.name === "plain");
 
 /** An area with a theme, and an area inside it that only chooses light or dark. */

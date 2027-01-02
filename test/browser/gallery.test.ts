@@ -297,7 +297,7 @@ test("the scheme is chosen with the keyboard", async ({ page }) => {
   await expect(dark).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator("html")).toHaveCSS("color-scheme", "dark");
   await expect(page.locator("html")).toHaveCSS("background-color", "rgb(17, 20, 23)");
-  await expect(page.locator(".gl-button-primary").first()).toHaveCSS(
+  await expect(page.locator("[data-example] .gl-button-primary").first()).toHaveCSS(
     "background-color",
     "rgb(138, 180, 248)",
   );

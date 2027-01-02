@@ -22,7 +22,8 @@ interface Hint {
 /** Where something over the page belongs: in the area of its control, for its theme, and in an open dialog,
  * because all outside of it is inert. */
 export const areaOf = (control: Element | null): HTMLElement =>
-  control?.closest<HTMLElement>("dialog, [data-gl-theme], [data-gl-scheme]") ?? document.body;
+  control?.closest<HTMLElement>("dialog, [data-gl-theme], [data-gl-scheme], [data-gl-tint]") ??
+  document.body;
 
 let hide: (() => void) | null = null;
 let shownFor: HTMLElement | null = null;

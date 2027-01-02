@@ -1,0 +1,82 @@
+/* `Tint` is only there for its colours. */
+.gl-tint {
+  display: contents;
+}
+.gl-colours {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+.gl-colours > .gl-chips {
+  align-items: center;
+}
+.gl-swatch,
+.gl-swatch-any {
+  box-sizing: border-box;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 3px;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+}
+.gl-swatch-any {
+  width: 64px;
+  padding: 5px;
+  border-color: var(--gl-line2);
+  border-radius: var(--gl-radius-control);
+}
+/* The ring is the sign for chosen, in the colour of the text; the tick says it once more. */
+.gl-swatch[aria-pressed="true"] {
+  border: 3px solid var(--gl-fg);
+  padding: 1px;
+}
+:is(.gl-swatch, .gl-swatch-any):focus-visible {
+  outline: 3px solid var(--gl-focus);
+  outline-offset: 2px;
+}
+:is(.gl-swatch, .gl-swatch-any):disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+.gl-dot {
+  display: block;
+  width: 100%;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.5;
+}
+/* A pale colour on a pale ground still has an edge. */
+.gl-dot > circle {
+  stroke: var(--gl-line2);
+  stroke-width: 1;
+}
+.gl-colours-views {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 10px;
+}
+.gl-colours-view {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--gl-line);
+}
+.gl-colours-tones {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.875rem;
+}
+.gl-colours-view > .gl-colours-tones {
+  flex: 1 0 100%;
+}
+.gl-colours-tones .gl-dot {
+  width: 20px;
+}

@@ -1,5 +1,15 @@
-export { checkTheme, contrast, type Problem } from "./check.ts";
-export { declarations, LAYERS, themeCss } from "./css.ts";
+export { checkTheme, type Problem } from "./check.ts";
+export { contrast, isColour } from "./colour.ts";
+export { colourProperties, declarations, LAYERS, themeCss } from "./css.ts";
+export {
+  accentOn,
+  checkColours,
+  palette,
+  type Chosen,
+  type Colours,
+  type Moved,
+  type Palette,
+} from "./palette.ts";
 export { themeSchema } from "./schema.ts";
 export {
   CONTRACT,

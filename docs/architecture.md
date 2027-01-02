@@ -38,6 +38,8 @@ Tailwind runs only when the package is built, over `src/shadcn`. Its classes hav
 
 `npm run shadcn` shows what has changed at shadcn/ui since a file was taken over; with `-- --ours` also what differs here. It changes nothing.
 
+While the list is open, Base UI hides the rest of the page from screen readers with `aria-hidden`, but leaves it in the order of the Tab key. axe calls that `aria-hidden-focus`. Nobody gets there: Tab and Shift+Tab close the list first, and `test/browser/combobox.test.ts` shows it. Only for that reason the check of the open list leaves this one rule out. **Look at it again with every new version of Base UI:** put the rule back, and keep it if it passes.
+
 There is no tooltip from shadcn/ui. Our own hint (`controls/hint.ts`) already says why a control is off, by mouse, keyboard and finger, inside a dialog too. It now says the names of signs as well, without Base UI for every button.
 
 ## The page
@@ -67,7 +69,15 @@ Rules for reduced motion and for paper hold in every theme. They are `!important
 
 `data-gl-theme` starts an area. The rules of a theme end where the next area begins, so nested themes do not mix. `data-gl-scheme` chooses light, dark or `auto`, the choice of the device. Without it an area follows the one around it, and the outermost area the device.
 
+`<Design page>` puts both on `<html>`, for a theme that holds for everything.
+
 The tokens are set on each area with a theme or a scheme. To change one token yourself, set it there too: `[data-gl-theme], [data-gl-scheme] { --gl-accent: … }`.
+
+## Chosen colours
+
+`src/contract/palette.ts` turns chosen colours into a full set, and the same pairs that `checkTheme` reads decide what can be read. It only calculates, so it runs on a server too. `<Design>` and `<Tint>` set the result as custom properties on their node, by script: a `style` attribute in a page from a server would need a weaker content security policy. Until the script runs, such a page shows the colours of the theme.
+
+A theme never learns of it. It reads the same tokens as before, so no theme needs a rule for a chosen colour.
 
 ## What is public
 

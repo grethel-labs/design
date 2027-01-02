@@ -10,6 +10,8 @@ User-visible changes are listed here. Versions come from pull request labels; se
 - Theme `plain`, the fallback for every other theme.
 - `Design`, an area with its own theme and its own light or dark.
 - `Button`, for React and plain HTML.
+- Colours of your own: one is enough, for the page, an area (`<Design colours>`) or an element (`<Tint>`), and everything stays readable. `ColourPick` lets a person choose, `palette` and `checkColours` are for code.
+- `<Design page>` sets the theme for the whole page.
 - `Page` and `useElement`: parts of a page say what they are; an index of them, marks and `ready` ([docs/contract.md](docs/contract.md)).
 - Actions: `page.invoke`, rules for what only a person may do.
 - Parts for React: `Section`, `Table`, `List`, `Groups`, `Facts`, `Fact`, `BigFact`, `Meter`, `State`, `Text`, `Note`, `Empty`, `Loading`, `Icon`. With an id they are in the index of the page.

@@ -9,6 +9,21 @@ Everything here works without React and without a script. Load the style sheet a
 
 `data-gl-theme` can stand on `<html>` or on any element, also inside another area. Light and dark follow the device; `data-gl-scheme="light"`, `"dark"` or `"auto"` on the same or an inner element decides otherwise. Pages without `data-gl-theme` stay as they are.
 
+## Other colours
+
+Write a small style sheet, in your build or on your server, and load it after ours:
+
+```js
+import { colourProperties, palette } from "@grethel-labs/design/contract";
+import { sketch } from "@grethel-labs/design/themes/sketch";
+
+const { colours } = palette(sketch.colours, "#6a3fc4");
+const lines = colourProperties(colours).map(([name, value]) => `${name}: ${value};`);
+writeFileSync("colours.css", `[data-gl-theme], [data-gl-scheme] { ${lines.join(" ")} }`);
+```
+
+With a selector of your own it holds for one area or element. More in [themes.md](themes.md#other-colours).
+
 ## Frames
 
 A theme can draw the outline of an element, as `sketch` does. For that the element holds an empty place, always its first child: `<span class="gl-frame" data-gl-frame="box" aria-hidden="true"></span>`. Without it, without the script, on paper and with forced colours a CSS border stands there, so leave it out when your theme draws nothing.

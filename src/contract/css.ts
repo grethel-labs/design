@@ -10,18 +10,22 @@ const ONLY_FONTS = /^\s*(?:@font-face\s*\{[^{}]*\}\s*)*$/;
 export const LAYERS = "@layer gl.elements, gl.plain, gl.theme;";
 
 /**
- * The custom properties of a theme. A colour holds both values: in a light area `--gl-light` makes
+ * The custom properties of the colours. A colour holds both values: in a light area `--gl-light` makes
  * its fallback count and `--gl-dark` is empty, in a dark one it is the other way round (area.css).
  *
  * `light-dark()` would say the same in fewer words, but WebKit (seen in 27.2) keeps the old colour
  * when an area switches between light and dark.
  */
+export const colourProperties = (colours: ThemeFile["colours"]): [name: string, value: string][] =>
+  COLOURS.map((name) => {
+    const { light, dark } = colours[name];
+    return [`--gl-${name}`, `var(--gl-light, ${light}) var(--gl-dark, ${dark})`];
+  });
+
+/** All custom properties of a theme, as they stand in its style sheet. */
 export const declarations = ({ colours, values }: ThemeFile): string =>
   [
-    ...COLOURS.map((name) => {
-      const { light, dark } = colours[name];
-      return `--gl-${name}: var(--gl-light, ${light}) var(--gl-dark, ${dark});`;
-    }),
+    ...colourProperties(colours).map(([name, value]) => `${name}: ${value};`),
     ...VALUES.map((name) => `--gl-${name}: ${values[name]};`),
   ].join("\n");
 
