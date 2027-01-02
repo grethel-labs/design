@@ -6,6 +6,7 @@ User-visible changes are listed here. Versions come from pull request labels; se
 
 ### Added
 
+- `Strand` and `Tap`, a Knotenstrang: a braid down one side of a part of a page, with threads to headings, rows, frames and dividers that never cross text ([docs/strand.md](docs/strand.md)). A preview.
 - Theme contract, version 1: tokens, drawing places, JSON Schema, `checkTheme` and `themeCss`.
 - Theme `plain`, the fallback for every other theme.
 - `Design`, an area with its own theme and its own light or dark.

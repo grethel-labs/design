@@ -32,6 +32,8 @@ export { Row, type RowProps } from "./parts/Row.tsx";
 export { SaveBand, type Held, type SaveBandProps } from "./parts/SaveBand.tsx";
 export { Section, type SectionProps } from "./parts/Section.tsx";
 export { State, type Tone } from "./parts/State.tsx";
+export { Strand, Tap, type StrandProps, type TapProps } from "./parts/Strand.tsx";
+export type { StrandOptions } from "../paint/strand/strand.ts";
 export { Table, type Column, type TableProps } from "./parts/Table.tsx";
 export { Note, Text, type NoteProps, type TextProps } from "./parts/Text.tsx";
 export { Inside, Page, useHold, usePage, type PageProps } from "./contract/Page.tsx";

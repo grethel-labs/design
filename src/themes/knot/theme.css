@@ -64,3 +64,13 @@
     border-image-width: 32px;
   }
 }
+
+/* The Knotenstrang in the golds it was designed in, darker where the ground is light. */
+:scope,
+[data-gl-scheme] {
+  --gl-strand-1: var(--gl-light, #b8892a) var(--gl-dark, #dcae45);
+  --gl-strand-2: var(--gl-light, #a8571b) var(--gl-dark, #c9732c);
+  --gl-strand-3: var(--gl-light, #cfae55) var(--gl-dark, #ecd38d);
+  --gl-strand-4: var(--gl-light, #8f6a1f) var(--gl-dark, #b0842f);
+  --gl-strand-5: var(--gl-light, #94490f) var(--gl-dark, #b9611f);
+}

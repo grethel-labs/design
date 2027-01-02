@@ -1,0 +1,121 @@
+/* The Knotenstrang (src/paint/strand). Without a script nothing here applies: no empty column. */
+[data-gl-strand="left"],
+[data-gl-strand="right"] {
+  position: relative;
+  isolation: isolate;
+}
+[data-gl-strand="left"] {
+  padding-left: var(--gl-strand-room);
+}
+[data-gl-strand="right"] {
+  padding-right: var(--gl-strand-room);
+}
+/* A tap makes the room its thread needs. */
+[data-gl-strand] [data-gl-tap="heading"] {
+  padding-bottom: var(--gl-strand-pad);
+}
+[data-gl-strand] [data-gl-tap="row"] {
+  padding-top: var(--gl-strand-around);
+}
+[data-gl-strand] [data-gl-tap="frame"] {
+  margin: var(--gl-strand-around);
+}
+[data-gl-strand] [data-gl-tap="divider"] {
+  min-height: var(--gl-strand-pad);
+}
+.gl-strand-braid,
+.gl-strand-threads {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  overflow: visible;
+  pointer-events: none;
+}
+.gl-strand-layer path {
+  fill: none;
+  stroke-linejoin: round;
+}
+.gl-strand-layer .gl-strand-edge {
+  stroke: var(--gl-strand-edge, var(--gl-bg));
+  stroke-width: calc(var(--gl-strand-drawn-width) + 5px);
+}
+.gl-strand-layer .gl-strand-line {
+  stroke-width: var(--gl-strand-drawn-width);
+  stroke-linecap: round;
+}
+.gl-strand-layer .gl-strand-glow {
+  stroke: var(--gl-strand-glow, color-mix(in srgb, #fff 28%, transparent));
+  stroke-width: calc(var(--gl-strand-drawn-width) * 0.18);
+}
+.gl-strand-c0 {
+  stroke: var(--gl-strand-1, var(--gl-line2));
+}
+.gl-strand-c1 {
+  stroke: var(--gl-strand-2, color-mix(in srgb, var(--gl-line2), var(--gl-fg) 25%));
+}
+.gl-strand-c2 {
+  stroke: var(--gl-strand-3, color-mix(in srgb, var(--gl-line2), var(--gl-bg) 35%));
+}
+.gl-strand-c3 {
+  stroke: var(--gl-strand-4, color-mix(in srgb, var(--gl-line2), var(--gl-fg) 45%));
+}
+.gl-strand-c4 {
+  stroke: var(--gl-strand-5, color-mix(in srgb, var(--gl-line2), var(--gl-bg) 20%));
+}
+.gl-strand-layer .gl-strand-tip.gl-strand-c0 {
+  fill: var(--gl-strand-1, var(--gl-line2));
+}
+.gl-strand-layer .gl-strand-tip.gl-strand-c1 {
+  fill: var(--gl-strand-2, color-mix(in srgb, var(--gl-line2), var(--gl-fg) 25%));
+}
+.gl-strand-layer .gl-strand-tip.gl-strand-c2 {
+  fill: var(--gl-strand-3, color-mix(in srgb, var(--gl-line2), var(--gl-bg) 35%));
+}
+.gl-strand-layer .gl-strand-tip.gl-strand-c3 {
+  fill: var(--gl-strand-4, color-mix(in srgb, var(--gl-line2), var(--gl-fg) 45%));
+}
+.gl-strand-layer .gl-strand-tip.gl-strand-c4 {
+  fill: var(--gl-strand-5, color-mix(in srgb, var(--gl-line2), var(--gl-bg) 20%));
+}
+.gl-strand-layer .gl-strand-tip {
+  stroke: var(--gl-strand-edge, var(--gl-bg));
+  stroke-width: 1px;
+}
+.gl-strand-thread {
+  visibility: hidden;
+}
+.gl-strand-thread.gl-strand-on {
+  visibility: visible;
+}
+.gl-strand-thread.gl-strand-here .gl-strand-line {
+  stroke: var(--gl-accent);
+}
+.gl-strand-end {
+  position: absolute;
+  translate: -50% -50%;
+  pointer-events: none;
+}
+.gl-strand-nav button {
+  position: absolute;
+  translate: -50% -50%;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+.gl-strand-nav button:is(:hover, :focus-visible) {
+  outline: 3px solid var(--gl-focus);
+}
+@media print, (forced-colors: active) {
+  .gl-strand-layer {
+    display: none;
+  }
+  [data-gl-strand="left"],
+  [data-gl-strand="right"] {
+    padding-inline: 0;
+  }
+}
