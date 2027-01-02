@@ -27,6 +27,7 @@ test("client entries say so for server components", () => {
   for (const key of [
     "./elements",
     "./combobox",
+    "./data",
     "./drawings",
     "./drawings/diagram",
     "./panel",

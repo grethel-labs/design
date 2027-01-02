@@ -12,6 +12,7 @@ User-visible changes are listed here. Versions come from pull request labels; se
 - `Button`, for React and plain HTML.
 - Colours of your own: one is enough, for the page, an area (`<Design colours>`) or an element (`<Tint>`), and everything stays readable. `ColourPick` lets a person choose, `palette` and `checkColours` are for code.
 - Drawings made from data, in the new entry `@grethel-labs/design/drawings`: `Flow`, `HostBox`, `Timeline`, `Stations` and `Beat`.
+- Forms for data, in the new entry `@grethel-labs/design/data`: `Measure`, `Trend`, `Excerpt`, `Change` and `Effects` ([docs/data.md](docs/data.md)).
 - `Diagram`, any PlantUML source in the colours of its area, in the new entry `@grethel-labs/design/drawings/diagram`. excaliplant draws it, an optional peer.
 - `PanelView` and `PanelResult`, pages that a service describes in data, in the new entry `@grethel-labs/design/panel` ([docs/panel.md](docs/panel.md)).
 - A panel tells which secrets are set (`set`), removes one only when told to (`remove`), and never sends one back. `checkPanel` says what is wrong with a description.

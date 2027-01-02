@@ -4,6 +4,15 @@
 import { useState, type ReactElement } from "react";
 import { labyrinth, mandala, plait, seedOf } from "@grethel-labs/design/patterns";
 import { Combobox } from "@grethel-labs/design/combobox";
+import {
+  Change,
+  Effects,
+  Excerpt,
+  Measure,
+  Trend,
+  type EffectItem,
+  type TrendPoint,
+} from "@grethel-labs/design/data";
 import { Beat, Flow, HostBox, Stations, Timeline } from "@grethel-labs/design/drawings";
 import { Diagram } from "@grethel-labs/design/drawings/diagram";
 import {
@@ -556,6 +565,140 @@ const band = (id: Id): Record<string, ReactElement> => ({
   ),
 });
 
+/** One value every ten minutes for a day. */
+const day = (value: (i: number) => number | null): TrendPoint[] =>
+  Array.from({ length: 145 }, (_, i) => {
+    const minutes = 14 * 60 + i * 10;
+    const two = (n: number) => String(n).padStart(2, "0");
+    const short = `${two(Math.floor(minutes / 60) % 24)}:${two(minutes % 60)}`;
+    return { at: `${i < 60 ? "yesterday" : "today"}, ${short}`, short, value: value(i) };
+  });
+const wave = (i: number) => Math.round(18 + 9 * Math.sin(i / 11) + 4 * Math.sin(i * 1.7));
+const stopped: EffectItem[] = Array.from({ length: 12 }, (_, i) => ({
+  kind: "stops",
+  name: `App ${i + 1}`,
+  time: "about 2 min",
+}));
+const data = (id: Id): Record<string, ReactElement> => ({
+  "data/measure": (
+    <Measure
+      name="Storage"
+      value={212}
+      max={480}
+      unit="GB"
+      bad="high"
+      limitName="Room for"
+      lang="en"
+    />
+  ),
+  "data/measure-nearly": (
+    <Measure
+      {...{ id: id("memory"), name: "Memory", value: 27, max: 32, unit: "GB", bad: "high" }}
+      word="full in 3 days"
+      note="Photos take most of it."
+      lang="en"
+    />
+  ),
+  "data/measure-over": (
+    <Measure name="Backups" value={61} max={50} unit="GB" bad="high" lang="en" />
+  ),
+  "data/measure-low": (
+    <Measure name="Battery of the door" value={18} max={100} unit="%" bad="low" lang="en" />
+  ),
+  "data/measure-unknown": (
+    <Measure name="Storage in the attic" value={null} max={480} unit="GB" bad="high" lang="en" />
+  ),
+  "data/trend": (
+    <Trend
+      {...{ id: id("load"), name: "Load", unit: "%", lang: "en" }}
+      points={day((i) => (i === 74 ? 92 : wave(i)))}
+      limit={{ name: "Limit", at: 80 }}
+    />
+  ),
+  "data/trend-gap": (
+    <Trend
+      name="Room"
+      unit="%"
+      points={day((i) => (i > 62 && i < 92 ? null : 41 + i / 6))}
+      lang="en"
+    />
+  ),
+  "data/trend-far": (
+    <Trend name="Answer" unit="ms" points={day((i) => (i === 97 ? 4180 : wave(i)))} lang="en" />
+  ),
+  "data/trend-one": (
+    <Trend
+      name="Warmth"
+      unit="°C"
+      points={[{ at: "today, 13:50", short: "13:50", value: -4 }]}
+      lang="en"
+    />
+  ),
+  "data/trend-none": <Trend name="Visits" points={[]} />,
+  "data/excerpt": (
+    <Excerpt
+      {...{ id: id("log"), name: "Update of the wiki", from: "wiki, today 14:06", lang: "en" }}
+      before={1841}
+      lines={[
+        { n: 1842, text: "14:02:12 wiki: changes the database, step 3 of 7" },
+        { n: 1843, mark: "warn", text: "14:02:40 wiki: step 3 takes longer than expected" },
+        { skip: 212 },
+        { n: 2056, text: ["14:06:02 wiki: connects as wiki, password ", { secret: true }] },
+        {
+          n: 2057,
+          mark: "bad",
+          text: "14:06:02 wiki: ERROR no space left on /data (0 B free)",
+          note: "It stopped here: there was no room left.",
+        },
+        { n: 2058, text: "14:06:03 wiki: starts the old version again" },
+      ]}
+      after={17}
+    />
+  ),
+  "data/excerpt-empty": <Excerpt name="Log of the door" lines={[]} empty="The log is empty." />,
+  "data/change": (
+    <Change
+      {...{ id: id("settings"), name: "Settings of the wiki", same: 14, lang: "en" }}
+      rows={[
+        { name: "Memory", from: "4 GB", to: "8 GB", note: "4 GB more" },
+        {
+          name: "Image",
+          from: "registry.example/wiki/server:2.4.1-alpine",
+          to: "registry.example/wiki/server:2.5.0-alpine",
+        },
+        { name: "Address at home", to: "wiki.example" },
+        { name: "Old port", from: "8080" },
+        { name: "Password", from: { secret: true }, to: { secret: true } },
+        { name: "Description", from: "", to: "Wiki of the family" },
+      ]}
+    />
+  ),
+  "data/change-none": <Change name="Settings of the door" rows={[]} />,
+  "data/effects": (
+    <Effects
+      {...{ id: id("effects"), name: "What the update touches", lang: "en" }}
+      items={[
+        { kind: "stays", name: "Photos", note: "run on another machine" },
+        { kind: "stops", name: "Wiki", note: "starts twice", time: "about 3 min" },
+        { kind: "gone", name: "Drafts", note: "what is not saved in the wiki" },
+        { kind: "changes", name: "Database of the wiki" },
+        { kind: "new", name: "Backup from before", note: "1.2 GB, kept for 14 days" },
+      ]}
+      back="With the backup from before, for 14 days."
+    />
+  ),
+  "data/effects-many": (
+    <Effects
+      {...{ id: id("restart"), name: "What the restart touches", lang: "en" }}
+      items={[
+        { kind: "unknown", name: "Printer", note: "has not answered since Monday" },
+        ...stopped,
+      ]}
+    />
+  ),
+  "data/effects-none": <Effects name="What the new name touches" items={[]} />,
+});
+
 const running = { tone: "ok", word: "running" } as const;
 const done = { tone: "ok", word: "done" } as const;
 const drawings = (id: Id): Record<string, ReactElement> => ({
@@ -686,6 +829,7 @@ export const groups = (id: Id): Record<string, Record<string, ReactElement>> => 
   "Text and notes": texts,
   "Empty and loading": places,
   "Save band": band(id),
+  Data: data(id),
   Drawing: drawings(id),
   Panel: { "panel/service": <ServicePanel id={id("panel/service")} /> },
   Dialog: dialog(id),

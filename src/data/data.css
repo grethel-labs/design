@@ -1,0 +1,525 @@
+/* The room decides, not the screen: each form turns where its own place is narrow. */
+:is(.gl-measure, .gl-trend, .gl-excerpt, .gl-change, .gl-effects) {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  font: 1rem/1.5 var(--gl-font-read);
+  overflow-wrap: anywhere;
+}
+:is(.gl-measure, .gl-trend, .gl-excerpt, .gl-change, .gl-effects) :is(p, ul, ol) {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+:is(.gl-measure, .gl-trend, .gl-excerpt, .gl-change, .gl-effects) > * {
+  min-width: 0;
+}
+.gl-data-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 14px;
+}
+.gl-data-head > * {
+  min-width: 0;
+  max-width: 100%;
+}
+.gl-data-quiet {
+  color: var(--gl-muted);
+  font-size: 0.9375rem;
+}
+.gl-data-none {
+  box-sizing: border-box;
+  padding: 18px 14px !important;
+  border: 1.5px dashed var(--gl-line2);
+  border-radius: var(--gl-radius-control);
+  color: var(--gl-muted);
+}
+.gl-data-secret {
+  display: inline-block;
+  padding: 0 6px;
+  border: 1px dashed var(--gl-line2);
+  border-radius: 4px;
+  color: var(--gl-muted);
+  font: 0.875rem/1.4 var(--gl-font-read);
+  text-indent: 0;
+}
+
+/* --- Measure --- */
+.gl-measure {
+  --gl-tone: var(--gl-accent);
+}
+.gl-measure-warn {
+  --gl-tone: var(--gl-warn);
+}
+.gl-measure-bad {
+  --gl-tone: var(--gl-bad);
+}
+.gl-measure-value {
+  font: var(--gl-weight-head) 1.5rem/1.2 var(--gl-font-read);
+}
+.gl-measure-bar {
+  --gl-ink-fill: var(--gl-tone);
+  position: relative;
+  box-sizing: border-box;
+  height: 20px;
+  border-radius: 4px;
+  background: var(--gl-card);
+  isolation: isolate;
+}
+/* Not `:dir(rtl)`, see drawings.css. */
+[dir="rtl"] .gl-measure-bar:not([dir="rtl"] [dir="ltr"] *) {
+  scale: -1 1;
+}
+.gl-measure-over {
+  background: repeating-linear-gradient(-45deg, var(--gl-tone) 0 2px, var(--gl-card) 2px 7px);
+}
+.gl-measure-bar > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+.gl-measure-bar > .gl-frame {
+  z-index: 0;
+  inset: 0;
+}
+.gl-measure-fill > rect {
+  fill: var(--gl-tone);
+}
+.gl-measure-rest > rect {
+  fill: var(--gl-card);
+}
+.gl-measure-rest > line {
+  stroke: var(--gl-fg);
+  stroke-width: 3;
+}
+.gl-measure-line {
+  --gl-ink: var(--gl-line2);
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  border: var(--gl-border) solid var(--gl-ink);
+  border-radius: inherit;
+  isolation: isolate;
+}
+.gl-measure-idle .gl-measure-line {
+  border-style: dashed;
+}
+@media screen and (forced-colors: none) {
+  .gl-measure-line:has(> .gl-frame > .gl-ink) {
+    border-color: transparent;
+  }
+  /* Where the theme has drawn the filling, its colour only stands behind it. */
+  .gl-measure-bar:has(> .gl-frame > .gl-ink) > .gl-measure-fill {
+    opacity: 0.3;
+  }
+  .gl-measure-over:has(> .gl-frame > .gl-ink) {
+    background: var(--gl-card);
+  }
+}
+
+/* --- Trend --- */
+.gl-trend-now {
+  font-weight: 650;
+}
+.gl-trend-plot {
+  position: relative;
+  min-height: 190px;
+  isolation: isolate;
+  touch-action: pan-y;
+}
+.gl-trend-plot > svg {
+  display: block;
+  overflow: visible;
+}
+.gl-trend-plot text {
+  fill: var(--gl-muted);
+  font: 13px var(--gl-font-read);
+}
+.gl-trend-plot .gl-trend-strong {
+  fill: var(--gl-fg);
+  stroke: var(--gl-card);
+  stroke-linejoin: round;
+  stroke-width: 4;
+  font-weight: 600;
+  paint-order: stroke;
+}
+.gl-trend-grid {
+  stroke: var(--gl-line);
+}
+.gl-trend-base {
+  --gl-ink: var(--gl-line2);
+  position: absolute;
+  height: 4px;
+  box-sizing: border-box;
+  border-top: 1.4px solid var(--gl-line2);
+  isolation: isolate;
+}
+.gl-trend-gap {
+  --gl-ink-fill: var(--gl-line2);
+  position: absolute;
+  top: 20px;
+  bottom: 26px;
+  display: grid;
+  place-items: center;
+  background: repeating-linear-gradient(-45deg, var(--gl-line2) 0 1px, transparent 1px 9px);
+  isolation: isolate;
+}
+.gl-trend-gap > span:not(.gl-frame) {
+  padding: 0 8px;
+  border-radius: 4px;
+  background: var(--gl-card);
+  font: 600 13px/22px var(--gl-font-read);
+}
+:is(.gl-trend-gap, .gl-trend-base) > .gl-frame {
+  inset: 0;
+}
+/* A marker is lower than its place; here it is to fill it. */
+.gl-trend-gap > .gl-frame {
+  inset-block: -19%;
+}
+@media screen and (forced-colors: none) {
+  .gl-trend-gap:has(> .gl-frame > .gl-ink) {
+    background: none;
+  }
+  .gl-trend-base:has(> .gl-frame > .gl-ink) {
+    border-color: transparent;
+  }
+}
+.gl-trend-line {
+  fill: none;
+  stroke: var(--gl-accent);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+.gl-trend-wash {
+  fill: var(--gl-accent);
+  opacity: 0.1;
+}
+.gl-trend-dot {
+  fill: var(--gl-accent);
+  stroke: var(--gl-card);
+  stroke-width: 2;
+}
+.gl-trend-high {
+  fill: var(--gl-card);
+  stroke: var(--gl-accent);
+  stroke-width: 2;
+}
+.gl-trend-limit {
+  stroke: var(--gl-muted);
+  stroke-dasharray: 6 4;
+  stroke-width: 1.5;
+}
+.gl-trend-hair {
+  stroke: var(--gl-fg);
+}
+/* The keyboard and screen readers have it; what is seen is the line. */
+.gl-trend-plot > input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.gl-trend-plot:has(> input:focus-visible) {
+  border-radius: 4px;
+  outline: 3px solid var(--gl-focus);
+  outline-offset: 3px;
+}
+.gl-trend-tip {
+  position: absolute;
+  top: 22px;
+  display: grid;
+  max-width: 48%;
+  padding: 6px 10px;
+  border: 1px solid var(--gl-line2);
+  border-radius: 6px;
+  background: var(--gl-card);
+  pointer-events: none;
+}
+.gl-trend-table > summary {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  max-width: 100%;
+  min-height: 44px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+:is(.gl-trend-table > summary, .gl-trend-table > div):focus-visible {
+  outline: 3px solid var(--gl-focus);
+  outline-offset: 2px;
+}
+.gl-trend-table > div {
+  max-height: 240px;
+  overflow: auto;
+}
+.gl-trend-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.gl-trend-table :is(th, td) {
+  padding: 6px 8px 6px 0;
+  border-bottom: 1px solid var(--gl-line);
+  font-weight: 400;
+  text-align: start;
+}
+.gl-trend-table :is(td, thead th:last-child) {
+  text-align: end;
+}
+.gl-trend-table thead th {
+  position: sticky;
+  top: 0;
+  background: var(--gl-card);
+  font-weight: 600;
+}
+
+/* --- Excerpt --- */
+.gl-excerpt-origin {
+  display: block;
+}
+.gl-excerpt .gl-button {
+  margin-inline-start: auto;
+}
+.gl-excerpt > ol {
+  display: grid;
+  grid-template-columns: auto 1.4em minmax(0, 1fr);
+  padding: 6px 0;
+  border: 1px solid var(--gl-line);
+  border-radius: var(--gl-radius-control);
+  background: var(--gl-bg);
+}
+.gl-excerpt-line {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  column-gap: 6px;
+  padding: 3px 10px;
+  border-inline-start: 4px solid transparent;
+  font: 0.875rem/1.5 var(--gl-font-mono);
+}
+.gl-excerpt-n {
+  color: var(--gl-muted);
+  text-align: end;
+  overflow-wrap: normal;
+  user-select: none;
+}
+.gl-excerpt-sign {
+  font-weight: 700;
+  text-align: center;
+}
+.gl-excerpt code {
+  display: block;
+  padding-inline-start: 2ch;
+  font: inherit;
+  text-indent: -2ch;
+  white-space: pre-wrap;
+}
+.gl-excerpt-note {
+  display: block;
+  padding: 2px 0 4px;
+  font: 600 0.9375rem/1.45 var(--gl-font-read);
+}
+.gl-excerpt-bad {
+  border-color: var(--gl-bad);
+  background: var(--gl-bad-soft);
+}
+.gl-excerpt-warn {
+  border-color: var(--gl-warn);
+  background: var(--gl-warn-soft);
+}
+.gl-excerpt-info {
+  border-color: var(--gl-info);
+  background: var(--gl-info-soft);
+}
+.gl-excerpt-bad :is(.gl-excerpt-sign, .gl-excerpt-note) {
+  color: var(--gl-bad);
+}
+.gl-excerpt-warn .gl-excerpt-sign {
+  color: var(--gl-warn);
+}
+.gl-excerpt-info :is(.gl-excerpt-sign, .gl-excerpt-note) {
+  color: var(--gl-info);
+}
+.gl-excerpt-skip {
+  grid-column: 1 / -1;
+  padding: 5px 14px;
+  color: var(--gl-muted);
+}
+.gl-excerpt-skip::before {
+  content: "\22ef  ";
+  content: "\22ef  " / "";
+}
+
+/* --- Change --- */
+.gl-change {
+  container-type: inline-size;
+}
+.gl-change li {
+  display: grid;
+  gap: 4px 20px;
+  padding: 11px 0;
+  border-top: 1px solid var(--gl-line);
+}
+.gl-change li > *,
+.gl-change-both > *,
+.gl-change-name > * {
+  min-width: 0;
+}
+.gl-change-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 12px;
+}
+.gl-change-both {
+  display: grid;
+  gap: 4px;
+}
+.gl-change :is(.gl-change-before, .gl-change-after) {
+  display: grid;
+  grid-template-columns: minmax(5.2em, auto) minmax(0, 1fr);
+  align-items: baseline;
+}
+.gl-change-word {
+  color: var(--gl-muted);
+  font-size: 0.875rem;
+}
+.gl-change :is(del, ins) {
+  text-decoration: none;
+  white-space: pre-wrap;
+}
+.gl-change ins {
+  font-weight: 600;
+}
+.gl-change-gone del {
+  text-decoration: line-through;
+}
+.gl-change-way {
+  display: none;
+}
+.gl-change mark {
+  padding: 0 2px;
+  border-radius: 3px;
+  background: var(--gl-soft);
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.gl-change-same {
+  color: var(--gl-muted);
+  font-weight: 400;
+}
+@container (min-width: 620px) {
+  .gl-change li {
+    grid-template-columns: 13em minmax(0, 1fr);
+    align-items: baseline;
+  }
+  .gl-change-both {
+    grid-template-columns: minmax(0, 1fr) 1.4em minmax(0, 1fr);
+    column-gap: 10px;
+  }
+  .gl-change :is(.gl-change-before, .gl-change-after) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .gl-change-before {
+    grid-column: 1;
+  }
+  .gl-change-way {
+    display: block;
+  }
+  [dir="rtl"] .gl-change-way:not([dir="rtl"] [dir="ltr"] *) {
+    scale: -1 1;
+  }
+  :is(.gl-change-after, .gl-change-note) {
+    grid-column: 3;
+  }
+  .gl-change-hidden {
+    grid-column: 1 / -1;
+  }
+  /* The places say it; for a screen reader the words stay. */
+  .gl-change-word {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+/* --- Effects --- */
+.gl-effects-group {
+  display: grid;
+  gap: 4px;
+  padding-top: 10px;
+  border-top: 1px solid var(--gl-line);
+}
+.gl-effects-group > ul {
+  display: grid;
+  gap: 4px;
+  padding-inline-start: 22px;
+}
+.gl-effects li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 16px;
+}
+.gl-effects li > * {
+  min-width: 0;
+}
+.gl-effects-group > .gl-button {
+  justify-self: start;
+}
+.gl-effects-gone > .gl-state {
+  color: var(--gl-bad);
+}
+.gl-effects > .gl-effects-back {
+  padding-top: 10px;
+  border-top: 1px solid var(--gl-line);
+}
+
+@media (forced-colors: active) {
+  :is(.gl-measure-fill > rect, .gl-trend-dot) {
+    fill: Highlight;
+  }
+  .gl-measure-rest > rect {
+    fill: Canvas;
+  }
+  .gl-trend-line {
+    stroke: Highlight;
+  }
+  :is(.gl-measure-rest > line, .gl-trend-limit, .gl-trend-hair) {
+    stroke: CanvasText;
+  }
+  .gl-trend-grid {
+    stroke: GrayText;
+  }
+  .gl-trend-plot text {
+    fill: CanvasText;
+  }
+  .gl-trend-plot .gl-trend-strong {
+    stroke: Canvas;
+  }
+}
+/* Backgrounds are left out on paper, and what can be pressed is of no use there. */
+@media print {
+  :is(.gl-measure-over, .gl-trend-gap) {
+    print-color-adjust: exact;
+  }
+  :is(.gl-trend-table, .gl-excerpt .gl-button, .gl-effects-group > .gl-button) {
+    display: none;
+  }
+}
