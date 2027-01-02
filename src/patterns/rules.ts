@@ -13,6 +13,7 @@ export function dice(seed: number): () => number {
   };
 }
 
-/** One decimal is a tenth of a pixel, and the same text on every machine. */
-export const short = (n: number) => String(Math.round(n * 10) / 10 || 0);
+/** One decimal is a tenth of a pixel, and the same text on every machine: browsers may differ in the last
+ * digit of a cosine, and many places lie exactly between two tenths. So it is rounded a hair beside that. */
+export const short = (n: number) => String(Math.round(n * 10 + 1e-5) / 10 || 0);
 export const point = (x: number, y: number) => `${short(x)} ${short(y)}`;
