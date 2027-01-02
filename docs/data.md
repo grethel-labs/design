@@ -24,7 +24,7 @@ They need React, and are an entry of their own: a page without them does not loa
 
 ## Measure
 
-`bad` says which way is bad: `high` for what fills up, `low` for what runs out. It has to be given, because a full disk and a full battery look the same. `max` is the whole of it. It is worth a look from three quarters of the way on, and bad beyond `max` (`high`) or at nothing left (`low`); `warnAt` and `badAt` are for other limits.
+`bad` says which way is bad: `high` for what fills up, `low` for what runs out. It has to be given, because a full disk and a full battery look the same. `max` is the whole of it. It is worth a look from three quarters of the way on, and bad beyond `max` (`high`) or at nothing left (`low`); `warnAt` and `badAt` are for other limits. The word follows the value as well: with `badAt={450}` and a `max` of 500, 460 is "very high" and not "over the limit".
 
 - `word` replaces the state ("full in 3 days"), `limitName` the word "Limit", and `note` adds a sentence.
 - Over the limit the whole bar is the value. The limit is a line in it, and what is beyond is hatched.

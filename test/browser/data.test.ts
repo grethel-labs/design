@@ -160,6 +160,11 @@ test("what gets lost is never folded away; the rest unfolds by hand and by code"
   await expect(effects).toContainText("It cannot be undone.");
 });
 
+test("where nothing is touched the index says no more than the page", async ({ page }) => {
+  await expect(form(page, "Untouched")).toHaveText("UntouchedNothing else is touched by it.");
+  expect((await told(page, "untouched")).value).toBe("Nothing else is touched by it.");
+});
+
 test("a change stands side by side where there is room, and below each other on a phone", async ({
   page,
 }) => {

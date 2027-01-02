@@ -3,8 +3,8 @@
 import { useElement } from "../elements/contract/useElement.ts";
 import { Frame } from "../elements/Frame.tsx";
 import { classes, type Data, type Named } from "../elements/parts/named.tsx";
-import { State, type Tone } from "../elements/parts/State.tsx";
-import { judge, STATES, type Judged } from "./judge.ts";
+import { State } from "../elements/parts/State.tsx";
+import { judge, STATES, wordFor, type Judged } from "./judge.ts";
 import { isNumber, useNumbers, useTell, type Numbers } from "./words.ts";
 
 export type MeasureProps = Named &
@@ -19,10 +19,6 @@ export type MeasureProps = Named &
     note?: string;
   };
 
-const WORDS: Record<Judged["bad"], Partial<Record<Tone, string>>> = {
-  high: { ok: "fine", warn: "nearly at the limit", bad: "over the limit" },
-  low: { ok: "fine", warn: "low", bad: "used up" },
-};
 /** A little of it is always to be seen, or 1 looks like 0. In percent. */
 const LEAST = 1.5;
 const percent = (share: number) => `${Math.round(share * 1000) / 10}%`;
@@ -35,7 +31,7 @@ export function Measure(props: MeasureProps) {
   const tone = judge({ value, max, bad, warnAt, badAt });
   const known = isNumber(value);
   const judged = tone !== "idle";
-  const said = word ?? tell(WORDS[bad][tone] ?? "unknown");
+  const said = word ?? tell(wordFor({ value, max, bad }, tone));
   const number = known ? full(value) : "–";
   const whole = !isNumber(max)
     ? ""

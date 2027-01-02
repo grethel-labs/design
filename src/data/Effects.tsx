@@ -90,11 +90,14 @@ export function Effects({ id, name, items, back, lang, ...data }: EffectsProps) 
     back === false
       ? tell("It cannot be undone.")
       : back || tell("Nobody knows whether it can be undone.");
+  const nothing = tell("Nothing else is touched by it.");
+  const told = items.length > 0 || back !== undefined;
   const value = [
+    ...(groups.length > 0 ? [] : [nothing]),
     ...groups.map(
       ({ kind, of }) => `${tell(KINDS[kind].title)}: ${of.map((item) => item.name).join(", ")}`,
     ),
-    `${tell("Way back:")} ${way}`,
+    ...(told ? [`${tell("Way back:")} ${way}`] : []),
   ].join("\n");
   const worst = groups[0] && KINDS[groups[0].kind].tone;
   const state: ElementState | undefined =
@@ -103,13 +106,13 @@ export function Effects({ id, name, items, back, lang, ...data }: EffectsProps) 
   return (
     <div {...data} {...el} className="gl-effects" role="group" aria-label={name}>
       <b>{name}</b>
-      <p>{sum ? `${sum}.` : tell("Nothing else is touched by it.")}</p>
+      <p>{sum ? `${sum}.` : nothing}</p>
       <Within of={id}>
         {groups.map(({ kind, of }) => (
           <Group key={kind} kind={kind} of={of} parent={id} count={bare} />
         ))}
       </Within>
-      {(items.length > 0 || back !== undefined) && (
+      {told && (
         <p className="gl-effects-back">
           <b>{tell("Way back:")}</b> {way}
         </p>

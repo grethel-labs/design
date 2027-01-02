@@ -22,6 +22,30 @@ test("only the app says which way is bad", () => {
   expect(judge({ value: 10, max: 100, bad: "low", warnAt: 30, badAt: 10 })).toBe("bad");
 });
 
+test("the word is true of the value, whatever the app calls bad", () => {
+  const told = (
+    bad: "high" | "low",
+    value: number,
+    at: { warnAt?: number; badAt?: number } = {},
+  ) => {
+    const max = bad === "high" ? 500 : 100;
+    const text = html(createElement(Measure, { name: "It", value, max, bad, ...at, lang: "en" }));
+    return /class="gl-state[^>]*>([^<]*)</.exec(text)![1];
+  };
+  expect(told("high", 460, { badAt: 450 })).toBe("very high");
+  expect(told("high", 500, { badAt: 450 })).toBe("at the limit");
+  expect(told("high", 500)).toBe("at the limit");
+  expect(told("high", 501)).toBe("over the limit");
+  expect(told("high", 550, { warnAt: 580, badAt: 600 })).toBe("over the limit");
+  expect(told("high", 400)).toBe("nearly at the limit");
+  expect(told("high", 200, { warnAt: 150 })).toBe("high");
+  expect(told("high", 200)).toBe("fine");
+  expect(told("low", 8, { badAt: 10 })).toBe("very low");
+  expect(told("low", 20)).toBe("low");
+  expect(told("low", 0)).toBe("used up");
+  expect(told("low", 90)).toBe("fine");
+});
+
 test("a value that is not there is a gap and never a nought", () => {
   const values = [null, 1, 2, null, Number.NaN, 3, null];
   const { gaps, runs, known } = course(values.map((value, i) => ({ at: String(i), value })));

@@ -29,6 +29,22 @@ export function judge({ value, max, bad, warnAt, badAt }: Judged): Tone {
   return value <= (warnAt ?? max * (1 - NEAR)) ? "warn" : "ok";
 }
 
+/** A word for it. It tells what is true of the value: an app may call something bad long before the limit,
+ * and then nothing is over it yet. */
+export function wordFor({ value, max, bad }: Judged, tone: Tone): string {
+  if (tone === "idle" || !isNumber(value)) return "unknown";
+  if (bad === "high") {
+    if (value > max) return "over the limit";
+    if (tone === "ok") return "fine";
+    if (value === max) return "at the limit";
+    if (tone === "bad") return "very high";
+    return value >= max * NEAR ? "nearly at the limit" : "high";
+  }
+  if (value <= 0) return "used up";
+  if (tone === "ok") return "fine";
+  return tone === "bad" ? "very low" : "low";
+}
+
 export const STATES: Record<Tone, ElementState | undefined> = {
   ok: "ok",
   warn: "warning",

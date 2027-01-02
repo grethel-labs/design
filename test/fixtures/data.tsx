@@ -80,6 +80,7 @@ function App() {
             back={false}
             lang="en"
           />
+          <Effects id="untouched" name="Untouched" items={[]} lang="en" />
         </div>
         <div dir="rtl">
           <Measure name="Right to left" value={10} max={100} bad="high" />
