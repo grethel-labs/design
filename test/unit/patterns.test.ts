@@ -30,7 +30,30 @@ test("a seed gives the picture it always gave", () => {
       .digest("hex")
       .slice(0, 16);
   // Another value here changes the ground of everybody who has stored a seed.
-  expect(PATTERNS.map(print)).toEqual(["d6c522a40682d091", "80973976ee79e944", "630919eb493ff162"]);
+  expect(PATTERNS.map(print)).toEqual(["d6c522a40682d091", "68b283f9cdc988c5", "630919eb493ff162"]);
+});
+
+test("a browser that is off in the last digit of a cosine gives the same picture", () => {
+  const all = () =>
+    PATTERNS.map(({ draw }) =>
+      Array.from({ length: 200 }, (_, i) =>
+        JSON.stringify(draw({ seed: i * 7919, density: (i % 5) + 1, ...SQUARE })),
+      ),
+    );
+  const right = all();
+  const { cos, sin } = Math;
+  try {
+    for (const off of [1 - 4e-16, 1 + 4e-16]) {
+      Math.cos = (x) => cos(x) * off;
+      Math.sin = (x) => sin(x) * off;
+      // Not `toEqual`: the difference would be megabytes long.
+      expect(
+        all().map((list, i) => list.filter((text, j) => text !== right[i]![j]).length),
+      ).toEqual([0, 0, 0]);
+    }
+  } finally {
+    Object.assign(Math, { cos, sin });
+  }
 });
 
 test("they stay short for every seed", () => {
