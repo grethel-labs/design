@@ -27,7 +27,7 @@ import { Flow, Stations } from "@grethel-labs/design/drawings";
 
 **The sentence** in `label` is what a screen reader says, so write into it what a person is to learn from the picture. As soon as something in a drawing leads somewhere, the drawing is a group with that sentence and its links can be reached. For `Stations` and `Beat` the label is only the name ("Steps"); the numbers are added, in the language of the app.
 
-In a `Timeline` the station shows whether the system or a person did something. With a link in it, screen readers hear that as well ("By itself:", "By a person:"). Without one the timeline is a single picture, and only your sentence is read: say there who did what.
+In a `Timeline` the station shows whether the system or a person did something. With a link in it, screen readers hear that as well ("By itself:", "By a person:"). Leave `by` out when nobody knows: the station is small then and says nothing. Without one the timeline is a single picture, and only your sentence is read: say there who did what.
 
 **Links:** `to.path` is an address of the app. With `to.id` the link is in the [index of the page](contract.md) and can be marked; that needs a `<Page>`.
 

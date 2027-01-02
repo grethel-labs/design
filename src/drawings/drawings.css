@@ -294,6 +294,13 @@
   --gl-ink: var(--gl-warn);
   background: var(--gl-note);
 }
+.gl-event-by-unknown > .gl-event-station {
+  --gl-ink: var(--gl-muted);
+  width: 10px;
+  height: 10px;
+  margin-inline-start: 6px;
+  background: var(--gl-card);
+}
 .gl-event-words {
   display: flex;
   flex-wrap: wrap;

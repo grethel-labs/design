@@ -17,7 +17,8 @@ import {
 } from "./input.ts";
 import { Lines } from "./Lines.tsx";
 import { distinct, own } from "./names.ts";
-import { NOTHING } from "./show.ts";
+import { Long } from "./Long.tsx";
+import { asText, NOTHING } from "./show.ts";
 import type { InputSchema } from "./types.ts";
 
 export interface FieldsProps {
@@ -40,7 +41,7 @@ export function Fields({ id, schema, draft, onChange, missing = [] }: FieldsProp
       </Text>
     );
   }
-  const { given, typed } = draft;
+  const { typed, remove } = draft;
   const values = valuesOf(draft);
   const ids = distinct(fields, ([key]) => key);
   return (
@@ -48,7 +49,7 @@ export function Fields({ id, schema, draft, onChange, missing = [] }: FieldsProp
       {fields.map((entry) => {
         const [key, one] = entry;
         const required = schema.required?.includes(key) ?? false;
-        const set = (value: unknown) => onChange({ given, typed: { ...typed, [key]: value } });
+        const set = (value: unknown) => onChange({ ...draft, typed: { ...typed, [key]: value } });
         const all = {
           id: `${id}/${ids.get(entry)}`,
           field: key,
@@ -60,18 +61,26 @@ export function Fields({ id, schema, draft, onChange, missing = [] }: FieldsProp
         };
         if (!isSecret(one) || !editable(one))
           return <One key={key} {...all} value={own(values, key)} onChange={set} />;
-        const there = own(given, key) ?? undefined;
+        const { [key]: _, ...others } = typed;
+        const without = remove.filter((name) => name !== key);
         return (
           <Hidden
             key={key}
             {...all}
-            set={there !== undefined}
-            typed={Object.hasOwn(typed, key) ? { value: typed[key] } : null}
-            onType={(next) => {
-              if (next) return set(next.value);
-              const { [key]: _, ...others } = typed;
-              onChange({ given, typed: others });
-            }}
+            set={draft.set.includes(key)}
+            told={draft.told}
+            value={own(typed, key)}
+            removed={remove.includes(key)}
+            onType={(value) =>
+              onChange({
+                ...draft,
+                typed: value === undefined ? others : { ...others, [key]: value },
+                remove: without,
+              })
+            }
+            onRemove={(now) =>
+              onChange({ ...draft, typed: others, remove: now ? [...without, key] : without })
+            }
           />
         );
       })}
@@ -175,7 +184,7 @@ function Shown(props: {
         {/* It scrolls when it is long, and the keyboard has to reach it for that. */}
         {/* oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex */}
         <pre className="gl-code gl-code-block" tabIndex={0} aria-label={name}>
-          {hidden ? say("hidden") : value === undefined ? NOTHING : JSON.stringify(value, null, 2)}
+          <Long text={hidden ? say("hidden") : value === undefined ? NOTHING : asText(value, 2)} />
         </pre>
         <span className="gl-help">{say("This cannot be changed here.")}</span>
       </div>

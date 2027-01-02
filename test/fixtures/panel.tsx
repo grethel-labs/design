@@ -151,6 +151,8 @@ function App() {
       waiting: [] as { source: string; go: () => void }[],
       asked: [] as string[],
       ran: [] as unknown[],
+      removed: [] as (readonly string[])[],
+      set: {} as Record<string, string[] | undefined>,
       mode: "job" as Mode,
       changed: new Set<() => void>(),
       denied: new Set<string>(["forbidden"]),
@@ -165,10 +167,12 @@ function App() {
           await new Promise<void>((go) => world.waiting.push({ source, go }));
         const answer = world.answers[source];
         if (answer instanceof Error) throw answer;
-        return answer;
+        // With a place for secrets, if the test gives one.
+        return { data: answer, set: world.set[source] };
       },
-      run: async (action, input): Promise<ActionResult> => {
+      run: async (action, input, remove): Promise<ActionResult> => {
         world.ran.push([action, input]);
+        world.removed.push(remove);
         if (world.mode === "throws") throw new Error("The service is not there.");
         if (world.mode === "told") return { ok: false, reason: "Told by the app" };
         return { ok: true, job: "7" };

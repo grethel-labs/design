@@ -7,12 +7,36 @@ import type { InputSchema } from "./types.ts";
 
 export type Values = Record<string, unknown>;
 
-/** Kept apart, so that a secret that was given is never taken for one that was typed. */
+/** Kept apart, so that nothing that was given is taken for something that was typed. */
 export interface Draft {
-  /** From the service: its settings, a row, a default. */
+  /** From the service: its settings, a row, a default. Never a secret: what it sent of one is dropped. */
   given: Values;
   /** By the person. `undefined`: taken away. */
   typed: Values;
+  /** Secrets to be removed. */
+  remove: readonly string[];
+  /** Secrets that are set. */
+  set: readonly string[];
+  /** Whether the source says which are set. If not, nobody knows what an empty field does to one. */
+  told: boolean | null;
+}
+
+/** `source`: what was read, for a form that is filled from one. */
+export function draftOf(
+  schema: InputSchema | null | undefined,
+  values: Values,
+  source?: { set: readonly string[] | null },
+): Draft {
+  const secret = (key: string) => isSecret(own(schema?.properties, key));
+  const all = Object.entries(values);
+  const sent = all.filter(([key, value]) => secret(key) && (value ?? null) !== null);
+  return {
+    given: Object.fromEntries(all.filter(([key]) => !secret(key))),
+    typed: {},
+    remove: [],
+    set: source ? [...new Set([...(source.set ?? []), ...sent.map(([key]) => key)])] : [],
+    told: source ? source.set !== null : null,
+  };
 }
 
 export const valuesOf = ({ given, typed }: Draft): Values =>
@@ -82,7 +106,7 @@ export function useFinish() {
   const finish = (schema: InputSchema, draft: Draft) => {
     const { input, open } = finished(schema, draft);
     setMissing(open);
-    if (open.length === 0) return { ok: true as const, input };
+    if (open.length === 0) return { ok: true as const, input, remove: draft.remove };
     const names = open.map((key) => nameOf(key, own(schema.properties, key)!));
     const reason = `${say("Still missing:")} ${names.join(", ")}`;
     announce(reason);

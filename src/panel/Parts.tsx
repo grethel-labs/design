@@ -10,11 +10,12 @@ import { Section } from "../elements/parts/Section.tsx";
 import { Note, Text } from "../elements/parts/Text.tsx";
 import { Desk, useBroken, useSource } from "./desk.ts";
 import { Fields } from "./Fields.tsx";
-import { useFinish, type Draft } from "./input.ts";
+import { draftOf, useFinish, type Draft } from "./input.ts";
+import { Long } from "./Long.tsx";
 import { distinct, isObject, own } from "./names.ts";
 import { Problem } from "./Problem.tsx";
 import { Rows } from "./Rows.tsx";
-import { useShow } from "./show.ts";
+import { short, useShow } from "./show.ts";
 import type { ActionsPart, FactsPart, FormPart, LinkPart, PanelPart, TablePart } from "./types.ts";
 
 interface Props<T extends PanelPart> {
@@ -57,10 +58,9 @@ function Values({ id, page, part }: Props<FactsPart>) {
           {part.items.map((item) => {
             const value = show(own(data, item.key), item.format);
             const key = keys.get(item)!;
-            // On a page from right to left "50 MiB" would else be "MiB 50".
             return (
-              <Fact key={key} id={`${id}/${key}`} name={item.label} value={value}>
-                <bdi>{value}</bdi>
+              <Fact key={key} id={`${id}/${key}`} name={item.label} value={short(value)}>
+                <Long text={value} />
               </Fact>
             );
           })}
@@ -85,19 +85,20 @@ function Form({ id, page, part }: Props<FormPart>) {
   const say = useSay();
   const broken = useBroken();
   const desk = useContext(Desk)!;
-  const action = own(desk.panel.actions, part.submit);
-  const { got, data, error } = useSource(part.source);
+  const action = own(desk.actions, part.submit);
+  const { got, data, set, error } = useSource(part.source);
   const [edited, setEdited] = useState<Draft | null>(null);
   const { missing, finish, forget } = useFinish();
-  const draft = edited ?? { given: isObject(data) ? data : {}, typed: {} };
   const schema = action?.input ?? {};
+  const draft =
+    edited ?? draftOf(schema, isObject(data) ? data : {}, part.source ? { set } : undefined);
   const allowed = desk.may(part.submit);
   const title = part.title || action?.label;
   const by = `${id}/save`;
   const save = async (): Promise<ActionResult> => {
     const done = finish(schema, draft);
     if (!done.ok) return done;
-    return desk.run(part.submit, done.input, { by, part: id });
+    return desk.run(part.submit, done.input, { by, part: id }, done.remove);
   };
   const problem = error ?? (part.source && got && !isObject(data) ? broken : null);
   return (

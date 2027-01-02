@@ -34,6 +34,9 @@
 [data-gl-row-buttons] .gl-table td:last-child::before {
   content: none;
 }
+.gl-panel-more {
+  padding: 12px var(--gl-edge, 16px);
+}
 /* The button belongs to the field above it. */
 .gl-panel-hidden {
   display: grid;

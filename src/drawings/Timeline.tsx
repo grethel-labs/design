@@ -1,5 +1,5 @@
 // What happened, one below the other on a line. A filled station: the system did it by itself. An open
-// one: a person did.
+// one: a person did. A small one: nobody said who.
 import { Frame } from "../elements/Frame.tsx";
 import { useSay } from "../elements/parts/named.tsx";
 import { Drawing, Words, type Thing } from "./Drawing.tsx";
@@ -7,7 +7,8 @@ import { Drawing, Words, type Thing } from "./Drawing.tsx";
 export interface TimelineEvent extends Thing {
   /** When, as it is to be read. */
   when: string;
-  by: "system" | "person";
+  /** Only when it is known. */
+  by?: "system" | "person";
 }
 
 export interface TimelineProps {
@@ -25,13 +26,13 @@ export function Timeline({ label, events }: TimelineProps) {
   return (
     <Drawing look="gl-timeline" label={label} things={events}>
       {events.map((event) => (
-        <div key={event.key} className={`gl-event gl-event-by-${event.by}`}>
+        <div key={event.key} className={`gl-event gl-event-by-${event.by ?? "unknown"}`}>
           <i className="gl-event-station">
             <Frame shape="circle" seed={event.key} />
           </i>
           <span className="gl-drawn-note">{event.when}</span>
           <div className="gl-event-words">
-            <span className="gl-unseen">{say(WHO[event.by])} </span>
+            {event.by && <span className="gl-unseen">{say(WHO[event.by])} </span>}
             <Words thing={event} />
           </div>
         </div>

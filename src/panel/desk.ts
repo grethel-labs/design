@@ -2,14 +2,15 @@
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import type { ActionResult } from "../elements/contract/types.ts";
 import { useSay } from "../elements/parts/named.tsx";
-import type { Connection, Panel, PanelWords } from "./types.ts";
+import { isObject } from "./names.ts";
+import type { Connection, PanelAction, PanelWords } from "./types.ts";
 
 export type Press =
   | { effect: "look"; onPress: () => unknown }
   | { effect: "change"; onPress: () => Promise<ActionResult> };
 
 export interface DeskProps {
-  panel: Panel;
+  actions: Record<string, PanelAction>;
   connection: Connection;
   /** For dates and numbers; the browser's unless given. */
   lang?: string;
@@ -25,6 +26,7 @@ export interface DeskProps {
     action: string,
     input: Record<string, unknown>,
     from: { by: string; part: string },
+    remove?: readonly string[],
   ) => Promise<ActionResult>;
   /** What a button does: asks for the input first, unless it has all of it. */
   press: (
@@ -36,14 +38,30 @@ export interface DeskProps {
 
 export const Desk = createContext<DeskProps | null>(null);
 
-/** A service may fail without a word. */
-export const reasonOf = (error: unknown) =>
-  (error instanceof Error ? error.message : typeof error === "string" ? error : "").trim();
+const REASON = 2000;
+
+/** A service may fail without a word, or with far too many. */
+export function reasonOf(error: unknown) {
+  const all = (
+    error instanceof Error ? error.message : typeof error === "string" ? error : ""
+  ).trim();
+  return all.length > REASON ? `${all.slice(0, REASON)}…` : all;
+}
+
+/** `null`: not as agreed. */
+function answerOf(answer: unknown): { data: unknown; set: readonly string[] | null } | null {
+  if (!isObject(answer) || !Object.hasOwn(answer, "data")) return null;
+  const set = answer.set ?? null;
+  if (set !== null && !(Array.isArray(set) && set.every((one) => typeof one === "string")))
+    return null;
+  return { data: answer.data, set };
+}
 
 interface Read {
   of: object;
   got: boolean;
   data?: unknown;
+  set?: readonly string[] | null;
   error: string | null;
 }
 
@@ -68,8 +86,9 @@ export function useSource(source: string | null | undefined) {
       do {
         again = false;
         try {
-          const data = await connection.read(source, stop.signal);
-          if (!stop.signal.aborted) setRead({ of, got: true, data, error: null });
+          const answer = answerOf(await connection.read(source, stop.signal));
+          if (!answer) throw new Error(broken);
+          if (!stop.signal.aborted) setRead({ of, got: true, ...answer, error: null });
         } catch (error) {
           const reason = reasonOf(error) || broken;
           if (!stop.signal.aborted)
@@ -86,7 +105,12 @@ export function useSource(source: string | null | undefined) {
     };
   }, [connection, source, of, broken]);
   const now = read?.of === of ? read : null;
-  return { got: now?.got ?? false, data: now?.data, error: now?.error ?? null };
+  return {
+    got: now?.got ?? false,
+    data: now?.data,
+    set: now?.set ?? null,
+    error: now?.error ?? null,
+  };
 }
 
 export const useBroken = () => useSay()("The service did not answer as agreed.");

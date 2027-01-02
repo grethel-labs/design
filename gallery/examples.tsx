@@ -654,6 +654,7 @@ const drawings = (id: Id): Record<string, ReactElement> => ({
         },
         { key: "2", when: "yesterday, 18:20", by: "person", name: "Port changed", note: "Anna" },
         { key: "1", when: "Monday", by: "person", name: "Installed", note: "Anna" },
+        { key: "0", when: "before that", name: "Backup moved", note: "nobody noted who" },
       ]}
     />
   ),

@@ -24,20 +24,20 @@
   inset-inline-start: 14px;
   font: 700 1em/1.5 var(--gl-font-read);
   line-height: inherit;
-  content: "→";
-  content: "→" / "";
+  content: "\2192";
+  content: "\2192" / "";
 }
 .gl-note-ok::before {
-  content: "✓";
-  content: "✓" / "";
+  content: "\2713";
+  content: "\2713" / "";
 }
 .gl-note-warn::before {
   content: "!";
   content: "!" / "";
 }
 .gl-note-bad::before {
-  content: "✕";
-  content: "✕" / "";
+  content: "\2715";
+  content: "\2715" / "";
 }
 /* Plain links in what a part says. In a coloured box they have its colour, which can be read there. */
 :where(.gl-text, .gl-fact, .gl-row, .gl-table, .gl-empty, .gl-card-body, .gl-dialog-body)

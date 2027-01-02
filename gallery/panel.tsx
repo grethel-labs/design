@@ -12,7 +12,7 @@ const ANSWERS: Record<string, unknown> = {
 };
 
 const connection: Connection = {
-  read: async (source) => ANSWERS[source],
+  read: async (source) => ({ data: ANSWERS[source] }),
   run: async () => ({ ok: false, reason: "The gallery has no service." }),
   may: () => true,
 };
