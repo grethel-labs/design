@@ -38,7 +38,7 @@ test("a link in a drawing is in the index of the page and leads somewhere", asyn
   expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(44);
   await link.focus();
   await page.keyboard.press("Enter");
-  expect(new URL(page.url()).hash).toBe("#/broker");
+  await expect(page).toHaveURL(/#\/broker$/);
 });
 
 test("without a link it is one picture with a sentence", async ({ page }) => {
