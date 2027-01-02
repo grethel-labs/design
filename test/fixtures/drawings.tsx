@@ -12,6 +12,7 @@ import { sketch } from "@grethel-labs/design/themes/sketch";
 const THEMES = { plain, sketch };
 const GERMAN: Record<string, string> = {
   "{label}: {done} of {total}": "{label}: {done} von {total}",
+  "By itself:": "Von selbst:",
 };
 const texts = { say: (text: string) => GERMAN[text] ?? text };
 
@@ -30,7 +31,12 @@ function App() {
               {
                 by: "sends",
                 things: [
-                  { key: "broker", name: "Broker", to: { id: "flow/broker", path: "/broker" } },
+                  {
+                    key: "broker",
+                    name: "Broker",
+                    note: "on the small server",
+                    to: { id: "flow/broker", path: "/broker" },
+                  },
                 ],
               },
             ]}
@@ -60,6 +66,13 @@ function App() {
           label="Installed on Monday"
           events={[
             { key: "2", when: "Tuesday", by: "system", name: "Restarted" },
+            { key: "1", when: "Monday", by: "person", name: "Installed" },
+          ]}
+        />
+        <Timeline
+          label="Who did it"
+          events={[
+            { key: "2", when: "Tuesday", by: "system", name: "Restarted", to: { path: "/log" } },
             { key: "1", when: "Monday", by: "person", name: "Installed" },
           ]}
         />
