@@ -11,6 +11,7 @@ import {
   type Stroke,
   type Theme,
 } from "../contract/theme.ts";
+import { seedOf } from "../contract/pattern.ts";
 import { drop, hang, places, redraw, type Budget } from "./easel.ts";
 import { checked } from "./strokes.ts";
 
@@ -115,13 +116,6 @@ function within(node: Node): HTMLElement[] {
 }
 
 const themeOf = (place: Element) => place.closest(`[${AREA}]`)?.getAttribute(AREA) ?? "";
-
-/** A number for a text, always the same for the same text (FNV-1a). */
-function seedOf(text: string): number {
-  let hash = 2166136261;
-  for (let i = 0; i < text.length; i++) hash = Math.imul(hash ^ text.charCodeAt(i), 16777619);
-  return hash >>> 0;
-}
 
 /** What `painters` draw in a place; nothing when they have no painter for it. */
 function ask(painters: Painters, place: HTMLElement, size: Size): unknown {

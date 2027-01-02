@@ -4,12 +4,20 @@ import "@grethel-labs/design/themes/knot.css";
 import "@grethel-labs/design/themes/sketch.css";
 import { StrictMode, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { Button, ColourPick, Design, Page, type Scheme } from "@grethel-labs/design/elements";
+import {
+  Button,
+  ColourPick,
+  Design,
+  Ground,
+  Page,
+  PatternPick,
+  type Scheme,
+} from "@grethel-labs/design/elements";
 import { knot } from "@grethel-labs/design/themes/knot";
 import { paint } from "@grethel-labs/design/paint";
 import { plain } from "@grethel-labs/design/themes/plain";
 import { sketch } from "@grethel-labs/design/themes/sketch";
-import { groups } from "./examples.tsx";
+import { groups, PATTERNS } from "./examples.tsx";
 import { Marks } from "./Marks.tsx";
 
 const THEMES = [plain, sketch, knot];
@@ -54,35 +62,39 @@ function Gallery() {
   const [theme, setTheme] = useState("plain");
   const [scheme, setScheme] = useState<Scheme>("auto");
   const [colour, setColour] = useState("");
+  const [ground, setGround] = useState({ pattern: "", seed: 29920, density: 3, strength: 60 });
   // The area without a <Design> of its own, and themes inside others.
   useEffect(() => paint(THEMES), []);
   const now = THEMES.find(({ name }) => name === theme)!;
   return (
     <Design page theme={now} scheme={scheme} colours={colour}>
-      <main>
-        <h1 className="gl-title">Gallery</h1>
-        <Choice
-          title="Theme"
-          options={THEMES.map(({ name }) => name)}
-          value={theme}
-          onChoose={setTheme}
-        />
-        <Choice title="Light or dark" options={SCHEMES} value={scheme} onChoose={setScheme} />
-        <ColourPick name="Colour" value={colour} onChange={setColour} />
-        <All place="page" />
-        {THEMES.map((inner) => (
-          <Design key={inner.name} theme={inner} scheme="dark" colours={null}>
-            <section className="area" data-area={inner.name}>
-              <h2>An area of its own: {inner.name}, dark</h2>
-              <All place={inner.name} />
-            </section>
-          </Design>
-        ))}
-        <section className="area" data-area="scheme-only" data-gl-scheme="light">
-          <h2>An area that is always light</h2>
-          <All place="light" />
-        </section>
-      </main>
+      <Ground page {...ground} pattern={PATTERNS.find((one) => one.name === ground.pattern)}>
+        <main>
+          <h1 className="gl-title">Gallery</h1>
+          <Choice
+            title="Theme"
+            options={THEMES.map(({ name }) => name)}
+            value={theme}
+            onChoose={setTheme}
+          />
+          <Choice title="Light or dark" options={SCHEMES} value={scheme} onChoose={setScheme} />
+          <ColourPick name="Colour" value={colour} onChange={setColour} />
+          <PatternPick name="Pattern" patterns={PATTERNS} value={ground} onChange={setGround} />
+          <All place="page" />
+          {THEMES.map((inner) => (
+            <Design key={inner.name} theme={inner} scheme="dark" colours={null}>
+              <section className="area" data-area={inner.name}>
+                <h2>An area of its own: {inner.name}, dark</h2>
+                <All place={inner.name} />
+              </section>
+            </Design>
+          ))}
+          <section className="area" data-area="scheme-only" data-gl-scheme="light">
+            <h2>An area that is always light</h2>
+            <All place="light" />
+          </section>
+        </main>
+      </Ground>
     </Design>
   );
 }

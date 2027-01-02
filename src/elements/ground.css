@@ -1,0 +1,53 @@
+/* A pattern behind the content. It is decoration: not on paper, not with forced colours, and not for
+   whoever asks for more contrast. */
+.gl-ground {
+  position: relative;
+  isolation: isolate;
+}
+/* A ground of its own, so two patterns never lie over each other. */
+.gl-ground:not(.gl-ground-page) {
+  background: var(--gl-bg);
+}
+.gl-ground-place {
+  display: none;
+}
+@media screen and (forced-colors: none) and (not (prefers-contrast: more)) {
+  .gl-ground-place {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    display: block;
+    overflow: hidden;
+    opacity: var(--gl-ground-strength, 0);
+    pointer-events: none;
+  }
+  /* It stays while the page scrolls, so it has no end anywhere. */
+  .gl-ground-page > .gl-ground-place {
+    position: fixed;
+  }
+  /* In a part that is higher than wide the picture stays at the top and runs out softly. */
+  .gl-ground-place > svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-height: max(100cqi, 320px);
+  }
+  .gl-ground:not(.gl-ground-page) > .gl-ground-place {
+    container-type: inline-size;
+  }
+  .gl-ground:not(.gl-ground-page) > .gl-ground-place > svg {
+    mask-image: linear-gradient(#000 70%, transparent);
+  }
+  .gl-ground-page > .gl-ground-place > svg {
+    max-height: none;
+  }
+}
+.gl-ground-place path {
+  fill: none;
+  stroke: var(--gl-ground-ink);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.gl-ground-place .gl-ground-cut {
+  stroke: var(--gl-bg);
+}

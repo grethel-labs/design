@@ -68,6 +68,46 @@ Each colour can be given by its name as well, for light, dark or both: `colours=
 
 **What does not work.** `Tint` changes the accent, what stands on it and its soft ground. The ground, text and lines of a single element stay those of the area, otherwise a card in a hand-drawn page would look like one of another theme; take a `<Design>` for that. The pictures of `knot` keep the colours they were drawn in. A theme has to export its `colours`, as ours do; with only its name there is nothing to calculate from.
 
+## A pattern behind it
+
+Mandalas, labyrinths and plaits, made from a number by a few rules. The same number gives the same picture on every device, so an app can take its own id and looks like itself everywhere:
+
+```jsx
+import { Ground } from "@grethel-labs/design/elements";
+import { labyrinth, mandala, plait } from "@grethel-labs/design/patterns";
+
+<Design page theme={sketch}>
+  <Ground page pattern={labyrinth} seed="garden">
+    …
+  </Ground>
+</Design>;
+```
+
+- With `page` it lies behind everything and stays while the page scrolls. Without it, it is the ground of a part, such as the head of a card; where the part is higher than wide it runs out softly.
+- `density` goes from 1 (few and large) to 5. `strength` goes from 0 to 100, and **100 is as strong as text can bear**: the limit is calculated from the colours. Links and states inside are moved a little where the strokes would hide them.
+- It is decoration. It is not in the index, takes no press, and is left out on paper, with forced colours and for people who ask for more contrast.
+- It is drawn when it comes near the screen. The last pictures are kept.
+
+`PatternPick` lets a person choose, with density, strength and another one of the same kind. Its value is for your app to keep:
+
+```jsx
+<PatternPick name="Pattern" patterns={PATTERNS} value={value} onChange={setValue} />
+<Ground page {...value} pattern={PATTERNS.find((one) => one.name === value.pattern)}>
+```
+
+**A pattern of your own** is a name, a title and a function that returns paths:
+
+```js
+const waves = {
+  name: "waves",
+  title: "Waves",
+  draw: ({ seed, density, width, height }) => [{ part: "line", d: "M0 500Q…", width: 4 }],
+};
+console.log(checkPattern(waves)); // [] when it holds
+```
+
+`line` draws in the accent, `cut` takes away what lies below it, for strands that go over each other. What comes back is checked before it is drawn: path data only, at most 120,000 characters. Take your dice from the `seed` and never from `Math.random`; `checkPattern` draws everything twice and finds it. Once a pattern is in use, its rule must not change: everybody who stored a seed would get another picture.
+
 ## A theme is a folder
 
 ```text

@@ -102,10 +102,14 @@ const grounds = (colours: One, front: Colour): Against[] =>
   }));
 
 /** Everything that stands on something moved until it can be read, or null where that cannot be. */
-function settled(want: One): One | null {
+function settled(want: One, strokes?: string): One | null {
   const now = { ...want };
   for (const name of FRONTS) {
-    const tone = readable(want[name], grounds(now, name));
+    const on = grounds(now, name);
+    // What stands on the page also stands on the strokes of its pattern.
+    const back = strokes && PAIRS.find((pair) => pair.front === name && pair.back === "bg");
+    if (back) on.push({ back: strokes, least: back.least });
+    const tone = readable(want[name], on);
     if (tone === null) return null;
     now[name] = tone;
   }
@@ -215,6 +219,24 @@ export function accentOn(area: Colours, accent: string): Palette {
     return own;
   });
   return { colours: both(light!, dark!), moved };
+}
+
+/** A pattern in the accent on the ground of the page, `part` of what its text can bear: text and quiet text
+ * keep their colour, and what else stands there is moved where the strokes would hide it. */
+export function accentGround(area: Colours, scheme: Side, part: number) {
+  const own = sideOf(area, scheme);
+  const seen = (strength: number) => mix(own.bg, own.accent, strength);
+  let [most, over] = [0, 0.5];
+  for (let step = 0; step < 16; step++) {
+    const middle = (most + over) / 2;
+    const fine = contrast(own.fg, seen(middle)) >= 7 && contrast(own.muted, seen(middle)) >= 4.5;
+    if (fine) most = middle;
+    else over = middle;
+  }
+  // Rounded down, as it goes into the style sheet.
+  const strength = Math.floor(most * part * 1000) / 1000;
+  const colours = strength > 0 ? settled(own, seen(strength)) : own;
+  return colours ? { strength, colours } : { strength: 0, colours: own };
 }
 
 /** What is wrong with colours an author chose. Nothing is moved here. */

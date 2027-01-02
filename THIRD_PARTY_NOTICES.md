@@ -48,6 +48,6 @@ The handwriting of the theme `sketch`, `Excalifont-Regular.woff2`. Copyright (c)
 
 ## Our own work from other repositories
 
-The labyrinth of the theme `knot` follows the seeded patterns in [grethel-labs/tabletop](https://github.com/grethel-labs/tabletop) (`src/web/patterns.ts`, Apache-2.0). The theme `sketch` comes from [grethel-labs/opstend](https://github.com/grethel-labs/opstend) (`web/src/look`, Apache-2.0).
+The labyrinth of the theme `knot` and the patterns in `src/patterns` follow the seeded patterns in [grethel-labs/tabletop](https://github.com/grethel-labs/tabletop) (`src/web/patterns.ts`, Apache-2.0). The theme `sketch` comes from [grethel-labs/opstend](https://github.com/grethel-labs/opstend) (`web/src/look`, Apache-2.0).
 
 React is a peer dependency and not part of the package.
