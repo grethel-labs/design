@@ -11,6 +11,9 @@ test.beforeEach(async ({ page }) => {
   page.on("pageerror", (error) => problems.push(error.message));
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "Gallery" })).toBeVisible();
+  // In a narrow place a diagram gets higher when it is drawn, and what is below it moves.
+  await expect(page.locator(".gl-diagram")).not.toHaveCount(0);
+  await expect(page.locator('.gl-diagram[aria-busy="true"]')).toHaveCount(0);
 });
 test.afterEach(() => expect(problems).toEqual([]));
 

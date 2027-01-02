@@ -34,3 +34,29 @@ In a `Timeline` the station shows whether the system or a person did something. 
 **Room:** a flow turns from the direction of reading to top-down when its own place is narrower than 600 px, whatever the size of the screen.
 
 Drawings need React. They are an entry of their own, so a page without them does not load their script.
+
+## Diagrams
+
+`Diagram` draws any [PlantUML](https://plantuml.com) source with [excaliplant](https://github.com/grethel-labs/excaliplant), in the colours of its area, and draws it again when they change. It has an entry and a style sheet of its own, and excaliplant is an optional peer: install it next to this package. An app that does not use this entry neither installs nor loads any of it, and one that does loads it with the first diagram.
+
+```sh
+npm install @grethel-labs/excaliplant
+```
+
+```jsx
+import "@grethel-labs/design/drawings/diagram.css";
+import { Diagram } from "@grethel-labs/design/drawings/diagram";
+
+<Diagram
+  label="The sensor sends to the broker"
+  source={`@startuml
+[Sensor] --> [Broker] : sends
+@enduml`}
+/>;
+```
+
+- Its lines are drawn by hand in `sketch` and clean elsewhere. Its words are in Excalifont in every theme, because excaliplant measures them in it.
+- `ratio` is the width by the height, 16 by 9 if left out. That room is kept while it loads.
+- Its words never get smaller than 12 px. Where there is no room for that, the diagram scrolls in its place and gets higher than `ratio` says as soon as it is drawn: what is below it moves then. Until the first picture is there, `.gl-diagram` has `aria-busy="true"`. A box with a link gets smaller with it, so do not make such a link the only way to somewhere.
+- A source that cannot be drawn is told in a note, and the last picture stays.
+- Links open in a new tab, and only `http`, `https` and `mailto` are links. The source may come from a person or an assistant: nothing in it is run or loaded.

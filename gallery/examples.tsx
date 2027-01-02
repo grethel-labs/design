@@ -5,6 +5,7 @@ import { useState, type ReactElement } from "react";
 import { labyrinth, mandala, plait, seedOf } from "@grethel-labs/design/patterns";
 import { Combobox } from "@grethel-labs/design/combobox";
 import { Beat, Flow, HostBox, Stations, Timeline } from "@grethel-labs/design/drawings";
+import { Diagram } from "@grethel-labs/design/drawings/diagram";
 import {
   BigFact,
   Button,
@@ -626,6 +627,16 @@ const drawings = (id: Id): Record<string, ReactElement> => ({
       kind="cloud"
       host={{ key: "rented", name: "Rented server", note: "elsewhere" }}
       inside={[{ key: "entry", name: "Public entry" }]}
+    />
+  ),
+  "drawing/diagram": (
+    <Diagram
+      label="Two sensors send to the broker; the house reads from it"
+      source={`@startuml
+[Door] --> [Broker] : sends
+[Yard] --> [Broker] : sends
+[House] --> [Broker] : reads
+@enduml`}
     />
   ),
   "drawing/timeline": (

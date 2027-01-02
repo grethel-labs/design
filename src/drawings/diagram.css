@@ -1,0 +1,30 @@
+/* A diagram fills its room. Its words are measured in this font, so they keep it in every theme. */
+.gl-diagram {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.gl-diagram-place {
+  position: relative;
+  /* Said, because its ratio would make it wider for its least height. */
+  width: 100%;
+  min-width: 0;
+  overflow: auto hidden;
+  border-radius: var(--gl-radius-card);
+  /* The ground of the picture, also beside it. */
+  background: var(--gl-card);
+}
+.gl-diagram-place > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.gl-diagram-place > svg:focus-visible {
+  outline: 3px solid var(--gl-focus);
+  outline-offset: -3px;
+}
+.gl-diagram-place text {
+  font-family: Excalifont, "Segoe UI Emoji", sans-serif;
+  white-space: pre;
+}

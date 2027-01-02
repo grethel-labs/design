@@ -95,16 +95,16 @@ The elements and the hand-drawn look began in [OpsTend](https://github.com/greth
 
 ## Also moving in, from `web/src/components`
 
-| Before                   | Now                          | Note                                        |
-| ------------------------ | ---------------------------- | ------------------------------------------- |
-| `components/Loading.tsx` | `elements/parts/Loading.tsx` | moved; `Empty` stands there too             |
-| `components/Note.tsx`    | `elements/parts/Text.tsx`    | moved. Its plain form is `<Text quiet>`     |
-| `components/Copy.tsx`    | `elements/controls/Copy.tsx` | moved; `label` is called `name`             |
-| `components/Icon.tsx`    | `elements/parts/Icon.tsx`    | moved; a small set, consumers add their own |
-| `components/Diagram.tsx` | `drawings/Diagram.tsx`       |                                             |
-| `components/mapTheme.ts` | `drawings/mapTheme.ts`       |                                             |
-| `components/Panel.tsx`   | `panel/Panel.tsx`            |                                             |
-| `components/panel/`      | `panel/`                     |                                             |
+| Before                   | Now                          | Note                                                               |
+| ------------------------ | ---------------------------- | ------------------------------------------------------------------ |
+| `components/Loading.tsx` | `elements/parts/Loading.tsx` | moved; `Empty` stands there too                                    |
+| `components/Note.tsx`    | `elements/parts/Text.tsx`    | moved. Its plain form is `<Text quiet>`                            |
+| `components/Copy.tsx`    | `elements/controls/Copy.tsx` | moved; `label` is called `name`                                    |
+| `components/Icon.tsx`    | `elements/parts/Icon.tsx`    | moved; a small set, consumers add their own                        |
+| `components/Diagram.tsx` | `drawings/Diagram.tsx`       | moved; an entry of its own. An empty picture is told as a problem  |
+| `components/mapTheme.ts` | `drawings/shades.ts`         | moved; the colours are those of the area and no longer of the page |
+| `components/Panel.tsx`   | `panel/Panel.tsx`            |                                                                    |
+| `components/panel/`      | `panel/`                     |                                                                    |
 
 ## What OpsTend has to look at when it moves over
 

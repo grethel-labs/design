@@ -28,6 +28,7 @@ test("client entries say so for server components", () => {
     "./elements",
     "./combobox",
     "./drawings",
+    "./drawings/diagram",
     "./paint",
     "./themes/plain",
     "./themes/sketch",
